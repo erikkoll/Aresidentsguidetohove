@@ -14,15 +14,6 @@ const sections = [
   { id: 'council-tax-parking', label: 'Council tax and Zone N parking' },
 ];
 
-const facadeColours = [
-  { name: 'Magnolia', code: 'BS 4800 08 B15' },
-  { name: 'Vellum', code: 'BS 4800 08 B17' },
-  { name: 'Soft White', code: 'BS 4800 10 B15' },
-  { name: 'Buttermilk', code: 'BS 4800 08 C31' },
-  { name: 'Cream', code: 'BS 4800 10 C31' },
-  { name: 'Plain White', code: 'Smooth matt masonry' },
-];
-
 const councilBands = [
   { band: 'A', annual: '£1,719.63', monthly12: '£143.30' },
   { band: 'B', annual: '£2,006.23', monthly12: '£167.19' },
@@ -48,39 +39,6 @@ const distances = [
   { place: 'Hove Lagoon', dist: 'about 1.9 km', walk: '23 min', note: 'Or about 7 min by bike along seafront track' },
   { place: 'Brighton Palace Pier', dist: 'about 2.6 km', walk: '32 min', note: 'Flat promenade walk east' },
   { place: 'Brighton Railway Station', dist: 'about 2.7 km', walk: '35 min', note: 'Or 4 min by train from Hove' },
-];
-
-const glazingRungs = [
-  {
-    title: 'Option 1: Like-for-like repair and draught-proofing',
-    consent: 'No consent needed',
-    cost: '£300–600 / window',
-    desc: 'Brush seals fitted into staff and parting beads, re-cording, re-puttying and repainting. Solves most heat loss around sash perimeters.',
-  },
-  {
-    title: 'Option 2: Internal secondary glazing',
-    consent: 'No consent needed',
-    cost: '£400–900 / window',
-    desc: 'Slim independent frame fitted 100–200 mm inside the original reveal. Reversible, preserves original glass and joinery, and cuts road noise far better than double glazing.',
-  },
-  {
-    title: 'Option 3: Slimline units in existing sash boxes',
-    consent: 'Consent needed · uncertain',
-    cost: '£900–1,600 / window',
-    desc: 'Existing sash boxes retained with new slim double-glazed units matched to original glazing profiles. Check with a pre-application enquiry first.',
-  },
-  {
-    title: 'Option 4: Whole-window timber replacement',
-    consent: 'Exact replica = no consent; glazing change = consent',
-    cost: '£1,200–2,500 / window',
-    desc: 'Full frame and sash replacement. Exact replicas in original material and design do not require planning consent; any glazing change does.',
-  },
-  {
-    title: 'Option 5: uPVC / aluminium, casement, tilt-turn, or bars removed',
-    consent: 'Generally refused',
-    cost: 'Avoid',
-    desc: 'The Direction states plainly that aluminium or plastic replacements are generally not acceptable, and changing window opening type will not normally be granted.',
-  },
 ];
 ---
 
@@ -178,58 +136,13 @@ const glazingRungs = [
 
   <h2 id="glazing-ladder">The sash window glazing ladder</h2>
   <p>
-    Most period villas in The Avenues carry single-glazed timber sashes. Before requesting quotes, check the options below in ascending order of planning friction. In a leasehold or share-of-freehold building, freeholder consent under the lease is a separate hurdle from council consent.
-  </p>
-
-  <ul class="ruled-list">
-    {glazingRungs.map((rung) => (
-      <li>
-        <h3>{rung.title}</h3>
-        <p class="num">{rung.consent} · {rung.cost}</p>
-        <p>{rung.desc}</p>
-      </li>
-    ))}
-  </ul>
-
-  <h3>Why secondary glazing cuts traffic noise</h3>
-  <p>
-    A sealed slimline double-glazed unit has a 12–20 mm air gap. Secondary glazing sits 100–200 mm inside the existing sash reveal. Cavity width governs low-frequency traffic noise reduction, so two independent panes of differing glass thickness separated by a wide air gap typically outperform slim double glazing while remaining fully reversible and consent-free.
-  </p>
-  <p>
-    Scaffolding dominates high-level window costs. If a block is already scheduling external masonry redecoration, that is the moment to combine sash repairs.
+    Most period villas in The Avenues carry single-glazed timber sashes. Under Article 4 Direction A4/24, like-for-like repairs and internal secondary glazing require no planning consent, while uPVC, aluminium and opening-type changes are generally refused. Read the five options, costs and freeholder rules on <a href="/can-i-change-my-windows/">Can I change my windows?</a>.
   </p>
 
   <h2 id="facade-rules">Permitted façade colours &amp; exterior clauses</h2>
   <p>
-    Planning consent is required to change an exterior paint colour or paint previously unpainted masonry. Under A4/24, only five smooth matt BS 4800 masonry colours plus plain white are acceptable; stone cladding and textured paints are prohibited, and semi-detached pairs must share the same colour.
+    In The Avenues Conservation Area, A4/24 restricts painted masonry to five smooth matt BS 4800 colours plus plain white, requires semi-detached pairs to match, and requires consent for changes to chimneys, roofs, walls and satellite dishes. See the full colour codes and exterior clauses on <a href="/what-colour-can-i-paint-the-front/">What colour can I paint the front?</a>.
   </p>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Colour Name</th>
-          <th>Standard Code</th>
-        </tr>
-      </thead>
-      <tbody>
-        {facadeColours.map((s) => (
-          <tr>
-            <td>{s.name}</td>
-            <td class="num">{s.code}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-
-  <ul>
-    <li>Chimneys: Removing chimney stacks or pots requires consent and is usually refused. Line defective flues rather than taking stacks down.</li>
-    <li>Flues, cables and alarm boxes: Prominent new boiler flues or exterior cable runs can trigger consent requirements, so plan rear or discreet placements.</li>
-    <li>Roofs: Natural slate is required where it predominates; coloured or corrugated concrete tiles are unacceptable. Flush roof-lights are usually preferred over dormers (both need consent).</li>
-    <li>Front garden walls: Erecting or demolishing boundary walls, or laying hardstanding for parking, requires consent; BHCC resists removing traditional front walls.</li>
-    <li>Architectural details and aerials: Balconies, canopies and original blind boxes require consent to remove. TV aerials on principal façades are normally refused.</li>
-  </ul>
 
   <h2 id="council-tax-parking">Council tax (2026/27) &amp; Zone N parking</h2>
   <p>
@@ -287,57 +200,6 @@ const glazingRungs = [
 
   <h3>Controlled Parking Zone N (Central Hove)</h3>
   <p>
-    Central Hove sits in Zone N, one of the strictest parking zones in the city: permit bays, paid bays and shared bays are enforced Monday to Sunday, 9am to 8pm, with no Sunday amnesty and no early-evening amnesty. Overnight parking outside those hours is unrestricted. Permits have been digital since 3 November 2025 (enforced by number plate, with nothing to display in windscreens).
-  </p>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Permit Type</th>
-          <th>2026 Tariff</th>
-          <th>Notes</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Resident, standard emissions</td>
-          <td class="num">£193.45 / yr</td>
-          <td>Tariff effective 20 April 2026</td>
-        </tr>
-        <tr>
-          <td>Resident, low emission</td>
-          <td class="num">about £145.09 / yr</td>
-          <td>25% discount</td>
-        </tr>
-        <tr>
-          <td>Resident, high emission</td>
-          <td class="num">about £338.54 / yr</td>
-          <td>75% surcharge</td>
-        </tr>
-        <tr>
-          <td>Visitor permit</td>
-          <td class="num">£4.15 / day</td>
-          <td>Capped at 50 days per resident per rolling year</td>
-        </tr>
-        <tr>
-          <td>Blue Badge resident</td>
-          <td class="num">£10.60 / yr</td>
-          <td>Administrative charge only</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3>Zone N waiting list</h3>
-  <p>
-    On-street parking in Central Hove is scarce and tightly controlled. Because visitor permits cap at 50 days per rolling year (covering under two months at seven-day enforcement), check two points directly with the council before bringing a car into Zone N:
-  </p>
-  <ol>
-    <li>Current waiting-list length and whether you can join from exchange, tenancy start or only once residency is evidenced.</li>
-    <li>What second-car surcharges or restrictions currently apply (an earlier about £365 surcharge has fluctuated following a 2024 resolution that was not implemented).</li>
-  </ol>
-  <p>
-    With the King Alfred Leisure Centre rebuild displacing seafront parking from late 2026, one car or none (paired with the Second Avenue car club) is the practical baseline here. See <a href="/getting-around/#driving-and-car-club">Getting Around for car club figures</a>.
+    Central Hove sits in Zone N, enforced Monday to Sunday, 9am to 8pm with digital permits from 3 November 2025, resident tariffs from £193.45 a year and visitor permits capped at 50 days a year. Read the full tariff table and waiting-list checks on <a href="/how-long-is-the-zone-n-queue/">How long is the Zone N queue?</a>, or compare car club costs on <a href="/which-car-clubs-are-left/">Which car clubs are left?</a>.
   </p>
 </ChapterLayout>

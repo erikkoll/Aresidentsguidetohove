@@ -1,0 +1,75 @@
+---
+import QuestionLayout from '../layouts/QuestionLayout.astro';
+import { PAGE_SOURCES } from '../data/page-sources';
+
+const { lastChecked, sources } = PAGE_SOURCES['/how-long-is-the-zone-n-queue/'];
+---
+
+<QuestionLayout
+  slug="/how-long-is-the-zone-n-queue/"
+  title="How long is the Zone N queue?"
+  description="Controlled Parking Zone N enforcement hours, digital permits, 2026 resident and visitor tariffs, waiting-list checks and King Alfred parking displacement."
+  scope="Applies to Controlled Parking Zone N (Central Hove, BN3, including The Avenues)."
+  ogImage="/og/how-long-is-the-zone-n-queue.png"
+  lastChecked={lastChecked}
+  sources={sources}
+  parentChapter={{ slug: '/governance/', title: 'Governance, Council Tax & Conservation Areas' }}
+>
+  <p>
+    Brighton &amp; Hove City Council does not publish a fixed waiting-time figure in months for Zone N permits, because turnover shifts each quarter. On-street parking in Central Hove is scarce and tightly controlled, and visitor permits cap at 50 days per resident per rolling year, which covers under two months under seven-day enforcement.
+  </p>
+
+  <h2>Enforcement hours and digital permits</h2>
+  <p>
+    Central Hove sits in Zone N, one of the strictest parking zones in the city: permit bays, paid bays and shared bays are enforced Monday to Sunday, 9am to 8pm, with no Sunday amnesty and no early-evening amnesty. Overnight parking outside those hours is unrestricted. Permits have been digital since 3 November 2025 (enforced by number plate, with nothing to display in windscreens).
+  </p>
+
+  <h2>2026 Zone N permit tariffs</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Permit Type</th>
+          <th>2026 Tariff</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Resident, standard emissions</td>
+          <td class="num">£193.45 / yr</td>
+          <td>Tariff effective 20 April 2026</td>
+        </tr>
+        <tr>
+          <td>Resident, low emission</td>
+          <td class="num">about £145.09 / yr</td>
+          <td>25% discount</td>
+        </tr>
+        <tr>
+          <td>Resident, high emission</td>
+          <td class="num">about £338.54 / yr</td>
+          <td>75% surcharge</td>
+        </tr>
+        <tr>
+          <td>Visitor permit</td>
+          <td class="num">£4.15 / day</td>
+          <td>Capped at 50 days per resident per rolling year</td>
+        </tr>
+        <tr>
+          <td>Blue Badge resident</td>
+          <td class="num">£10.60 / yr</td>
+          <td>Administrative charge only</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What to check before bringing a car into Zone N</h2>
+  <ol>
+    <li>Current waiting-list length and whether you can join from exchange, tenancy start or only once residency is evidenced.</li>
+    <li>What second-car surcharges or restrictions currently apply (an earlier about £365 surcharge has fluctuated following a 2024 resolution that was not implemented).</li>
+  </ol>
+  <p>
+    With the King Alfred Leisure Centre rebuild displacing seafront parking from late 2026, one car or none paired with a local car club is the practical baseline here. See <a href="/which-car-clubs-are-left/">Which car clubs are left?</a> for current Central Hove operators and break-even figures.
+  </p>
+</QuestionLayout>

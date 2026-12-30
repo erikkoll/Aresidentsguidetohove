@@ -1,0 +1,74 @@
+---
+import QuestionLayout from '../layouts/QuestionLayout.astro';
+import Callout from '../components/Callout.astro';
+import { PAGE_SOURCES } from '../data/page-sources';
+
+const { lastChecked, sources } = PAGE_SOURCES['/which-gate-for-west-hove-infant/'];
+---
+
+<QuestionLayout
+  slug="/which-gate-for-west-hove-infant/"
+  title="Which gate for West Hove Infant?"
+  description="Why West Hove Infant Holland Road and Portland Road are separate council preferences, OS road-network distance measurement, recent intake figures and Reception deadlines."
+  scope="Applies across BN3 for Reception applications; indicative distances below are measured from lower Central Hove and The Avenues."
+  ogImage="/og/which-gate-for-west-hove-infant.png"
+  lastChecked={lastChecked}
+  sources={sources}
+  parentChapter={{ slug: '/schools-and-family/', title: 'Schools & Family' }}
+>
+  <p>
+    West Hove Infant School operates across two separate sites (Holland Road and Portland Road) and Brighton &amp; Hove City Council treats them as two distinct preferences on the Reception application form. From lower Central Hove and The Avenues, Holland Road sits roughly 630 metres closer than Portland Road and has been under capacity in three of four recent years.
+  </p>
+
+  <Callout title="Always list Holland Road and Portland Road separately">
+    <p>
+      Listing only “West Hove Infant” risks measuring to the wrong gate and forfeiting the stronger preference.
+    </p>
+    <p>
+      Note the council’s own wording: <em>“there is no link between West Hove Infant Holland Road and Hove Junior Portland Road.”</em>
+    </p>
+  </Callout>
+
+  <h2>How the council measures distance</h2>
+  <p>
+    Brighton &amp; Hove’s determined 2027/28 admission arrangements state plainly that home-to-school distance is measured using Ordnance Survey software along the shortest road network and paved, lit rights of way: “routes across public parks or open spaces will not be accepted.”
+  </p>
+  <p>
+    In a gridded street pattern like The Avenues, the council’s measured road route is typically 15% to 30% longer than a straight-line pin from a mapping app.
+  </p>
+
+  <h2>The two sites side by side</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Site</th>
+          <th>Address &amp; PAN</th>
+          <th>Approx. Straight-Line*</th>
+          <th>Recent Admissions Record</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>West Hove Infant (Holland Road)</td>
+          <td>80 Holland Road, BN3 1JY · PAN 60</td>
+          <td class="num">about 900 m</td>
+          <td>Admitted 36, 45, 49, then 60 against a PAN of 60 (under capacity in 3 of 4 recent years).</td>
+        </tr>
+        <tr>
+          <td>West Hove Infant (Portland Road)</td>
+          <td>Portland Road, BN3 5JA · PAN 120</td>
+          <td class="num">about 1,530 m</td>
+          <td>Admitted 118, 116, 120, then 104. Cross-referenced 2024 cut-off about 1,743 m.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">
+    *Indicative straight-line distances from lower Central Hove and Avenues streets; allow +15–30% for BHCC’s official OS road-network measurement. Confirm current annual cut-off distances directly with School Admissions (01273 293 653).
+  </p>
+
+  <p>
+    Applications for September 2027 Reception places close on 15 January 2027. See <a href="/closures/">Closures and dates</a> for the deadline reminder.
+  </p>
+</QuestionLayout>

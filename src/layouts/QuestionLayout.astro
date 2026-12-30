@@ -1,0 +1,65 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import SourcesList from '../components/SourcesList.astro';
+import type { PageSource } from '../types/sources';
+import { SITE_TITLE } from '../config/site.mjs';
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  scope: string;
+  ogImage: string;
+  lastChecked: string;
+  sources: PageSource[];
+  parentChapter: { slug: string; title: string };
+}
+
+const {
+  slug,
+  title,
+  description,
+  scope,
+  ogImage,
+  lastChecked,
+  sources,
+  parentChapter,
+} = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'en-GB',
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_TITLE,
+  },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={slug}
+  ogType="article"
+  ogImage={ogImage}
+  ogImageAlt={title}
+  jsonLd={jsonLd}
+>
+  <div class="container simple-page">
+    <h1>{title}</h1>
+    <p class="last-checked">Last checked {lastChecked}</p>
+    <p class="scope-note">{scope}</p>
+
+    <article class="chapter-article">
+      <slot />
+      <SourcesList sources={sources} />
+    </article>
+
+    <p class="question-return">
+      Part of <a href={parentChapter.slug}>{parentChapter.title}</a> · <a href="/">Front page</a>
+    </p>
+  </div>
+</BaseLayout>

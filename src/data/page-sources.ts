@@ -582,4 +582,119 @@ export const PAGE_SOURCES: Record<string, { lastChecked: string; sources: PageSo
       },
     ],
   },
+  '/can-i-change-my-windows/': {
+    lastChecked: READ_DATE,
+    sources: [
+      {
+        title: 'Brighton & Hove City Council: Article 4 Direction, The Avenues',
+        url: 'https://www.brighton-hove.gov.uk/planning/heritage/article-4-direction-avenues',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Brighton & Hove City Council: The Avenues Conservation Area',
+        url: 'https://www.brighton-hove.gov.uk/planning/heritage/avenues-conservation-area',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Brighton & Hove City Council: List of Article 4 Directions',
+        url: 'https://www.brighton-hove.gov.uk/list-article-4-directions-brighton-hove',
+        dateRead: READ_DATE,
+      },
+    ],
+  },
+  '/what-colour-can-i-paint-the-front/': {
+    lastChecked: READ_DATE,
+    sources: [
+      {
+        title: 'Brighton & Hove City Council: Article 4 Direction, The Avenues',
+        url: 'https://www.brighton-hove.gov.uk/planning/heritage/article-4-direction-avenues',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Brighton & Hove City Council: The Avenues Conservation Area',
+        url: 'https://www.brighton-hove.gov.uk/planning/heritage/avenues-conservation-area',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Brighton & Hove City Council: Article 4 Direction, satellite dishes and other aerials',
+        url: 'https://www.brighton-hove.gov.uk/planning/heritage/article-4-direction-satellite-dishes-and-other-aerials',
+        dateRead: READ_DATE,
+      },
+    ],
+  },
+  '/how-long-is-the-zone-n-queue/': {
+    lastChecked: READ_DATE,
+    sources: [
+      {
+        title: 'Brighton & Hove City Council: Parking zones',
+        url: 'https://www.brighton-hove.gov.uk/parking-zones',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Brighton & Hove City Council: Zone N paid parking (Central Hove)',
+        url: 'https://www.brighton-hove.gov.uk/parking/street-parking/paid-parking-zone-prices/zone-n-paid-parking-central-hove',
+        dateRead: READ_DATE,
+      },
+    ],
+  },
+  '/which-car-clubs-are-left/': {
+    lastChecked: READ_DATE,
+    sources: [
+      {
+        title: 'Co-wheels Car Club',
+        url: 'https://www.co-wheels.org.uk/',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Enterprise Car Club',
+        url: 'https://www.enterprisecarclub.co.uk/',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Brighton & Hove City Council: Parking zones',
+        url: 'https://www.brighton-hove.gov.uk/parking-zones',
+        dateRead: READ_DATE,
+      },
+    ],
+  },
+  '/can-my-block-get-flood-re/': {
+    lastChecked: READ_DATE,
+    sources: [
+      {
+        title: 'Flood Re: Eligibility criteria',
+        url: 'https://www.floodre.co.uk/find-an-insurer/eligibility-criteria/',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'GOV.UK: Check long term flood risk',
+        url: 'https://check-long-term-flood-risk.service.gov.uk/postcode',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Brighton & Hove City Council: Coastal protection',
+        url: 'https://www.brighton-hove.gov.uk/environment/how-we-protect-our-environment/coastal-protection',
+        dateRead: READ_DATE,
+      },
+    ],
+  },
+  '/which-gate-for-west-hove-infant/': {
+    lastChecked: READ_DATE,
+    sources: [
+      {
+        title: 'Brighton & Hove City Council: Admission arrangements 2027 to 2028',
+        url: 'https://www.brighton-hove.gov.uk/schools-and-learning/school-policies-reports-strategies-and-other-documents/admission-arrangements-brighton-hove-schools-2027-2028',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Brighton & Hove City Council: How school places are offered',
+        url: 'https://www.brighton-hove.gov.uk/schools-and-learning/apply-accept-or-appeal-school-place/how-school-places-are-offered',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Brighton & Hove City Council: Important dates for school applications',
+        url: 'https://www.brighton-hove.gov.uk/schools-and-learning/apply-accept-or-appeal-school-place/school-applications/important-dates-school-applications',
+        dateRead: READ_DATE,
+      },
+    ],
+  },
 };

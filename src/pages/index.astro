@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SourcesList from '../components/SourcesList.astro';
 import { CHAPTERS, SITE_DESCRIPTION, SITE_TITLE, UTILITY_LINKS } from '../data/navigation';
+import { QUESTIONS } from '../data/questions';
 import { PAGE_SOURCES } from '../data/page-sources';
 import { CORRECTIONS } from '../data/corrections';
 import rawNotices from '../data/planning-notices.json';
@@ -115,6 +116,12 @@ const jsonLd = {
     <section aria-labelledby="contents">
       <h2 id="contents">Contents</h2>
       <ul class="ruled-list">
+        {QUESTIONS.map((q) => (
+          <li>
+            <h3><a href={q.slug}>{q.title}</a></h3>
+            <p>{q.summary}</p>
+          </li>
+        ))}
         {CHAPTERS.map((chapter) => (
           <li>
             <h3><a href={chapter.slug}>{chapter.title}</a></h3>

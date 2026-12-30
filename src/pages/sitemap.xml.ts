@@ -1,13 +1,19 @@
 import type { APIRoute } from 'astro';
 import { CHAPTERS, UTILITY_LINKS } from '../data/navigation';
+import { QUESTIONS } from '../data/questions';
 import { SITE_URL } from '../config/site';
 
 export const GET: APIRoute = () => {
   const origin = SITE_URL.replace(/\/$/, '');
   const urls = [
-    { loc: `${origin}/`, priority: '1.0', changefreq: 'monthly' },
+    { loc: `${origin}/`, priority: '1.0', changefreq: 'daily' },
     ...CHAPTERS.map((c) => ({
       loc: `${origin}${c.slug}`,
+      priority: '0.8',
+      changefreq: 'monthly',
+    })),
+    ...QUESTIONS.map((q) => ({
+      loc: `${origin}${q.slug}`,
       priority: '0.8',
       changefreq: 'monthly',
     })),

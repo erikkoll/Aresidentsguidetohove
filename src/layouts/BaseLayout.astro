@@ -23,6 +23,8 @@ interface Props {
   description: string;
   canonicalPath: string;
   ogType?: 'website' | 'article';
+  ogImage?: string;
+  ogImageAlt?: string;
   jsonLd?: Record<string, unknown>;
 }
 
@@ -31,12 +33,15 @@ const {
   description,
   canonicalPath,
   ogType = 'website',
+  ogImage = OG_IMAGE_PATH,
+  ogImageAlt,
   jsonLd,
 } = Astro.props;
 
 const siteOrigin = SITE_URL.replace(/\/$/, '');
 const canonicalUrl = `${siteOrigin}${canonicalPath}`;
-const ogImageUrl = `${siteOrigin}${OG_IMAGE_PATH}`;
+const ogImageUrl = `${siteOrigin}${ogImage}`;
+const resolvedOgAlt = ogImageAlt ?? (canonicalPath === '/' ? SITE_TITLE : `${title} | ${SITE_TITLE}`);
 const fullTitle = canonicalPath === '/' ? title : `${title} | ${SITE_TITLE}`;
 const currentPath = Astro.url.pathname;
 const headerUtilityLinks = UTILITY_LINKS.filter((item) => item.showInHeader);
@@ -62,7 +67,7 @@ const mistakeHref = `mailto:${EDITORIAL_EMAIL}?subject=${encodeURIComponent(`Spo
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={SITE_TITLE} />
+    <meta property="og:image:alt" content={resolvedOgAlt} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />

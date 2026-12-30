@@ -1,0 +1,62 @@
+---
+import QuestionLayout from '../layouts/QuestionLayout.astro';
+import Callout from '../components/Callout.astro';
+import { PAGE_SOURCES } from '../data/page-sources';
+
+const { lastChecked, sources } = PAGE_SOURCES['/can-my-block-get-flood-re/'];
+---
+
+<QuestionLayout
+  slug="/can-my-block-get-flood-re/"
+  title="Can my block get Flood Re cover?"
+  description="The Flood Re block-size rule for converted Hove villas of four or more flats, standalone contents cover and why Gov.uk flood maps and commercial searches disagree."
+  scope="Applies across BN3, especially converted multi-flat villas in The Avenues and along Hove seafront."
+  ogImage="/og/can-my-block-get-flood-re.png"
+  lastChecked={lastChecked}
+  sources={sources}
+  parentChapter={{ slug: '/seafront-and-flood/', title: 'Seafront Works & Flood Cover' }}
+>
+  <p>
+    Flood Re is the UK industry-backed reinsurance scheme designed to keep flood cover affordable for high-risk homes. Property age is rarely the obstacle in Central Hove: Flood Re requires construction before 1 January 2009, and The Avenues date largely from 1879 to 1903. The catch is block size and tenure.
+  </p>
+
+  <Callout title="Converted villas with four or more flats fall outside the buildings backstop">
+    <p>
+      Flood Re’s published rules cover single dwellings, or leasehold blocks containing three residential units or fewer where the freeholder lives in one of the insured units. Blocks of four or more flats (which covers many converted five-flat villas across The Avenues) are explicitly ineligible for Flood Re buildings or combined cover.
+    </p>
+    <p>
+      Individual tenants and leaseholders can still qualify for Flood Re on a standalone contents policy, even inside larger blocks.
+    </p>
+  </Callout>
+
+  <h2>Why the public flood map and commercial searches disagree</h2>
+  <p>
+    Anyone buying or insuring a home in Central Hove near Kingsway runs into a seeming contradiction: the free Gov.uk long-term flood map classifies the area as very low risk, while a commercial conveyancing search (Landmark or Groundsure) can come back flagged high risk. Neither report is wrong; they answer two different questions.
+  </p>
+
+  <ul class="ruled-list">
+    <li>
+      <h3>Gov.uk Public Map (Residual Risk): “Given today’s defences, will this flood?”</h3>
+      <p>
+        Brighton &amp; Hove’s frontage is a “hold the line” seafront: shingle beach, timber groynes, sea wall and promenade maintained under the Brighton Marina to River Adur strategy. Crediting those defences, residual tidal risk is very low.
+      </p>
+    </li>
+    <li>
+      <h3>Commercial Search (Undefended + All Sources): “What does an underwriter need to know?”</h3>
+      <p>
+        Layers in the Environment Agency’s undefended Flood Zone (assuming walls or groynes fail or overtop), historic events, finer surface-water modelling, sewer flooding data and chalk groundwater susceptibility after wet winters.
+      </p>
+    </li>
+  </ul>
+
+  <p>
+    In a converted seafront villa, physical exposure on upper floors is lower than at ground or basement level. Yet buildings insurance is almost always pooled across the whole block via a freehold company and recharged through the service charge, so a flood loading driven by ground-floor risk affects every leaseholder’s bill equally.
+  </p>
+
+  <h2>Documents to request before committing</h2>
+  <ol>
+    <li>The full buildings insurance schedule (rather than a summary certificate) showing any flood excess or premium loading.</li>
+    <li>The exact undefended Environment Agency Flood Zone recorded in the search.</li>
+    <li>Which specific water source (tidal, surface water, groundwater or sewer) drove the high-risk flag.</li>
+  </ol>
+</QuestionLayout>

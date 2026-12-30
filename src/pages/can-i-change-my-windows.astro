@@ -1,0 +1,87 @@
+---
+import QuestionLayout from '../layouts/QuestionLayout.astro';
+import Callout from '../components/Callout.astro';
+import { PAGE_SOURCES } from '../data/page-sources';
+
+const { lastChecked, sources } = PAGE_SOURCES['/can-i-change-my-windows/'];
+
+const glazingRungs = [
+  {
+    title: 'Option 1: Like-for-like repair and draught-proofing',
+    consent: 'No consent needed',
+    cost: '£300–600 / window',
+    desc: 'Brush seals fitted into staff and parting beads, re-cording, re-puttying and repainting. Solves most heat loss around sash perimeters.',
+  },
+  {
+    title: 'Option 2: Internal secondary glazing',
+    consent: 'No consent needed',
+    cost: '£400–900 / window',
+    desc: 'Slim independent frame fitted 100–200 mm inside the original reveal. Reversible, preserves original glass and joinery, and cuts road noise far better than double glazing.',
+  },
+  {
+    title: 'Option 3: Slimline units in existing sash boxes',
+    consent: 'Consent needed · uncertain',
+    cost: '£900–1,600 / window',
+    desc: 'Existing sash boxes retained with new slim double-glazed units matched to original glazing profiles. Check with a pre-application enquiry first.',
+  },
+  {
+    title: 'Option 4: Whole-window timber replacement',
+    consent: 'Exact replica = no consent; glazing change = consent',
+    cost: '£1,200–2,500 / window',
+    desc: 'Full frame and sash replacement. Exact replicas in original material and design do not require planning consent; any glazing change does.',
+  },
+  {
+    title: 'Option 5: uPVC / aluminium, casement, tilt-turn, or bars removed',
+    consent: 'Generally refused',
+    cost: 'Avoid',
+    desc: 'The Direction states plainly that aluminium or plastic replacements are generally not acceptable, and changing window opening type will not normally be granted.',
+  },
+];
+---
+
+<QuestionLayout
+  slug="/can-i-change-my-windows/"
+  title="Can I change my windows?"
+  description="Article 4 Direction A4/24 window rules for The Avenues in Hove, the five glazing options with costs, secondary glazing acoustics and freeholder consent."
+  scope="The Avenues Conservation Area (Article 4 Direction A4/24) and covered parts of Cliftonville and The Drive. Elsewhere in BN3, standard planning rules apply to unlisted houses while flats have stricter rules."
+  ogImage="/og/can-i-change-my-windows.png"
+  lastChecked={lastChecked}
+  sources={sources}
+  parentChapter={{ slug: '/governance/', title: 'Governance, Council Tax & Conservation Areas' }}
+>
+  <p>
+    Most period villas in The Avenues carry single-glazed timber sashes and sit under Article 4 Direction A4/24 (<code>EN/CR/IN/A4/24</code>, approved March 1991). The Direction removes normal permitted development rights, meaning alterations that need no permission elsewhere require formal planning consent here.
+  </p>
+
+  <Callout title="Key sentence in A4/24">
+    <p>
+      <em>“The aim of the Direction is to encourage careful repair of original features, therefore like-for-like repairs will not need Consent.”</em> On windows specifically: <em>“Exact replica replacements, of the original design and material, are required and do not require Consent.”</em> In short: faithful repair is straightforward; visual alteration is hard.
+    </p>
+  </Callout>
+
+  <h2>The five window options</h2>
+  <p>
+    Before requesting quotes, check the options below in ascending order of planning friction. In a leasehold or share-of-freehold building, freeholder consent under the lease is a separate hurdle from council consent.
+  </p>
+
+  <ul class="ruled-list">
+    {glazingRungs.map((rung) => (
+      <li>
+        <h3>{rung.title}</h3>
+        <p class="num">{rung.consent} · {rung.cost}</p>
+        <p>{rung.desc}</p>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Why secondary glazing cuts traffic noise</h2>
+  <p>
+    A sealed slimline double-glazed unit has a 12–20 mm air gap. Secondary glazing sits 100–200 mm inside the existing sash reveal. Cavity width governs low-frequency traffic noise reduction, so two independent panes of differing glass thickness separated by a wide air gap typically outperform slim double glazing while remaining fully reversible and consent-free.
+  </p>
+  <p>
+    Scaffolding dominates high-level window costs. If a block is already scheduling external masonry redecoration, that is the moment to combine sash repairs.
+  </p>
+  <p>
+    Outside The Avenues, check Brighton &amp; Hove City Council’s full list of Article 4 Directions and confirm whether your building is listed before ordering windows. Flats do not hold householder permitted development rights anywhere in BN3.
+  </p>
+</QuestionLayout>

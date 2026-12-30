@@ -330,6 +330,25 @@ main {
   max-width: var(--measure);
 }
 
+.scope-note {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  padding: 0.35rem 0 0.35rem 0.75rem;
+  border-left: 4px solid var(--green);
+  margin: 0 0 1.25rem;
+  max-width: var(--measure);
+}
+
+.question-return {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  max-width: var(--measure);
+}
+
 .page-sources {
   margin-top: 2.5rem;
 }

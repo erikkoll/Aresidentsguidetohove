@@ -1,6 +1,18 @@
 {
   "redirects": [
     { "source": "/hove-pulse", "destination": "/", "permanent": true },
-    { "source": "/hove-pulse/", "destination": "/", "permanent": true }
+    { "source": "/hove-pulse/", "destination": "/", "permanent": true },
+    { "source": "/governance/windows", "destination": "/can-i-change-my-windows/", "permanent": true },
+    { "source": "/governance/windows/", "destination": "/can-i-change-my-windows/", "permanent": true },
+    { "source": "/governance/colours", "destination": "/what-colour-can-i-paint-the-front/", "permanent": true },
+    { "source": "/governance/colours/", "destination": "/what-colour-can-i-paint-the-front/", "permanent": true },
+    { "source": "/governance/zone-n", "destination": "/how-long-is-the-zone-n-queue/", "permanent": true },
+    { "source": "/governance/zone-n/", "destination": "/how-long-is-the-zone-n-queue/", "permanent": true },
+    { "source": "/getting-around/car-clubs", "destination": "/which-car-clubs-are-left/", "permanent": true },
+    { "source": "/getting-around/car-clubs/", "destination": "/which-car-clubs-are-left/", "permanent": true },
+    { "source": "/seafront-and-flood/flood-re", "destination": "/can-my-block-get-flood-re/", "permanent": true },
+    { "source": "/seafront-and-flood/flood-re/", "destination": "/can-my-block-get-flood-re/", "permanent": true },
+    { "source": "/schools-and-family/west-hove-infant", "destination": "/which-gate-for-west-hove-infant/", "permanent": true },
+    { "source": "/schools-and-family/west-hove-infant/", "destination": "/which-gate-for-west-hove-infant/", "permanent": true }
   ]
 }

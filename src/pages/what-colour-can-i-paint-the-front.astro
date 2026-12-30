@@ -1,0 +1,60 @@
+---
+import QuestionLayout from '../layouts/QuestionLayout.astro';
+import { PAGE_SOURCES } from '../data/page-sources';
+
+const { lastChecked, sources } = PAGE_SOURCES['/what-colour-can-i-paint-the-front/'];
+
+const facadeColours = [
+  { name: 'Magnolia', code: 'BS 4800 08 B15' },
+  { name: 'Vellum', code: 'BS 4800 08 B17' },
+  { name: 'Soft White', code: 'BS 4800 10 B15' },
+  { name: 'Buttermilk', code: 'BS 4800 08 C31' },
+  { name: 'Cream', code: 'BS 4800 10 C31' },
+  { name: 'Plain White', code: 'Smooth matt masonry' },
+];
+---
+
+<QuestionLayout
+  slug="/what-colour-can-i-paint-the-front/"
+  title="What colour can I paint the front?"
+  description="Permitted BS 4800 exterior paint colours under The Avenues Article 4 Direction A4/24, semi-detached pair matching and exterior alteration clauses."
+  scope="Applies only to The Avenues Conservation Area and covered parts of Cliftonville and The Drive (Article 4 Direction A4/24). Other BN3 conservation areas have separate guidance."
+  ogImage="/og/what-colour-can-i-paint-the-front.png"
+  lastChecked={lastChecked}
+  sources={sources}
+  parentChapter={{ slug: '/governance/', title: 'Governance, Council Tax & Conservation Areas' }}
+>
+  <p>
+    Inside The Avenues Conservation Area, Article 4 Direction A4/24 requires planning consent to change an exterior paint colour or to paint previously unpainted masonry. Only five smooth matt BS 4800 masonry colours plus plain white are acceptable. Stone cladding and textured paints are prohibited, and semi-detached pairs must share the same colour.
+  </p>
+
+  <h2>Permitted colours under A4/24</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Colour Name</th>
+          <th>Standard Code</th>
+        </tr>
+      </thead>
+      <tbody>
+        {facadeColours.map((s) => (
+          <tr>
+            <td>{s.name}</td>
+            <td class="num">{s.code}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Other exterior clauses in The Avenues</h2>
+  <ul>
+    <li>Chimneys: Removing chimney stacks or pots requires consent and is usually refused. Line defective flues rather than taking stacks down.</li>
+    <li>Flues, cables and alarm boxes: Prominent new boiler flues or exterior cable runs can trigger consent requirements, so plan rear or discreet placements.</li>
+    <li>Roofs: Natural slate is required where it predominates; coloured or corrugated concrete tiles are unacceptable. Flush roof-lights are usually preferred over dormers (both need consent).</li>
+    <li>Front garden walls: Erecting or demolishing boundary walls, or laying hardstanding for parking, requires consent; BHCC resists removing traditional front walls.</li>
+    <li>Architectural details and aerials: Balconies, canopies and original blind boxes require consent to remove. TV aerials on principal façades are normally refused.</li>
+    <li>Satellite dishes (A4/30): Planning consent is required for all satellite dishes across Cliftonville, Denmark Villas, The Drive and The Avenues. Consent is not normally granted where visible from the street.</li>
+  </ul>
+</QuestionLayout>

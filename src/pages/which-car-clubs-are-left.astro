@@ -1,0 +1,146 @@
+---
+import QuestionLayout from '../layouts/QuestionLayout.astro';
+import { PAGE_SOURCES } from '../data/page-sources';
+
+const { lastChecked, sources } = PAGE_SOURCES['/which-car-clubs-are-left/'];
+---
+
+<QuestionLayout
+  slug="/which-car-clubs-are-left/"
+  title="Which car clubs are left?"
+  description="Zipcar UK closure in January 2026, Brighton & Hove accredited car clubs (Co-wheels and Enterprise Car Club), Central Hove bays and a car club break-even estimator."
+  scope="Applies across BN3, with nearest bay locations listed for Central Hove and The Avenues."
+  ogImage="/og/which-car-clubs-are-left.png"
+  lastChecked={lastChecked}
+  sources={sources}
+  parentChapter={{ slug: '/getting-around/', title: 'Getting Around' }}
+>
+  <p>
+    Zipcar stopped operating in the UK in January 2026. Brighton &amp; Hove names two accredited car club operators across 100+ on-street bays, both minutes from Central Hove. Mileage is charged from mile one with no free allowance.
+  </p>
+
+  <h2>Accredited BN3 car clubs</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Operator</th>
+          <th>Nearest Central Hove Bays</th>
+          <th>Membership</th>
+          <th>Rates &amp; Mileage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Co-wheels (Community interest co., hybrid MG3s &amp; EVs)</td>
+          <td>Second Avenue (minutes from The Avenues)</td>
+          <td>Basic: £10 join, £0/mo<br />Standard: £5/mo</td>
+          <td>Standard from £5.50/hr, £44/day<br />Mileage: 14p (EV) / 24p (hybrid)</td>
+        </tr>
+        <tr>
+          <td>Enterprise Car Club (National fleet operator)</td>
+          <td>68 St Aubyns, Grand Avenue, Hove station, Church Rd</td>
+          <td>Basic: £10/yr (£10 credit)<br />Standard: £60/yr</td>
+          <td>Standard £7.50/hr, £55/day<br />Mileage: 14p (EV) / 25p (petrol)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">
+    A circulating local rumour claims car club membership earns a council discount on resident parking permits. No primary BHCC source confirms this, so do not budget on it.
+  </p>
+
+  <h2>Owning a car vs car club</h2>
+  <div class="figure-block" id="car-club-calc">
+    <h3 class="figure-title">Interactive estimator: Owning a car vs Co-wheels Car Club</h3>
+    <p class="figure-subtitle">
+      Compares a modest used petrol car with a Zone N permit (about £2,930 fixed cost/yr before fuel) against Co-wheels Standard day rates (£5/mo, £44/day, 24p/mile hybrid). Break-even typically sits around 4,000–6,000 miles/yr (about 1 day/week).
+    </p>
+
+    <div class="calc-controls">
+      <div class="calc-control">
+        <div class="calc-label-row">
+          <label for="calc-days">Car club rental days per year</label>
+          <span class="num" id="calc-days-val">26 days</span>
+        </div>
+        <input type="range" id="calc-days" min="4" max="120" step="1" value="26" />
+        <div class="calc-hint">26 = fortnightly · 52 = weekly · 104 = twice weekly</div>
+      </div>
+
+      <div class="calc-control">
+        <div class="calc-label-row">
+          <label for="calc-miles">Total annual miles driven</label>
+          <span class="num" id="calc-miles-val">3,000 mi</span>
+        </div>
+        <input type="range" id="calc-miles" min="500" max="12000" step="250" value="3000" />
+        <div class="calc-hint">Ownership fuel modelled at about 18p/mile; hybrid club at 24p/mile</div>
+      </div>
+    </div>
+
+    <div class="bar-list" style="margin-top:1.25rem;">
+      <div class="bar-row">
+        <div class="bar-label">Owning a used car<span class="bar-sub">£750 ins · £190 tax · £500 svc · £193 Zone N · £1,300 dep + fuel</span></div>
+        <div class="bar-track"><div class="bar-fill" id="bar-own" style="width:65%;"></div></div>
+        <div class="bar-val" id="val-own">£3,470/yr</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Co-wheels Standard<span class="bar-sub">£60/yr membership + day rates + 24p/mi</span></div>
+        <div class="bar-track"><div class="bar-fill bar-fill--cherry" id="bar-club" style="width:36%;"></div></div>
+        <div class="bar-val" id="val-club">£1,924/yr</div>
+      </div>
+    </div>
+
+    <div class="calc-verdict" id="calc-verdict" aria-live="polite">
+      Car club saves approximately £1,546/year and sidesteps the Zone N waiting list.
+    </div>
+  </div>
+
+  <p>
+    See <a href="/how-long-is-the-zone-n-queue/">How long is the Zone N queue?</a> for Central Hove parking tariffs and waiting-list rules.
+  </p>
+
+  <script>
+    const daysInput = document.getElementById('calc-days') as HTMLInputElement | null;
+    const milesInput = document.getElementById('calc-miles') as HTMLInputElement | null;
+    const daysVal = document.getElementById('calc-days-val');
+    const milesVal = document.getElementById('calc-miles-val');
+    const barOwn = document.getElementById('bar-own');
+    const barClub = document.getElementById('bar-club');
+    const valOwn = document.getElementById('val-own');
+    const valClub = document.getElementById('val-club');
+    const verdict = document.getElementById('calc-verdict');
+
+    const fmt = (n: number) => '£' + Math.round(n).toLocaleString('en-GB');
+
+    function updateCalc() {
+      if (!daysInput || !milesInput || !daysVal || !milesVal || !barOwn || !barClub || !valOwn || !valClub || !verdict) return;
+      const days = Number(daysInput.value);
+      const miles = Number(milesInput.value);
+
+      daysVal.textContent = `${days} day${days === 1 ? '' : 's'}`;
+      milesVal.textContent = `${miles.toLocaleString('en-GB')} mi`;
+
+      const ownCost = 2933 + miles * 0.18;
+      const clubCost = 60 + days * 44 + miles * 0.24;
+      const scaleMax = Math.max(ownCost, clubCost, 5000);
+
+      barOwn.style.width = `${Math.min(100, (ownCost / scaleMax) * 100)}%`;
+      barClub.style.width = `${Math.min(100, (clubCost / scaleMax) * 100)}%`;
+      valOwn.textContent = `${fmt(ownCost)}/yr`;
+      valClub.textContent = `${fmt(clubCost)}/yr`;
+
+      const diff = ownCost - clubCost;
+      if (diff > 150) {
+        verdict.textContent = `Car club saves approximately ${fmt(diff)}/year and sidesteps the Zone N waiting list and servicing hassle.`;
+      } else if (diff < -150) {
+        verdict.textContent = `Owning a modest car is approximately ${fmt(Math.abs(diff))}/year cheaper at this usage level (assuming a Zone N permit is secured).`;
+      } else {
+        verdict.textContent = `You are right at the break-even zone (about ${fmt(Math.abs(diff))}/yr gap). Choose based on whether you value permit freedom or weekday flexibility.`;
+      }
+    }
+
+    daysInput?.addEventListener('input', updateCalc);
+    milesInput?.addEventListener('input', updateCalc);
+    updateCalc();
+  </script>
+</QuestionLayout>
