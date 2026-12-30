@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SourcesList from '../../components/SourcesList.astro';
+import { SITE_TITLE } from '../../config/site.mjs';
+import { PAGE_SOURCES } from '../../data/page-sources';
+import { WORKS_PROJECTS } from '../../data/works';
+
+const { lastChecked, sources } = PAGE_SOURCES['/works/'];
+const description =
+  'Tracked public works in BN3: what was first promised, what is promised now, first and current budgets, decision-makers and append-only logs.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `The Works File | ${SITE_TITLE}`,
+  description,
+  inLanguage: 'en-GB',
+};
+---
+
+<BaseLayout
+  title="The Works File"
+  description={description}
+  canonicalPath="/works/"
+  jsonLd={jsonLd}
+>
+  <div class="container simple-page">
+    <h1>The works file</h1>
+    <p class="last-checked">Last checked {lastChecked}</p>
+    <p>
+      Public capital schemes affecting BN3, tracked against what was first promised and budgeted. Each project page keeps a dated log that is only ever added to.
+    </p>
+
+    <ul class="ruled-list">
+      {WORKS_PROJECTS.map((project) => (
+        <li>
+          <h3><a href={`/works/${project.slug}/`}>{project.name}</a></h3>
+          <p>{project.shortSummary}</p>
+          <p class="num">
+            Status: {project.status} · First budget: {project.firstBudget} · Budget now: {project.budgetNow}
+          </p>
+          <p>Next date: {project.nextDate}</p>
+        </li>
+      ))}
+    </ul>
+
+    <p>
+      See the wider seafront overview in <a href="/seafront-and-flood/">Seafront Works &amp; Flood Cover</a>.
+    </p>
+
+    <SourcesList sources={sources} />
+  </div>
+</BaseLayout>

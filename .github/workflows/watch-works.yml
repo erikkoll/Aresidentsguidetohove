@@ -1,0 +1,38 @@
+name: Weekly Works Watcher
+
+# Compares official council project pages against saved snapshots and opens
+# a GitHub Issue if changes are detected. Never publishes automatically.
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run works watcher
+        id: watcher
+        run: node scripts/watch-works.mjs --report /tmp/works-diff.md
+
+      - name: Open GitHub Issue if council pages changed
+        if: steps.watcher.outputs.has_changes == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          gh issue create \
+            --title "Works watcher: council page changes ($TODAY)" \
+            --body-file /tmp/works-diff.md

@@ -697,4 +697,24 @@ export const PAGE_SOURCES: Record<string, { lastChecked: string; sources: PageSo
       },
     ],
   },
+  '/works/': {
+    lastChecked: READ_DATE,
+    sources: [
+      {
+        title: 'Brighton & Hove City Council: King Alfred development',
+        url: 'https://www.brighton-hove.gov.uk/city-regeneration/major-developments/king-alfred-development',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Brighton & Hove City Council: A259 Hove to Portslade Active Travel Scheme',
+        url: 'https://www.brighton-hove.gov.uk/city-regeneration/major-developments/a259-hove-portslade-active-travel-scheme',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Brighton & Hove City Council: Coastal protection',
+        url: 'https://www.brighton-hove.gov.uk/environment/how-we-protect-our-environment/coastal-protection',
+        dateRead: READ_DATE,
+      },
+    ],
+  },
 };

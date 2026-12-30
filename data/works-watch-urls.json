@@ -1,0 +1,38 @@
+[
+  {
+    "id": "king-alfred-main",
+    "project": "king-alfred",
+    "title": "BHCC King Alfred development",
+    "url": "https://www.brighton-hove.gov.uk/city-regeneration/major-developments/king-alfred-development"
+  },
+  {
+    "id": "king-alfred-now",
+    "project": "king-alfred",
+    "title": "BHCC What is happening now at King Alfred",
+    "url": "https://www.brighton-hove.gov.uk/city-regeneration/major-developments/king-alfred-development/whats-happening-now-king-alfred"
+  },
+  {
+    "id": "king-alfred-cabinet-jan-2027",
+    "project": "king-alfred",
+    "title": "BHCC Cabinet 21 January 2027",
+    "url": "https://democracy.brighton-hove.gov.uk/ieListDocuments.aspx?CId=1110&MId=12302&Ver=4"
+  },
+  {
+    "id": "a259-main",
+    "project": "a259-cycle-lane-phase-1",
+    "title": "BHCC A259 Hove to Portslade Active Travel Scheme",
+    "url": "https://www.brighton-hove.gov.uk/city-regeneration/major-developments/a259-hove-portslade-active-travel-scheme"
+  },
+  {
+    "id": "a259-more-info",
+    "project": "a259-cycle-lane-phase-1",
+    "title": "BHCC A259 more information",
+    "url": "https://www.brighton-hove.gov.uk/city-regeneration/major-developments/a259-hove-portslade-active-travel-scheme/more-information-about-a259-travel-scheme"
+  },
+  {
+    "id": "coastal-protection",
+    "project": "kings-esplanade-groynes",
+    "title": "BHCC Coastal protection",
+    "url": "https://www.brighton-hove.gov.uk/environment/how-we-protect-our-environment/coastal-protection"
+  }
+]

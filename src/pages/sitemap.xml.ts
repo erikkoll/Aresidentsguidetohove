@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { CHAPTERS, UTILITY_LINKS } from '../data/navigation';
 import { QUESTIONS } from '../data/questions';
+import { WORKS_PROJECTS } from '../data/works';
 import { SITE_URL } from '../config/site';
 
 export const GET: APIRoute = () => {
@@ -16,6 +17,11 @@ export const GET: APIRoute = () => {
       loc: `${origin}${q.slug}`,
       priority: '0.8',
       changefreq: 'monthly',
+    })),
+    ...WORKS_PROJECTS.map((w) => ({
+      loc: `${origin}/works/${w.slug}/`,
+      priority: '0.8',
+      changefreq: 'weekly',
     })),
     ...UTILITY_LINKS.map((u) => ({
       loc: `${origin}${u.slug}`,
