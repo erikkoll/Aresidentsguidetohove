@@ -1,0 +1,34 @@
+# Source PDF & archive (MUST NEVER be committed or pushed)
+Fourth Avenue - Welcome Guide (2nd edition).pdf
+*.pdf
+Hove_Guide.zip
+upload/
+
+# Build & dependencies
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.DS_Store
+*.log
+
+# Host dotfiles (workspace is $HOME)
+.android/
+.gradle/
+.gemini/
+.cache/
+.config/
+.local/
+.npm/
+.nvm/
+.pyenv/
+.bashrc
+.bash_logout
+.profile
+.gitconfig
+.git-credentials
+.ssh/
+.gnupg/
+.bash_history
+.wget-hsts

@@ -1,0 +1,443 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WaitlistCallout from '../components/WaitlistCallout.astro';
+import { CHAPTERS, SITE_DESCRIPTION, SITE_TITLE } from '../data/navigation';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  inLanguage: 'en-GB',
+};
+---
+
+<BaseLayout
+  title={`${SITE_TITLE} — Central Hove & Sussex, Verified`}
+  description={SITE_DESCRIPTION}
+  canonicalPath="/"
+  jsonLd={jsonLd}
+>
+  <!-- Editorial Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Central Hove &amp; The Avenues · Reference Edition</span>
+        <h1>Everything worth knowing about living in Hove—verified against primary sources</h1>
+        <p class="hero-lead">
+          A calm, candid editorial guide for residents and prospective movers. Council tax, Article 4 glazing rules, coastal flood insurance, rail engineering closures, road-distance school odds, and Sussex beyond the seafront.
+        </p>
+        <div class="hero-actions">
+          <a href="/governance/" class="btn btn--primary">Start Chapter 01</a>
+          <a href="/hove-pulse/" class="btn btn--secondary">Live Hove Pulse</a>
+        </div>
+      </div>
+
+      <figure class="hero-media">
+        <img
+          src="/images/hove-hero.jpg"
+          alt="Editorial architectural illustration of Victorian stucco avenues along Hove seafront, timber groynes, shingle beach, and distant chalk cliffs"
+          width="1408"
+          height="768"
+          fetchpriority="high"
+        />
+        <figcaption class="hero-caption">
+          The Avenues meeting Kingsway, the groyne field, and the chalk escarpment east toward the Seven Sisters.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Verified Snapshot Strip -->
+  <section class="snapshot-strip" aria-label="Key verified figures">
+    <div class="container snapshot-grid">
+      <div class="snapshot-item">
+        <span class="snapshot-val">£2,579.44</span>
+        <span class="snapshot-lbl">2026/27 Band D Council Tax (BHCC unitary)</span>
+      </div>
+      <div class="snapshot-item">
+        <span class="snapshot-val">Mon–Sun</span>
+        <span class="snapshot-lbl">Zone N parking controls, 9am to 8pm daily</span>
+      </div>
+      <div class="snapshot-item">
+        <span class="snapshot-val">+25 m</span>
+        <span class="snapshot-lbl">Seaward beach growth from nine new groynes</span>
+      </div>
+      <div class="snapshot-item">
+        <span class="snapshot-val">~1,900 hrs</span>
+        <span class="snapshot-lbl">Annual sunshine vs 1,693 hrs in London (Kew)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick-Jump Chapter Grid -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Contents</span>
+        <h2>Seven chapters for Central Hove &amp; Sussex</h2>
+        <p>
+          Chapters one to four cover the rules, risks, and infrastructure that shape daily decisions. Chapters five and six cover settling in and the county beyond the borough line. Chapter seven tracks fresh local headlines weekly.
+        </p>
+      </div>
+
+      <div class="chapter-cards">
+        {CHAPTERS.map((chapter) => (
+          <a
+            href={chapter.slug}
+            class:list={['chapter-card', chapter.isLive && 'chapter-card--pulse']}
+          >
+            <div class="chapter-card-top">
+              <span class="chapter-card-num">Chapter {chapter.number}</span>
+              <span class="chapter-card-meta">{chapter.readingTime}</span>
+            </div>
+            <h3 class="chapter-card-title">{chapter.title}</h3>
+            <p class="chapter-card-desc">{chapter.subtitle}</p>
+            <ul class="chapter-card-topics" aria-label="Key topics">
+              {chapter.keyTopics.map((topic) => (
+                <li>{topic}</li>
+              ))}
+            </ul>
+            <span class="chapter-card-cta">
+              {chapter.isLive ? 'Read latest headlines →' : 'Read chapter →'}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Four Assumptions Newcomers Get Wrong -->
+  <section class="section section--tinted">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Before You Plan</span>
+        <h2>Four assumptions newcomers get wrong about Hove</h2>
+        <p>
+          Most costly surprises come from relying on mental maps, national rules, or hearsay rather than primary Brighton &amp; Hove documentation.
+        </p>
+      </div>
+
+      <div class="myths-grid">
+        <article class="myth-card">
+          <span class="myth-num">01</span>
+          <h3>The Avenues run west to east</h3>
+          <p>
+            Fourth Avenue is the <strong>westernmost</strong> numbered avenue, not the closest to Brighton. Moving east: Fourth, Third, Grand, Second, First, then Adelaide Crescent and Palmeira Square. That places Fourth to Second directly inside the new groyne scheme.
+          </p>
+        </article>
+
+        <article class="myth-card">
+          <span class="myth-num">02</span>
+          <h3>Hove is not in East Sussex Council</h3>
+          <p>
+            Brighton &amp; Hove has been an independent unitary authority since 1997. Searches for “East Sussex school catchments” or “East Sussex garden waste” return rules that do not apply west of Saltdean.
+          </p>
+        </article>
+
+        <article class="myth-card">
+          <span class="myth-num">03</span>
+          <h3>School distance follows roads, not straight lines</h3>
+          <p>
+            Primary tie-breaks use OS shortest paved and lit road routes—typically <strong>15–30% longer</strong> than a mapping app’s crow-flies pin, with no shortcuts across Hove Lawns. Split-site schools like West Hove Infant are separate preferences.
+          </p>
+        </article>
+
+        <article class="myth-card">
+          <span class="myth-num">04</span>
+          <h3>The coast is wetter than London</h3>
+          <p>
+            Shoreham Airport records <strong>753 mm</strong> of annual rain versus 628 mm at Kew—20% wetter, despite 12% more sunshine. August peaks are 2.4°C cooler than London, yet January daytime highs offer no warmth advantage.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inline Address Dossiers Waitlist -->
+  <section class="section">
+    <div class="container">
+      <WaitlistCallout variant="inline" idPrefix="home-wl" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 4rem 0 3.25rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--cream) 0%, #F5F1EB 100%);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr);
+    gap: 2.75rem 3.5rem;
+    align-items: center;
+  }
+
+  .hero-copy h1 {
+    font-size: var(--text-hero);
+    line-height: 1.1;
+    margin: 0.75rem 0 1.25rem;
+    letter-spacing: -0.022em;
+  }
+
+  .hero-lead {
+    font-size: 1.125rem;
+    line-height: 1.62;
+    color: var(--ink-muted);
+    margin-bottom: 1.85rem;
+    max-width: 52ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .hero-media {
+    margin: 0;
+  }
+
+  .hero-media img {
+    width: 100%;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-card);
+  }
+
+  .hero-caption {
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+    color: var(--ink-subtle);
+    font-style: italic;
+  }
+
+  .snapshot-strip {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 1.6rem 0;
+  }
+
+  .snapshot-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
+  }
+
+  .snapshot-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    border-left: 2px solid rgba(200, 109, 72, 0.75);
+    padding-left: 0.9rem;
+  }
+
+  .snapshot-val {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+  }
+
+  .snapshot-lbl {
+    font-size: 0.82rem;
+    color: rgba(250, 248, 245, 0.76);
+    line-height: 1.35;
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+
+  .section--tinted {
+    background: var(--paper-alt);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-head {
+    max-width: 62ch;
+    margin-bottom: 2.25rem;
+  }
+
+  .section-head h2 {
+    border-top: none;
+    padding-top: 0;
+    margin: 0.45rem 0 0.75rem;
+  }
+
+  .section-head p {
+    color: var(--ink-muted);
+    margin-bottom: 0;
+  }
+
+  .chapter-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+
+  .chapter-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 2.5px solid var(--navy);
+    border-radius: var(--radius-md);
+    padding: 1.45rem 1.45rem 1.3rem;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow-subtle);
+    transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .chapter-card:hover {
+    border-color: var(--terracotta);
+    border-top-color: var(--terracotta);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .chapter-card--pulse {
+    border-top-color: var(--terracotta);
+    background: linear-gradient(180deg, #FFFDFB 0%, var(--terracotta-soft) 100%);
+  }
+
+  .chapter-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.7rem;
+    gap: 0.5rem;
+  }
+
+  .chapter-card-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--terracotta-dark);
+    font-weight: 500;
+  }
+
+  .chapter-card-meta {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-subtle);
+  }
+
+  .chapter-card-title {
+    font-family: var(--font-serif);
+    font-size: 1.28rem;
+    font-weight: 500;
+    line-height: 1.24;
+    color: var(--navy);
+    margin: 0 0 0.65rem 0;
+  }
+
+  .chapter-card-desc {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    margin: 0 0 1.1rem 0;
+    flex: 1;
+    max-width: none;
+  }
+
+  .chapter-card-topics {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.1rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .chapter-card-topics li {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.16rem 0.48rem;
+    background: var(--paper-alt);
+    color: var(--navy-soft);
+    border-radius: 3px;
+    margin: 0;
+  }
+
+  .chapter-card--pulse .chapter-card-topics li {
+    background: rgba(255, 255, 255, 0.78);
+    color: var(--terracotta-dark);
+  }
+
+  .chapter-card-cta {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .chapter-card:hover .chapter-card-cta {
+    color: var(--terracotta-dark);
+  }
+
+  .myths-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .myth-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+  }
+
+  .myth-num {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--terracotta-dark);
+    display: inline-block;
+    margin-bottom: 0.4rem;
+  }
+
+  .myth-card h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.2rem;
+  }
+
+  .myth-card p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+    max-width: none;
+  }
+
+  @media (max-width: 980px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .chapter-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .snapshot-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      padding: 2.5rem 0 2.25rem;
+    }
+    .section {
+      padding: 2.75rem 0;
+    }
+    .chapter-cards,
+    .myths-grid,
+    .snapshot-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

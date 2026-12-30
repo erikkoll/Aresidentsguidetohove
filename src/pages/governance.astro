@@ -1,0 +1,461 @@
+---
+import ChapterLayout from '../layouts/ChapterLayout.astro';
+import Callout from '../components/Callout.astro';
+
+const sections = [
+  { id: 'who-governs', label: 'Who governs what' },
+  { id: 'the-avenues', label: 'The Avenues geography' },
+  { id: 'article-4', label: 'Conservation & Article 4' },
+  { id: 'glazing-ladder', label: 'The glazing ladder' },
+  { id: 'facade-rules', label: 'Colours & exterior clauses' },
+  { id: 'council-tax-parking', label: 'Council tax & Zone N parking' },
+];
+
+const facadeSwatches = [
+  { name: 'Magnolia', code: 'BS 4800 08 B15', hex: '#F3EAD8' },
+  { name: 'Vellum', code: 'BS 4800 08 B17', hex: '#EFE0C6' },
+  { name: 'Soft White', code: 'BS 4800 10 B15', hex: '#F5F2E6' },
+  { name: 'Buttermilk', code: 'BS 4800 08 C31', hex: '#F5E5B8' },
+  { name: 'Cream', code: 'BS 4800 10 C31', hex: '#F2E7BE' },
+  { name: 'Plain White', code: 'Smooth matt masonry', hex: '#FFFFFF' },
+];
+
+const councilBands = [
+  { band: 'A', annual: '£1,719.63', monthly12: '£143.30' },
+  { band: 'B', annual: '£2,006.23', monthly12: '£167.19' },
+  { band: 'C', annual: '£2,292.84', monthly12: '£191.07' },
+  { band: 'D (benchmark)', annual: '£2,579.44', monthly12: '£214.95', highlight: true },
+  { band: 'E', annual: '£3,152.65', monthly12: '£262.72' },
+  { band: 'F', annual: '£3,725.86', monthly12: '£310.49' },
+  { band: 'G', annual: '£4,299.07', monthly12: '£358.26' },
+  { band: 'H', annual: '£5,158.88', monthly12: '£429.91' },
+];
+
+const distances = [
+  { place: 'Promenade & shingle beach', dist: '~170–220 m', walk: '2–3 min', note: 'Straight south down the avenues' },
+  { place: 'Hove Lawns', dist: '~200 m', walk: '3 min', note: 'Pride parade & Half Marathon start' },
+  { place: 'Church Road shops, Co-op & Sainsbury’s', dist: '~230–300 m', walk: '3–4 min', note: 'Everyday high street spine' },
+  { place: 'Tesco Superstore, Church Road', dist: '~350 m', walk: '5 min', note: 'Open 8am–10pm Mon–Sat, 10–4 Sun' },
+  { place: 'Adelaide Crescent & Palmeira Square', dist: '~470 m', walk: '7 min', note: 'Classic Regency/Victorian stroll east' },
+  { place: 'King Alfred Leisure Centre', dist: '~470 m', walk: '7 min', note: 'West along the promenade' },
+  { place: 'Hove Library, Church Road', dist: '~500 m', walk: '7 min', note: 'Grade II listed Carnegie library with café' },
+  { place: 'Hove Railway Station', dist: '~0.6 mi', walk: '12–13 min', note: 'Flat walk due north' },
+  { place: '1st Central County Ground', dist: '~1.0 km', walk: '12 min', note: 'Sussex CCC, April–September' },
+  { place: 'St Ann’s Well Gardens', dist: '~1.2 km', walk: '16 min', note: 'Widely favoured neighbourhood park' },
+  { place: 'Hove Lagoon', dist: '~1.9 km', walk: '23 min', note: 'Or ~7 min by bike along seafront track' },
+  { place: 'Brighton Palace Pier', dist: '~2.6 km', walk: '32 min', note: 'Flat promenade walk east' },
+  { place: 'Brighton Railway Station', dist: '~2.7 km', walk: '35 min', note: 'Or 4 min by train from Hove' },
+];
+
+const glazingRungs = [
+  {
+    step: '1',
+    title: 'Like-for-like repair & draught-proofing',
+    consent: 'No consent needed',
+    tone: 'sage',
+    cost: '£300–600 / window',
+    desc: 'Brush seals fitted into staff and parting beads, re-cording, re-puttying, and repainting. Solves most heat loss around sash perimeters.',
+  },
+  {
+    step: '2',
+    title: 'Internal secondary glazing',
+    consent: 'No consent needed',
+    tone: 'sage',
+    cost: '£400–900 / window',
+    desc: 'Slim independent frame fitted 100–200 mm inside the original reveal. Reversible, preserves original glass and joinery, and cuts road noise far better than double glazing.',
+  },
+  {
+    step: '3',
+    title: 'Slimline units in existing sash boxes',
+    consent: 'Consent needed · uncertain',
+    tone: 'amber',
+    cost: '£900–1,600 / window',
+    desc: 'Existing sash boxes retained with new slim double-glazed units matched to original glazing profiles. Check with a pre-application enquiry first.',
+  },
+  {
+    step: '4',
+    title: 'Whole-window timber replacement',
+    consent: 'Exact replica = no consent; glazing change = consent',
+    tone: 'amber',
+    cost: '£1,200–2,500 / window',
+    desc: 'Full frame and sash replacement. Exact replicas in original material and design do not require planning consent; any glazing change does.',
+  },
+  {
+    step: '5',
+    title: 'uPVC / aluminium, casement, tilt-turn, or bars removed',
+    consent: 'Generally refused',
+    tone: 'crimson',
+    cost: 'Avoid',
+    desc: 'The Direction states plainly that aluminium or plastic replacements are generally not acceptable, and changing window opening type will not normally be granted.',
+  },
+];
+---
+
+<ChapterLayout
+  slug="/governance/"
+  title="Governance, Council Tax & Conservation Areas"
+  description="Brighton & Hove unitary governance, Sussex devolution, The Avenues Article 4 Direction A4/24, the sash window glazing ladder, 2026/27 council tax bands, and Zone N parking rules."
+  deck="Central Hove sits inside a unitary city council, a strict late-Victorian conservation area, and a seven-day-a-week controlled parking zone. These are the rules that actually govern daily life and building work."
+  sections={sections}
+>
+  <h2 id="who-governs">Who governs what</h2>
+  <p>
+    The single most common mistake made by newcomers and national search engines is assuming Hove falls under East Sussex County Council. <strong>It does not.</strong> Brighton &amp; Hove has been an independent <strong>unitary authority since 1997</strong>, legally and administratively separate from East Sussex.
+  </p>
+  <p>
+    Brighton &amp; Hove City Council (BHCC) runs its own school admissions, planning, highways, libraries, waste collection, and social care. Central Hove sits in the <strong>Central Hove ward</strong> and the <strong>Hove and Portslade</strong> parliamentary constituency. Everything east of Brighton Marina—Lewes, Newhaven, Eastbourne, Hastings, and Rye—belongs to East Sussex County Council.
+  </p>
+
+  <h3>The Sussex &amp; Brighton Strategic Authority</h3>
+  <p>
+    A new regional layer took effect in <strong>April 2026</strong>. The Sussex &amp; Brighton Combined County Authority sits above Brighton &amp; Hove, East Sussex, and West Sussex councils with strategic powers over transport, housing, skills, economic growth, and the environment. It carries a <strong>£1.14 billion</strong> long-term investment fund, though only <strong>£30.4 million</strong> has been released for its initial two years.
+  </p>
+  <p>
+    Mayoral elections originally scheduled for May 2026 were pushed back to <strong>May 2028</strong>, so the authority is currently governed by a board of constituent council leaders rather than a directly elected mayor. Separately, East Sussex is scheduled to become a single unitary council in <strong>April 2028</strong>, at which point Saltdean, Peacehaven, and Telscombe transfer into an expanded Brighton &amp; Hove City Council.
+  </p>
+
+  <Callout variant="verdict" label="Council Finances · Candid Context" title="A balanced budget, thin reserves, and long-lived legacy debts">
+    <p>
+      Brighton &amp; Hove faced a <strong>£25m shortfall for 2026/27</strong>, closing it with roughly £12.5m of savings and an application to central government for <strong>£15m of Exceptional Financial Support</strong>. External auditors Grant Thornton flagged a “significant weakness” in financial sustainability; the council holds one of the lowest reserve levels of any English unitary authority, aiming to rebuild its working balance from £8m to £12–15m over four years.
+    </p>
+    <p>
+      No Section 114 notice has been issued and a legal budget was set, but structural drags persist: a c.2003 waste PFI (~£157m still owed), a library PFI (~£15m outstanding), and roughly <strong>£32m of residual i360 debt</strong> costing around £2m a year. Expect council tax rises to track near the referendum cap while discretionary services stay tight.
+    </p>
+  </Callout>
+
+  <h2 id="the-avenues">The Avenues: reading the map correctly</h2>
+  <p>
+    Laid out from the 1870s onwards as part of the speculative <strong>West Brighton Estate</strong> on former Stanford family land, The Avenues centre on Grand Avenue. The correct order running <strong>west to east</strong> is: <strong>Fourth, Third, Grand, Second, First</strong>, followed by Adelaide Crescent and Palmeira Square.
+  </p>
+  <p>
+    Fourth Avenue was the last of the numbered avenues to begin construction (around 1880, delayed while heiress Ellen Stanford remained a minor), yet by 1890 it had overtaken Third Avenue in occupied villas. Most houses were built between 1879 and 1903 as single-family residences in late-Victorian and Arts-and-Crafts idioms, before converting into multi-flat buildings from the 1910s onward. The <strong>Hove Club</strong> (built 1897 by Samuel Denman) is Grade II listed—the only listed building on Fourth Avenue itself.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Destination from Central Hove / Avenues</th>
+          <th>Approx. Distance</th>
+          <th>On Foot</th>
+          <th>Practical Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        {distances.map((row) => (
+          <tr>
+            <td><strong>{row.place}</strong></td>
+            <td class="mono-num">{row.dist}</td>
+            <td class="mono-num">{row.walk}</td>
+            <td>{row.note}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">
+    Walking times assume a steady flat pace along the street network near the lower Avenues. Central Hove’s defining advantage is sitting roughly 200 m from the beach, 250–300 m from supermarkets, and a flat 13-minute walk south of the mainline station.
+  </p>
+
+  <h2 id="article-4">The Avenues Conservation Area &amp; Article 4 Directions</h2>
+  <p>
+    The Avenues Conservation Area was designated in <strong>1985</strong> and extended in <strong>1989</strong>, covering <strong>22.57 hectares</strong>. Two prescriptive Article 4 Directions withdraw normal permitted development rights across these streets—meaning alterations that require no permission elsewhere need formal planning consent here.
+  </p>
+
+  <div class="two-col">
+    <div class="info-panel">
+      <h4>A4/24 — The Avenues Direction (March 1991)</h4>
+      <p style="font-size:0.9rem;color:var(--ink-muted);">Ref: <code>EN/CR/IN/A4/24</code> · Covers The Avenues &amp; parts of Cliftonville and The Drive.</p>
+      <ul style="font-size:0.9rem;">
+        <li><strong>Part 1:</strong> Enlargements or alterations (including roof coverings, windows, minor alterations), roof changes, porches, sheds, hardstandings, and oil tanks.</li>
+        <li><strong>Part 2:</strong> Gates, fences or walls, new road access, and painting building exteriors.</li>
+      </ul>
+    </div>
+    <div class="info-panel">
+      <h4>A4/30 — Satellite Dishes &amp; Aerials</h4>
+      <p style="font-size:0.9rem;color:var(--ink-muted);">Ref: <code>EN/CR/IN/A4/30</code> · Covers Cliftonville, Denmark Villas, The Drive &amp; The Avenues.</p>
+      <p style="font-size:0.9rem;">
+        Planning consent is required for <strong>all satellite dishes</strong>. Consent is not normally granted where visible from the street; discreet rear gardens or roof valley gutters may be acceptable. Streaming-only avoids the issue entirely.
+      </p>
+    </div>
+  </div>
+
+  <Callout variant="verified" label="Verified Primary Text · A4/24" title="The single most useful sentence in the Direction">
+    <p>
+      <em>“The aim of the Direction is to encourage careful repair of original features, therefore like-for-like repairs will not need Consent.”</em> On windows specifically: <em>“Exact replica replacements, of the original design and material, are required and do not require Consent.”</em> In short: faithful repair is straightforward; visual alteration is hard.
+    </p>
+  </Callout>
+
+  <h2 id="glazing-ladder">The sash window glazing ladder</h2>
+  <p>
+    Most period villas in The Avenues carry single-glazed timber sashes. Before requesting quotes, check the five options below in ascending order of planning friction—and remember that in a leasehold or share-of-freehold building, <strong>freeholder consent under the lease is a separate hurdle</strong> from council consent.
+  </p>
+
+  <div class="ladder">
+    {glazingRungs.map((rung) => (
+      <div class:list={['ladder-item', `ladder-item--${rung.tone}`]}>
+        <div class="ladder-step">{rung.step}</div>
+        <div class="ladder-body">
+          <div class="ladder-head">
+            <h4>{rung.title}</h4>
+            <span class="mono-num ladder-cost">{rung.cost}</span>
+          </div>
+          <div class="ladder-meta">
+            <span class={`tag tag--${rung.tone}`}>{rung.consent}</span>
+          </div>
+          <p>{rung.desc}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <Callout variant="verdict" label="Acoustic Engineering Note" title="Why secondary glazing beats double glazing on busy corridors like Kingsway">
+    <p>
+      A sealed slimline double-glazed unit has a <strong>12–20 mm</strong> air gap. Secondary glazing sits <strong>100–200 mm</strong> inside the existing sash reveal. Acoustically, cavity width governs low-frequency traffic attenuation—two independent panes of differing glass thickness separated by a wide air gap typically outperform slim double glazing while remaining fully reversible and consent-free.
+    </p>
+    <p>
+      <em>Practical tip:</em> Scaffolding dominates high-level window costs. If a block is already scheduling external masonry redecoration, that is the moment to combine sash repairs.
+    </p>
+  </Callout>
+
+  <h2 id="facade-rules">Permitted façade colours &amp; exterior clauses</h2>
+  <p>
+    Planning consent is required to change an exterior paint colour or paint previously unpainted masonry. Under A4/24, only <strong>five smooth matt BS 4800 masonry colours plus plain white</strong> are acceptable—stone cladding and textured paints are prohibited, and semi-detached pairs must share the same colour.
+  </p>
+
+  <div class="swatch-grid" role="list" aria-label="Permitted BS 4800 façade colours">
+    {facadeSwatches.map((s) => (
+      <div class="swatch-card" role="listitem">
+        <div class="swatch-chip" style={`background:${s.hex};`} aria-hidden="true"></div>
+        <div class="swatch-info">
+          <strong>{s.name}</strong>
+          <span class="mono-num">{s.code}</span>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <ul>
+    <li><strong>Chimneys:</strong> Removing chimney stacks or pots requires consent and is usually refused. Line defective flues rather than taking stacks down.</li>
+    <li><strong>Flues, cables &amp; alarm boxes:</strong> Prominent new boiler flues or exterior cable runs can trigger consent requirements—plan rear or discreet placements.</li>
+    <li><strong>Roofs:</strong> Natural slate is required where it predominates; coloured or corrugated concrete tiles are unacceptable. Flush roof-lights are usually preferred over dormers (both need consent).</li>
+    <li><strong>Front garden walls:</strong> Erecting or demolishing boundary walls—or laying hardstanding for parking—requires consent; BHCC actively resists removing traditional front walls.</li>
+    <li><strong>Architectural details &amp; aerials:</strong> Balconies, canopies, and original blind boxes require consent to remove. TV aerials on principal façades are normally refused.</li>
+  </ul>
+
+  <h2 id="council-tax-parking">Council tax (2026/27) &amp; Zone N parking</h2>
+  <p>
+    Converted Victorian villas across Central Hove span multiple valuation bands (commonly A through E inside a single postcode depending on flat footprint). At Brighton &amp; Hove’s confirmed <strong>2026/27 rates</strong>, Band D totals <strong>£2,579.44 a year</strong>—£187 above the English average of £2,392.
+  </p>
+
+  <div class="figure-card">
+    <h3 class="figure-title">Where Band D (£2,579.44) goes in 2026/27</h3>
+    <p class="figure-subtitle">BHCC’s own precept rose 5% (2.99% general + 2% adult social care), plus Sussex Police (+5.6%) and Fire authority balance.</p>
+    <div class="bar-list">
+      <div class="bar-row">
+        <div class="bar-label">Brighton &amp; Hove City Council<span class="bar-sub">Core services &amp; adult social care</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width: 84.5%;"></div></div>
+        <div class="bar-val">£2,180.01</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Sussex Police<span class="bar-sub">Police &amp; crime precept</span></div>
+        <div class="bar-track"><div class="bar-fill bar-fill--soft" style="width: 10.9%; position:relative; background:var(--navy-soft);"></div></div>
+        <div class="bar-val">£281.91</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">East Sussex Fire Authority<span class="bar-sub">Balance of Band D bill</span></div>
+        <div class="bar-track"><div class="bar-fill bar-fill--terracotta" style="width: 4.6%;"></div></div>
+        <div class="bar-val">£117.52</div>
+      </div>
+    </div>
+    <p class="figure-caption">
+      Comparison benchmark: England Band D average is £2,392. A standard 25% single-person discount applies where eligible.
+    </p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Valuation Band</th>
+          <th>2026/27 Annual Total</th>
+          <th>12 Monthly Instalments</th>
+        </tr>
+      </thead>
+      <tbody>
+        {councilBands.map((b) => (
+          <tr class:list={[b.highlight && 'row-highlight']}>
+            <td><strong>Band {b.band}</strong></td>
+            <td class="mono-num">{b.annual}</td>
+            <td class="mono-num">{b.monthly12}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">
+    Band D (£2,579.44) is confirmed directly with Brighton &amp; Hove City Council; bands A–H follow statutory ratios. Default council billing spreads payments over ten months unless twelve instalments are requested via MyAccount.
+  </p>
+
+  <h3>Controlled Parking Zone N (Central Hove)</h3>
+  <p>
+    Central Hove sits in <strong>Zone N</strong>, one of the strictest parking zones in the city: permit bays, paid bays, and shared bays are enforced <strong>Monday to Sunday, 9am to 8pm</strong>—no Sunday amnesty and no early-evening amnesty. Overnight parking outside those hours is unrestricted. Permits have been <strong>fully digital since 3 November 2025</strong> (enforced by number plate, nothing to display in windscreens).
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Permit Type</th>
+          <th>2026 Tariff</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Resident, standard emissions</td>
+          <td class="mono-num">£193.45 / yr</td>
+          <td>Tariff effective 20 April 2026</td>
+        </tr>
+        <tr>
+          <td>Resident, low emission</td>
+          <td class="mono-num">≈£145.09 / yr</td>
+          <td>25% discount</td>
+        </tr>
+        <tr>
+          <td>Resident, high emission</td>
+          <td class="mono-num">≈£338.54 / yr</td>
+          <td>75% surcharge</td>
+        </tr>
+        <tr>
+          <td>Visitor permit</td>
+          <td class="mono-num">£4.15 / day</td>
+          <td>Capped at 50 days per resident per rolling year</td>
+        </tr>
+        <tr>
+          <td>Blue Badge resident</td>
+          <td class="mono-num">£10.60 / yr</td>
+          <td>Administrative charge only</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <Callout variant="trap" label="Parking Trap · Timing Risk" title="Zone N has a waiting list of unpublished length">
+    <p>
+      On-street parking in Central Hove is managed scarcity, not a convenience. Because visitor permits cap at <strong>50 days per rolling year</strong>—covering under two months at seven-day enforcement—check two things directly with the council before bringing a car into Zone N:
+    </p>
+    <ol>
+      <li>Current waiting-list length and whether you can join from exchange, tenancy start, or only once residency is evidenced.</li>
+      <li>What second-car surcharges or restrictions currently apply (an earlier ~£365 surcharge has fluctuated following a 2024 resolution that was not implemented).</li>
+    </ol>
+    <p>
+      With the King Alfred Leisure Centre rebuild displacing seafront parking from late 2026, <strong>one car or none</strong> (paired with the Second Avenue car club) is the realistic baseline here. See <a href="/getting-around/#driving-and-car-club">Chapter 03 for car club maths</a>.
+    </p>
+  </Callout>
+</ChapterLayout>
+
+<style>
+  .ladder {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .ladder-item {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--navy);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: 1rem 1.2rem;
+  }
+
+  .ladder-item--sage { border-left-color: var(--sage); }
+  .ladder-item--amber { border-left-color: var(--amber); }
+  .ladder-item--crimson { border-left-color: var(--crimson); }
+
+  .ladder-step {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--paper-alt);
+    color: var(--navy);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.88rem;
+    display: grid;
+    place-items: center;
+  }
+
+  .ladder-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.35rem 1rem;
+  }
+
+  .ladder-head h4 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+
+  .ladder-cost {
+    font-size: 0.82rem;
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  .ladder-meta {
+    margin: 0.35rem 0 0.45rem;
+  }
+
+  .ladder-body p {
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    margin: 0;
+    max-width: none;
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.85rem;
+    margin: 1.25rem 0 1.75rem;
+  }
+
+  .swatch-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .swatch-chip {
+    height: 54px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .swatch-info {
+    padding: 0.55rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    font-size: 0.84rem;
+  }
+
+  .swatch-info span {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .row-highlight {
+    background: var(--navy-tint);
+  }
+</style>

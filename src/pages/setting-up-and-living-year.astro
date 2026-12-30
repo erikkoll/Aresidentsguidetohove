@@ -1,0 +1,350 @@
+---
+import ChapterLayout from '../layouts/ChapterLayout.astro';
+import Callout from '../components/Callout.astro';
+import { LIVING_CALENDAR, MONTHLY_CLIMATE, WEATHER_COMPARISON } from '../data/climate-and-calendar';
+
+const sections = [
+  { id: 'utilities-broadband', label: 'Broadband, water & power' },
+  { id: 'health-and-nhs', label: 'GPs, dentists & hospitals' },
+  { id: 'bins-and-shopping', label: 'Bins, tips & shopping' },
+  { id: 'weather-vs-london', label: 'Weather vs London' },
+  { id: 'living-calendar', label: 'Month-by-month calendar' },
+  { id: 'sport-and-checklist', label: 'Sport & first 30 days' },
+];
+---
+
+<ChapterLayout
+  slug="/setting-up-and-living-year/"
+  title="Setting Up & The Living Year"
+  description="Hard water, Openreach full-fibre rollout, NHS GP & dentist access, recycling & retail, Met Office weather compared to London, Sussex sport, and the 12-month Hove calendar."
+  deck="The practical realities of everyday life in Central Hove: a different water company, seriously hard chalk water, full fibre under construction, tighter NHS dental access, and a sharper coastal rhythm across the year."
+  sections={sections}
+>
+  <h2 id="utilities-broadband">Broadband, hard water &amp; power</h2>
+  <div class="two-col">
+    <div class="info-panel">
+      <span class="tag tag--navy">Water &amp; Power</span>
+      <h3 style="margin-top:0.55rem;">Southern Water &amp; ~274 ppm chalk water</h3>
+      <p style="font-size:0.92rem;">
+        Brighton &amp; Hove (BN3) is supplied by <strong>Southern Water</strong>, unlike much of inland East Sussex (South East Water)—which is why regional hosepipe bans often diverge between Hove and Lewes.
+      </p>
+      <p style="font-size:0.92rem;">
+        Water hardness in BN3 averages roughly <strong>274 ppm CaCO₃ (~19° Clark)</strong>: solidly hard to very hard. Expect kettle limescale within weeks; budget for routine descaling or a water softener. Electricity distribution runs via <strong>UK Power Networks</strong> (call <strong>105</strong> for power cuts).
+      </p>
+    </div>
+
+    <div class="info-panel">
+      <span class="tag tag--terracotta">Broadband Reality</span>
+      <h3 style="margin-top:0.55rem;">FTTC now, Full Fibre in build</h3>
+      <p style="font-size:0.92rem;">
+        Price-comparison sites often display only part-fibre FTTC deals (~66–67 Mbps down, up to <strong>76/15 Mbps</strong>). Check Openreach’s own address checker directly: parts of Central Hove show <strong>Full Fibre (up to 1600/115 Mbps)</strong> marked <em>“building in this area now”</em> with no published switch-on date.
+      </p>
+      <p style="font-size:0.92rem;">
+        <strong>Practical strategy:</strong> Take a <strong>12-month FTTC contract</strong> rather than 24 months, register for Openreach updates, and check <strong>CityFibre</strong> and <strong>Hyperoptic</strong> directly (common in larger Victorian conversions). Upload speed (15 Mbps vs 115 Mbps) is the real remote-work bottleneck.
+      </p>
+    </div>
+  </div>
+  <p style="font-size:0.92rem;color:var(--ink-muted);">
+    <strong>Mobile signal:</strong> Indoor 4G reaches 97.7% of Brighton &amp; Hove premises overall, yet dense Victorian masonry creates localised BN3 black spots—enable <strong>Wi-Fi Calling</strong> as standard and check Ofcom’s postcode map before signing a long mobile contract.
+  </p>
+
+  <h2 id="health-and-nhs">GPs, dentists, hospitals &amp; maternity</h2>
+  <p>
+    On <strong>1 April 2026</strong>, NHS Sussex merged with NHS Surrey Heartlands to form <strong>NHS Surrey and Sussex</strong>. Because GP accepting lists shift week to week, register promptly after moving in.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>GP Practice</th>
+          <th>Address &amp; Phone</th>
+          <th>Central Hove Status Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Trinity Medical Centre</strong></td>
+          <td>1 Goldstone Villas, BN3 3AT · <span class="mono-num">01273 736030</span></td>
+          <td><span class="tag tag--sage">Accepting (check live)</span> Under 0.5 mi; right beside Hove station.</td>
+        </tr>
+        <tr>
+          <td><strong>WellBN Healthcare</strong></td>
+          <td>18–19 Western Rd, BN3 1AE · <span class="mono-num">01273 772020</span></td>
+          <td><span class="tag tag--sage">Online registration</span> Federation with three local branches; easy backup.</td>
+        </tr>
+        <tr>
+          <td><strong>Charter Medical Centre</strong></td>
+          <td>88 Davigdor Rd, BN3 1RF</td>
+          <td><span class="tag tag--navy">~1 mi</span> Frequently listed as accepting new patients.</td>
+        </tr>
+        <tr>
+          <td><strong>Palmeira Surgery</strong></td>
+          <td>19–20 Palmeira Ave, BN3 2FA</td>
+          <td><span class="tag tag--stone">Call directly</span> Very close geographically; status fluctuates.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">
+    Naming trap: <strong>The Hove Practice</strong> (86 Church Road) is a private GP clinic, easily confused with the separate NHS Church Road Practice.
+  </p>
+
+  <ul>
+    <li><strong>Dentists:</strong> Registering as a new NHS dental patient in Brighton &amp; Hove is genuinely difficult after local contract hand-backs. Check NHS.uk daily and call <strong>NHS 111</strong> for city-wide urgent triage. By contrast, Brighton &amp; Hove has a deep private and mixed-practice dental market with rapid availability—and regular hygienist visits are well worth prioritising in a hard-water area.</li>
+    <li><strong>Royal Sussex County Hospital (Eastern Rd, BN2 5BF):</strong> Main acute A&amp;E. The Louisa Martindale Building opened in 2023; Stage 2 (new <strong>Sussex Cancer Centre</strong>) starts 2026 for a 2029 opening. Note the December 2025 CQC rating of <em>requires improvement</em> for maternity and urgent &amp; emergency care.</li>
+    <li><strong>Urgent Treatment Centre:</strong> Brighton Station Health Centre (84–87 Queens Rd, BN1 3XE · <span class="mono-num">0333 321 0946</span>), open <strong>8am–8pm daily</strong> including bank holidays. Default stop for urgent non-emergencies.</li>
+    <li><strong>Hove Polyclinic (Nevill Ave, BN3 7HY):</strong> Outpatients, X-ray, and phlebotomy, Mon–Fri 8:30–5 only (free parking; <em>not</em> urgent care).</li>
+    <li><strong>Maternity:</strong> Self-refer via <code>sussexlmns.org</code> choosing home birth, Royal Sussex (Thomas Kemp Tower), or Princess Royal Hospital (Haywards Heath).</li>
+  </ul>
+
+  <h2 id="bins-and-shopping">Bins, tips, daily food &amp; retail</h2>
+  <p>
+    Most converted Avenues flats share <strong>communal bin stores</strong>. Brighton &amp; Hove completed its city-wide <strong>food-waste rollout in March 2026</strong> (~600 communal food-waste bins installed for flatted streets from January 2026). Overall recycling sat at <strong>27%</strong> (vs England’s 44% average), driven largely by high-density flats and contamination.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Council Waste Service</th>
+          <th>2026 Charge</th>
+          <th>How to Arrange</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Garden waste subscription</td><td class="mono-num">£97 / yr per bin</td><td>Fortnightly via BHCC MyAccount (up to 3 bins)</td></tr>
+        <tr><td>Bulky waste (up to 3 items)</td><td class="mono-num">£60 (+£12 extra)</td><td>Call 01273 290 798 (Mon–Fri 9:30–1:30); 7–14 day wait</td></tr>
+        <tr><td>White goods (each)</td><td class="mono-num">£45</td><td>Fridge, washer, cooker, appliance collection</td></tr>
+        <tr><td>Leaving items on pavement</td><td class="mono-num">£400 fine</td><td>Treated as fly-tipping</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:0.93rem;">
+    <strong>Public recycling sites (tips):</strong> <strong>Hove</strong> (Old Shoreham Rd, BN3 7AE — Mon–Fri 8–4:30, Sat 8:30–1:30, Sun 10:30–1:30, closed BH) and <strong>Brighton</strong> (Wilson Ave, Whitehawk, BN2 5PA — Mon–Fri 8–4:30, wknd/BH 9–5). <em>Note:</em> Hollingdean is an operational depot, <strong>not</strong> a public tip. Check van/booking rules before loading up.
+  </p>
+
+  <h3>Shopping snapshot</h3>
+  <ul>
+    <li><strong>Everyday food:</strong> Church Road’s Co-op, Sainsbury’s, and Tesco Superstore (8am–10pm Mon–Sat, 10–4 Sun), plus Tesco Express on Western Road (7am–11pm). <strong>Waitrose Hove</strong> is on Nevill Road up by Hove Park (~2+ miles north)—not a local foot-errand. For fresh produce, use <strong>Brighton Open Market</strong> (open 7 days off London Road).</li>
+    <li><strong>Non-food retail (3.63% vacancy vs ~14% UK avg):</strong> <strong>IKEA</strong> opened a 6,000-product city store inside Churchill Square in August 2025 (full warehouse remains Croydon, ~1 hr). <strong>Cotswold Outdoor</strong> (186 Western Rd, with Runners Need &amp; Snow+Rock) and <strong>Decathlon</strong> (136 North St) serve Downs walkers. Vintage furniture clusters along <strong>Blatchington Road</strong> (Department Flea Market). <strong>No John Lewis and no Uniqlo</strong> exist in Brighton &amp; Hove.</li>
+  </ul>
+
+  <h2 id="weather-vs-london">Hove against London: the weather, with numbers</h2>
+  <p>
+    Met Office 1991–2020 long-term averages compare <strong>Shoreham Airport</strong> (nearest official station to Hove, 4 miles west) against <strong>Kew Gardens</strong> (comparable low-lying London station). Two coastal assumptions turn out backwards: Hove is sunnier and cooler in summer, yet <strong>20% wetter</strong> than London—and no warmer on January afternoons.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Measure (1991–2020)</th>
+          <th>Hove / Shoreham</th>
+          <th>London / Kew</th>
+          <th>What You Notice</th>
+        </tr>
+      </thead>
+      <tbody>
+        {WEATHER_COMPARISON.map((row) => (
+          <tr>
+            <td><strong>{row.measure}</strong></td>
+            <td class="mono-num"><strong>{row.hove}</strong></td>
+            <td class="mono-num">{row.london}</td>
+            <td style="font-size:0.89rem;">{row.note}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <Callout variant="note" label="Coastal Microclimate" title="Five things newcomers moving from inland cities notice immediately">
+    <ul>
+      <li><strong>Afternoon sea breeze:</strong> Caps summer heatwaves noticeably below inland temperatures; open seafront nights sleep cooler without a dense urban heat island.</li>
+      <li><strong>Sea fret:</strong> Warm spring/early-summer sunshine can turn misty grey on the prom within 20 minutes while staying bright a mile inland.</li>
+      <li><strong>Wind chill:</strong> “Feels five degrees colder on the front” is real even when monthly thermometers look gentle—keep a windproof layer by the door year-round.</li>
+      <li><strong>Salt air:</strong> Accelerates wear on bike drivetrains, hinges, railings, and painted timber sashes. Rinse bikes after blustery prom rides.</li>
+      <li><strong>Two-month sea lag:</strong> Water peaks at <strong>17–19°C in August</strong> and holds <strong>14–17°C into September</strong>, making autumn far warmer for swimming than June.</li>
+    </ul>
+  </Callout>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Max °C</th>
+          <th>Min °C</th>
+          <th>Rain (mm)</th>
+          <th>Rain Days</th>
+          <th>Wind (kn)</th>
+          <th>Sea Temp</th>
+        </tr>
+      </thead>
+      <tbody>
+        {MONTHLY_CLIMATE.map((m) => (
+          <tr>
+            <td><strong>{m.month}</strong></td>
+            <td class="mono-num">{m.maxC.toFixed(1)}</td>
+            <td class="mono-num">{m.minC.toFixed(1)}</td>
+            <td class="mono-num">{m.rainMm}</td>
+            <td class="mono-num">{m.rainDays.toFixed(1)}</td>
+            <td class="mono-num">{m.windKn.toFixed(1)}</td>
+            <td class="mono-num">{m.seaC}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">
+    Annual averages: 14.4°C max, 7.2°C min, 753 mm rain across 119 rain days, mean wind 9.1 knots. Source: Met Office 1991–2020 climate normals (Shoreham Airport).
+  </p>
+
+  <h2 id="living-calendar">The Hove year, month by month</h2>
+  <p>
+    Coastal living carries sharper seasonal swings than inland cities—quiet empty promenades in January, packed seafront spectacles across summer, and major events starting right on Hove Lawns.
+  </p>
+
+  <div class="calendar-grid">
+    {LIVING_CALENDAR.map((item) => (
+      <article class="cal-card">
+        <div class="cal-head">
+          <span class="cal-month">{item.month}</span>
+          <span class={`tag ${item.disruption === 'High' ? 'tag--crimson' : item.disruption === 'Moderate' ? 'tag--amber' : 'tag--sage'}`}>
+            {item.disruption} road/crowd impact
+          </span>
+        </div>
+        <h4>{item.headline}</h4>
+        <p>{item.summary}</p>
+        <ul>
+          {item.highlights.map((h) => <li>{h}</li>)}
+        </ul>
+      </article>
+    ))}
+  </div>
+
+  <h2 id="sport-and-checklist">Local sport &amp; first 30 days checklist</h2>
+  <div class="two-col">
+    <div class="info-panel">
+      <h4>Sussex CCC · 1st Central County Ground</h4>
+      <p style="font-size:0.9rem;">
+        A 12-minute walk from Central Hove (Eaton Road), home to Sussex since 1872. County Championship bookends April–May &amp; September; Vitality Blast T20 runs late May–mid-July. Adult membership ~£275/yr (2026). <em>Note:</em> The Hundred does not visit Hove (nearest host: Southampton).
+      </p>
+    </div>
+    <div class="info-panel">
+      <h4>Brighton &amp; Hove Albion · Amex Stadium</h4>
+      <p style="font-size:0.9rem;">
+        4 miles away at Falmer (~45 min door-to-turnstile via Brighton station, 9 min onward). Match tickets include free local train/bus travel windows; budget 20–40 min post-match station queues. Join <strong>MyAlbion+</strong> early to accrue consecutive loyalty points—and check BHAFC Women (WSL) at Broadfield Stadium (new 10,000-seat Falmer women’s stadium targeted 2030/31).
+      </p>
+    </div>
+  </div>
+
+  <h3>Interactive First 30 Days Checklist</h3>
+  <div class="checklist-group">
+    <div class="checklist-card">
+      <h4>Before Moving In</h4>
+      <label class="checklist-item"><input type="checkbox" /><span>Ask BHCC for current Zone N permit waiting-list length &amp; eligibility date</span></label>
+      <label class="checklist-item"><input type="checkbox" /><span>Check Openreach, CityFibre &amp; Hyperoptic directly; prefer 12-month FTTC</span></label>
+      <label class="checklist-item"><input type="checkbox" /><span>Request full buildings insurance schedule &amp; undefended flood zone report</span></label>
+      <label class="checklist-item"><input type="checkbox" /><span>Confirm communal food-waste bin &amp; refuse store location</span></label>
+    </div>
+
+    <div class="checklist-card">
+      <h4>Week One</h4>
+      <label class="checklist-item"><input type="checkbox" /><span>Register with Trinity Medical Centre or WellBN online before needed</span></label>
+      <label class="checklist-item"><input type="checkbox" /><span>Set up council tax via MyAccount (request 12 monthly instalments if preferred)</span></label>
+      <label class="checklist-item"><input type="checkbox" /><span>Submit opening meter readings; verify Southern Water account</span></label>
+      <label class="checklist-item"><input type="checkbox" /><span>Stock a kettle descaler for ~274 ppm hard chalk water</span></label>
+    </div>
+
+    <div class="checklist-card">
+      <h4>Month One</h4>
+      <label class="checklist-item"><input type="checkbox" /><span>Time London trips both ways: direct from Hove vs changing at Brighton</span></label>
+      <label class="checklist-item"><input type="checkbox" /><span>Save Oct–Nov 2026 &amp; 13–21 Feb 2027 rail closures into your calendar</span></label>
+      <label class="checklist-item"><input type="checkbox" /><span>Join Co-wheels car club for access to the Second Avenue bay</span></label>
+      <label class="checklist-item"><input type="checkbox" /><span>Read Hove Civic Society planning notes &amp; walk up to Devil’s Dyke</span></label>
+    </div>
+  </div>
+
+  <h3>Essential local numbers</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Service</th><th>Number / URL</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>BHCC Council Tax</td><td class="mono-num">01273 291 291 (Mon–Fri 9:30–1:30)</td></tr>
+        <tr><td>BHCC Bulky Waste</td><td class="mono-num">01273 290 798 (Mon–Fri 9:30–1:30)</td></tr>
+        <tr><td>BHCC School Admissions</td><td class="mono-num">01273 293 653</td></tr>
+        <tr><td>Urgent Treatment Centre (Brighton Station)</td><td class="mono-num">0333 321 0946 (8am–8pm daily)</td></tr>
+        <tr><td>NHS non-emergency / dental triage</td><td class="mono-num">111</td></tr>
+        <tr><td>Power cut (UK Power Networks)</td><td class="mono-num">105</td></tr>
+      </tbody>
+    </table>
+  </div>
+</ChapterLayout>
+
+<style>
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 2.25rem;
+  }
+
+  .cal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.25rem;
+  }
+
+  .cal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .cal-month {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--terracotta-dark);
+  }
+
+  .cal-card h4 {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 500;
+    margin: 0 0 0.4rem;
+    color: var(--navy);
+  }
+
+  .cal-card p {
+    font-size: 0.89rem;
+    color: var(--ink-muted);
+    margin: 0 0 0.55rem;
+    max-width: none;
+  }
+
+  .cal-card ul {
+    font-size: 0.84rem;
+    margin: 0;
+    padding-left: 1.15rem;
+    color: var(--ink);
+  }
+
+  .cal-card li {
+    margin-bottom: 0.22rem;
+  }
+
+  @media (max-width: 720px) {
+    .calendar-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

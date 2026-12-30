@@ -1,0 +1,192 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { CHAPTERS, SITE_TITLE } from '../data/navigation';
+import WaitlistCallout from '../components/WaitlistCallout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogType = 'website',
+  jsonLd,
+} = Astro.props;
+
+const siteOrigin = (Astro.site?.toString() || 'https://residentsguidetohove.uk/').replace(/\/$/, '');
+const canonicalUrl = `${siteOrigin}${canonicalPath}`;
+const fullTitle = canonicalPath === '/' ? title : `${title} · ${SITE_TITLE}`;
+const currentPath = Astro.url.pathname;
+const footerWaitlistId = `footer-wl-${canonicalPath.replace(/[^a-z0-9]/gi, '') || 'home'}`;
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:site_name" content={SITE_TITLE} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:image" content={`${siteOrigin}/images/hove-hero.jpg`} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand-mark" aria-label={`${SITE_TITLE} home`}>
+          <span class="brand-icon" aria-hidden="true">H</span>
+          <span class="brand-text">{SITE_TITLE}</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Chapters">
+          {CHAPTERS.map((chapter) => {
+            const active = currentPath === chapter.slug;
+            return (
+              <a
+                href={chapter.slug}
+                class:list={[chapter.isLive && 'nav-pulse', active && 'is-active']}
+                aria-current={active ? 'page' : undefined}
+              >
+                {chapter.shortNavTitle}
+              </a>
+            );
+          })}
+        </nav>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="mobile-nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          <span>Chapters</span>
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="nav-drawer" id="mobile-nav-drawer" hidden>
+      <nav aria-label="Mobile chapters navigation">
+        <ul class="nav-drawer-list">
+          <li>
+            <a href="/" class:list={[currentPath === '/' && 'is-active']}>
+              <span class="nav-drawer-num">00</span>
+              <span>Overview & Contents</span>
+            </a>
+          </li>
+          {CHAPTERS.map((chapter) => {
+            const active = currentPath === chapter.slug;
+            return (
+              <li>
+                <a href={chapter.slug} class:list={[active && 'is-active']}>
+                  <span class="nav-drawer-num">{chapter.number}</span>
+                  <span>{chapter.title}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </div>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <p class="footer-brand">{SITE_TITLE}</p>
+            <p class="footer-desc">
+              An independent, calm editorial reference for Central Hove, The Avenues, and the Sussex coast. Compiled and verified against primary council, transport, admissions, coastal, and meteorological sources.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">Chapters</h2>
+            <ul class="footer-links">
+              <li><a href="/">Overview & Contents</a></li>
+              {CHAPTERS.map((c) => (
+                <li><a href={c.slug}>{c.number} · {c.shortNavTitle}</a></li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="footer-waitlist-col">
+            <WaitlistCallout variant="footer" idPrefix={footerWaitlistId} />
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>Verified against primary sources · Central Hove &amp; The Avenues · Civic data checked August 2026</span>
+          <span>Live news feed links directly to original local publishers.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.getElementById('mobile-nav-toggle');
+      const drawer = document.getElementById('mobile-nav-drawer');
+
+      if (toggle && drawer) {
+        toggle.addEventListener('click', () => {
+          const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!isOpen));
+          drawer.classList.toggle('is-open', !isOpen);
+          drawer.hidden = isOpen;
+        });
+
+        drawer.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            toggle.setAttribute('aria-expanded', 'false');
+            drawer.classList.remove('is-open');
+            drawer.hidden = true;
+          });
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            toggle.setAttribute('aria-expanded', 'false');
+            drawer.classList.remove('is-open');
+            drawer.hidden = true;
+            toggle.focus();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

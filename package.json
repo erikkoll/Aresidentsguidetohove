@@ -1,0 +1,17 @@
+{
+  "name": "residents-guide-to-hove",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A calm, verified static editorial guide to living in Central Hove and Sussex.",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4321",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4321",
+    "update-feed": "node scripts/update-feed.mjs",
+    "check:privacy": "node scripts/check-privacy.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.5"
+  }
+}

@@ -1,0 +1,67 @@
+---
+interface Props {
+  variant?: 'footer' | 'sidebar' | 'inline';
+  idPrefix: string;
+}
+
+const { variant = 'footer', idPrefix } = Astro.props;
+const inputId = `${idPrefix}-email`;
+const msgId = `${idPrefix}-msg`;
+const formId = `${idPrefix}-form`;
+---
+
+<div class:list={['waitlist-card', `waitlist-card--${variant}`]}>
+  <div>
+    <div class="waitlist-eyebrow">Coming Soon · Custom Postcode Briefings</div>
+    <h3 class="waitlist-title">Moving to a specific UK address? Join the waitlist for custom Address Dossiers</h3>
+    <p class="waitlist-copy">
+      Verified flood risk, Article 4 rules, road-distance school checks, broadband build status, and rail economics compiled for a single postcode before you exchange.
+    </p>
+  </div>
+  <div>
+    <form class="waitlist-form" id={formId} data-waitlist-form novalidate>
+      <label class="sr-only" for={inputId}>Email address for Address Dossiers waitlist</label>
+      <input
+        id={inputId}
+        class="waitlist-input"
+        type="email"
+        name="email"
+        autocomplete="email"
+        placeholder="you@example.com"
+        required
+      />
+      <button type="submit" class="btn btn--terracotta">Join waitlist</button>
+    </form>
+    <p class="waitlist-msg" id={msgId} role="status" aria-live="polite" hidden></p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-waitlist-form]').forEach((form) => {
+    if (form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const input = form.querySelector<HTMLInputElement>('input[type="email"]');
+      const msg = form.parentElement?.querySelector<HTMLParagraphElement>('.waitlist-msg');
+      if (!input || !msg) return;
+
+      const email = input.value.trim();
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      msg.hidden = false;
+      if (!valid) {
+        msg.className = 'waitlist-msg waitlist-msg--err';
+        msg.textContent = 'Please enter a valid email address to join the waitlist.';
+        input.focus();
+        return;
+      }
+
+      msg.className = 'waitlist-msg waitlist-msg--ok';
+      msg.textContent =
+        'Thanks — your address has been noted for the Address Dossiers waitlist preview. No personal data is transmitted on this static preview.';
+      form.reset();
+    });
+  });
+</script>

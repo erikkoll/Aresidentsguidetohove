@@ -1,0 +1,382 @@
+---
+import ChapterLayout from '../layouts/ChapterLayout.astro';
+import Callout from '../components/Callout.astro';
+import {
+  CINEMAS,
+  DAY_TRIPS,
+  LONG_TRAILS,
+  MARKETS,
+  RACES,
+  SDW_STAGES,
+  VINEYARDS,
+  WALKS,
+} from '../data/downs-and-sussex';
+
+const sections = [
+  { id: 'doorstep-walks', label: 'Doorstep walks & buses' },
+  { id: 'interactive-explorer', label: 'Filterable Sussex directory' },
+  { id: 'south-downs-way', label: 'South Downs Way & trails' },
+  { id: 'safety-notes', label: 'Chalk, ticks & cliff safety' },
+  { id: 'bonfire-and-calendar', label: 'Lewes Bonfire & county calendar' },
+];
+---
+
+<ChapterLayout
+  slug="/downs-and-sussex/"
+  title="Walking the Downs & Sussex Beyond Hove"
+  description="Filterable directory of South Downs walks, independent cinemas, Sussex markets, sparkling vineyards, and coastal day trips reachable from Hove—plus the South Downs Way by weekend stage."
+  deck="Within an hour of Central Hove sit England’s most dramatic chalk cliffs, a National Park you can reach on foot, a serious sparkling wine region, and the largest Bonfire Night in the world."
+  sections={sections}
+>
+  <h2 id="doorstep-walks">Three routes requiring zero car, plus key walking buses</h2>
+  <div class="two-col">
+    <div class="info-panel">
+      <h4>Flat seafront routes</h4>
+      <ul style="font-size:0.9rem;">
+        <li><strong>West to Shoreham Beach (5–6 mi):</strong> Tarmac prom past Hove Beach Park and Portslade; direct train back (9–12 min).</li>
+        <li><strong>East via Undercliff (9 mi):</strong> Prom past the Marina then 2.8 mi sheltered cliff path to Saltdean; return on Coaster 12. Check winter rockfall closures.</li>
+      </ul>
+    </div>
+    <div class="info-panel">
+      <h4>Hidden route north &amp; buses to memorise</h4>
+      <ul style="font-size:0.9rem;">
+        <li><strong>Devil’s Dyke via NCR 20 (4 mi):</strong> Disused railway line rising gently from Hangleton right onto the ridge—no timetable needed.</li>
+        <li><strong>Buses:</strong> <strong>Coaster 12/12A/12X</strong> (Brighton→Eastbourne every 15–20 min), <strong>Breeze 77</strong> (Devil’s Dyke), <strong>Breeze 79</strong> (summer Ditchling Beacon).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="interactive-explorer">Filterable Sussex directory</h2>
+  <p>
+    Switch between walks, cinemas, markets, vineyards, and day trips—then filter by difficulty, access, or category or search by keyword.
+  </p>
+
+  <!-- Tabs -->
+  <div class="explorer-tabs" role="tablist" aria-label="Sussex directory categories">
+    <button class="explorer-tab" role="tab" type="button" id="tab-walks" aria-selected="true" aria-controls="panel-walks" data-tab="walks">
+      Walks ({WALKS.length})
+    </button>
+    <button class="explorer-tab" role="tab" type="button" id="tab-cinemas" aria-selected="false" aria-controls="panel-cinemas" data-tab="cinemas">
+      Cinemas ({CINEMAS.length})
+    </button>
+    <button class="explorer-tab" role="tab" type="button" id="tab-markets" aria-selected="false" aria-controls="panel-markets" data-tab="markets">
+      Markets ({MARKETS.length})
+    </button>
+    <button class="explorer-tab" role="tab" type="button" id="tab-vineyards" aria-selected="false" aria-controls="panel-vineyards" data-tab="vineyards">
+      Vineyards ({VINEYARDS.length})
+    </button>
+    <button class="explorer-tab" role="tab" type="button" id="tab-trips" aria-selected="false" aria-controls="panel-trips" data-tab="trips">
+      Day Trips ({DAY_TRIPS.length})
+    </button>
+  </div>
+
+  <!-- Walks Panel -->
+  <section class="explorer-panel" id="panel-walks" role="tabpanel" aria-labelledby="tab-walks" data-panel="walks">
+    <div class="filter-toolbar">
+      <div class="filter-pills" data-filter-group="walks">
+        <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+        <button type="button" class="filter-pill" data-filter="Easy">Easy</button>
+        <button type="button" class="filter-pill" data-filter="Moderate">Moderate</button>
+        <button type="button" class="filter-pill" data-filter="Strenuous">Strenuous</button>
+        <button type="button" class="filter-pill" data-filter="Doorstep">Doorstep</button>
+      </div>
+      <input type="search" class="search-input" data-search="walks" placeholder="Search walks…" aria-label="Search walks" />
+    </div>
+    <p class="result-count" data-count="walks">Showing {WALKS.length} of {WALKS.length} walks</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Walk</th><th>Distance</th><th>Difficulty</th><th>Access from Hove</th><th>Highlights</th></tr>
+        </thead>
+        <tbody data-tbody="walks">
+          {WALKS.map((w) => (
+            <tr data-tags={`${w.difficulty}|${w.accessType}`} data-text={`${w.name} ${w.accessDetail} ${w.highlights}`.toLowerCase()}>
+              <td><strong>{w.name}</strong></td>
+              <td class="mono-num">{w.distance}</td>
+              <td>
+                <span class={`tag ${w.difficulty === 'Easy' ? 'tag--sage' : w.difficulty === 'Moderate' ? 'tag--amber' : 'tag--crimson'}`}>
+                  {w.difficulty}
+                </span>
+              </td>
+              <td style="font-size:0.86rem;">{w.accessDetail}</td>
+              <td style="font-size:0.86rem;">{w.highlights}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Cinemas Panel -->
+  <section class="explorer-panel" id="panel-cinemas" role="tabpanel" aria-labelledby="tab-cinemas" data-panel="cinemas" hidden>
+    <div class="filter-toolbar">
+      <div class="filter-pills" data-filter-group="cinemas">
+        <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+        <button type="button" class="filter-pill" data-filter="Independent">Independent</button>
+        <button type="button" class="filter-pill" data-filter="Heritage & Club">Heritage &amp; Club</button>
+        <button type="button" class="filter-pill" data-filter="Mainstream">Mainstream</button>
+      </div>
+      <input type="search" class="search-input" data-search="cinemas" placeholder="Search cinemas…" aria-label="Search cinemas" />
+    </div>
+    <p class="result-count" data-count="cinemas">Showing {CINEMAS.length} of {CINEMAS.length} venues</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Cinema</th><th>Type</th><th>From Hove</th><th>Guide Prices</th><th>Editorial Verdict</th></tr>
+        </thead>
+        <tbody data-tbody="cinemas">
+          {CINEMAS.map((c) => (
+            <tr data-tags={c.category} data-text={`${c.name} ${c.location} ${c.verdict}`.toLowerCase()}>
+              <td><strong>{c.name}</strong><br /><span style="font-size:0.78rem;color:var(--ink-muted);">{c.location}</span></td>
+              <td><span class="tag tag--navy">{c.category}</span></td>
+              <td class="mono-num" style="font-size:0.84rem;">{c.travel}</td>
+              <td style="font-size:0.84rem;">{c.prices}</td>
+              <td style="font-size:0.86rem;">{c.verdict}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">
+      Best single membership: Regional Picturehouse (covers both Duke of York’s and Duke’s at Komedia). Brighton has no Everyman or Curzon (nearest Everyman: Horsham).
+    </p>
+  </section>
+
+  <!-- Markets Panel -->
+  <section class="explorer-panel" id="panel-markets" role="tabpanel" aria-labelledby="tab-markets" data-panel="markets" hidden>
+    <div class="filter-toolbar">
+      <div class="filter-pills" data-filter-group="markets">
+        <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+        <button type="button" class="filter-pill" data-filter="Daily">Daily</button>
+        <button type="button" class="filter-pill" data-filter="Monthly">Monthly / Weekly</button>
+      </div>
+      <input type="search" class="search-input" data-search="markets" placeholder="Search markets…" aria-label="Search markets" />
+    </div>
+    <p class="result-count" data-count="markets">Showing {MARKETS.length} of {MARKETS.length} markets</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Market</th><th>Schedule</th><th>Location</th><th>Notes</th></tr>
+        </thead>
+        <tbody data-tbody="markets">
+          {MARKETS.map((m) => (
+            <tr data-tags={m.when.includes('Seven days') ? 'Daily' : 'Monthly'} data-text={`${m.name} ${m.where} ${m.notes}`.toLowerCase()}>
+              <td><strong>{m.name}</strong></td>
+              <td style="font-size:0.88rem;">{m.when}</td>
+              <td style="font-size:0.88rem;">{m.where}</td>
+              <td style="font-size:0.88rem;">{m.notes}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Small-town market days shift periodically; confirm locally before travelling except Brighton Open Market.</p>
+  </section>
+
+  <!-- Vineyards Panel -->
+  <section class="explorer-panel" id="panel-vineyards" role="tabpanel" aria-labelledby="tab-vineyards" data-panel="vineyards" hidden>
+    <div class="filter-toolbar">
+      <div class="filter-pills" data-filter-group="vineyards">
+        <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+        <button type="button" class="filter-pill" data-filter="Dining & Tours">Dining &amp; Tours</button>
+        <button type="button" class="filter-pill" data-filter="Cellar Door">Cellar Door</button>
+        <button type="button" class="filter-pill" data-filter="Check Ahead">Check Ahead</button>
+      </div>
+      <input type="search" class="search-input" data-search="vineyards" placeholder="Search vineyards…" aria-label="Search vineyards" />
+    </div>
+    <p class="result-count" data-count="vineyards">Showing {VINEYARDS.length} of {VINEYARDS.length} estates</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Estate</th><th>Area</th><th>Drive Time</th><th>Visit Style</th><th>Notes</th></tr>
+        </thead>
+        <tbody data-tbody="vineyards">
+          {VINEYARDS.map((v) => (
+            <tr data-tags={v.visitStyle} data-text={`${v.name} ${v.area} ${v.notes}`.toLowerCase()}>
+              <td><strong>{v.name}</strong></td>
+              <td style="font-size:0.88rem;">{v.area}</td>
+              <td class="mono-num" style="font-size:0.84rem;">{v.driveTime}</td>
+              <td>
+                <span class={`tag ${v.visitStyle === 'Dining & Tours' ? 'tag--sage' : v.visitStyle === 'Cellar Door' ? 'tag--navy' : 'tag--amber'}`}>
+                  {v.visitStyle}
+                </span>
+              </td>
+              <td style="font-size:0.86rem;">{v.notes}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Best seasons: summer for terraces, late September–October for hand harvest tours. Sussex shares Champagne’s chalk geology and carries its own Protected Designation of Origin.</p>
+  </section>
+
+  <!-- Day Trips Panel -->
+  <section class="explorer-panel" id="panel-trips" role="tabpanel" aria-labelledby="tab-trips" data-panel="trips" hidden>
+    <div class="filter-toolbar">
+      <div class="filter-pills" data-filter-group="trips">
+        <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+        <button type="button" class="filter-pill" data-filter="Coast East">Coast East</button>
+        <button type="button" class="filter-pill" data-filter="Towns">Towns</button>
+        <button type="button" class="filter-pill" data-filter="Houses & Gardens">Houses &amp; Gardens</button>
+        <button type="button" class="filter-pill" data-filter="Further Afield">Further Afield</button>
+        <button type="button" class="filter-pill" data-filter="Car-Free">Car-Free</button>
+      </div>
+      <input type="search" class="search-input" data-search="trips" placeholder="Search places…" aria-label="Search day trips" />
+    </div>
+    <p class="result-count" data-count="trips">Showing {DAY_TRIPS.length} of {DAY_TRIPS.length} destinations</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Destination</th><th>Category</th><th>Travel Time</th><th>Guide Cost</th><th>Why Go</th></tr>
+        </thead>
+        <tbody data-tbody="trips">
+          {DAY_TRIPS.map((t) => (
+            <tr data-tags={`${t.category}|${t.carFree ? 'Car-Free' : 'Car-Best'}`} data-text={`${t.name} ${t.category} ${t.notes}`.toLowerCase()}>
+              <td><strong>{t.name}</strong>{t.carFree && <span class="tag tag--sage" style="margin-left:0.4rem;">Car-free</span>}</td>
+              <td><span class="tag tag--stone">{t.category}</span></td>
+              <td class="mono-num" style="font-size:0.84rem;">{t.travelTime}</td>
+              <td style="font-size:0.84rem;">{t.cost}</td>
+              <td style="font-size:0.86rem;">{t.notes}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">
+      Opening hours and entry fees shift seasonally—confirm directly before visiting. Charleston, Great Dixter, Arundel Castle, Pashley Manor, and Borde Hill sit outside National Trust membership.
+    </p>
+  </section>
+
+  <h2 id="south-downs-way">The South Downs Way as a weekend project</h2>
+  <p>
+    One hundred miles from Winchester to Eastbourne (~3,900 m ascent), opened in 1972 as Britain’s first long-distance bridleway. Walk it <strong>west to east</strong> so the prevailing south-westerly wind sits behind you and the finale builds across the Seven Sisters and Beachy Head. Every stage below connects by rail (with two short Hampshire bus links):
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Stage</th><th>Route</th><th>Distance</th><th>Access from Hove</th></tr>
+      </thead>
+      <tbody>
+        {SDW_STAGES.map((s) => (
+          <tr>
+            <td class="mono-num"><strong>{s.stage}</strong></td>
+            <td><strong>{s.route}</strong></td>
+            <td class="mono-num">{s.distance}</td>
+            <td style="font-size:0.88rem;">{s.access}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <Callout variant="trap" label="Trail Logistics · Water" title="There is virtually no water on the chalk ridge">
+    <p>
+      Save this official tap and refill list before a long Downs day (some taps turn off in winter frosts): <strong>Milburys pub (Beauworth), Queen Elizabeth Country Park, Amberley, Botolphs, Truleigh Hill YHA, Devil’s Dyke, Saddlescombe Farm, Housedean Farm, Southease church, Alfriston village, Eight Bells (Jevington), Seven Sisters Country Park, Birling Gap, and Beachy Head.</strong>
+    </p>
+  </Callout>
+
+  <h3>Other named trails &amp; Sussex races</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Trail</th><th>Length</th><th>Connection to Hove</th></tr></thead>
+      <tbody>
+        {LONG_TRAILS.map((t) => (
+          <tr><td><strong>{t.name}</strong></td><td class="mono-num">{t.length}</td><td style="font-size:0.88rem;">{t.summary}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Event</th><th>Timing</th><th>Overview</th></tr></thead>
+      <tbody>
+        {RACES.map((r) => (
+          <tr><td><strong>{r.event}</strong></td><td style="font-size:0.86rem;">{r.slot}</td><td style="font-size:0.88rem;">{r.details}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="safety-notes">Chalk, ticks, access land &amp; cliff safety</h2>
+  <Callout variant="note" label="Six Things Inland Walkers Notice" title="Downland safety & practical prep">
+    <ul>
+      <li><strong>Wet chalk is slick:</strong> Steep bostals turn genuinely slippery from October to April—bring lugged trail shoes and consider poles.</li>
+      <li><strong>Exposed ridge wind:</strong> Even mild seafront afternoons feel bitingly cold atop Ditchling Beacon or Beachy Head; always carry a windproof layer.</li>
+      <li><strong>Ticks &amp; Lyme disease:</strong> Sheep- and deer-grazed chalk grassland is tick habitat; check skin after off-path grass and watch for bullseye rashes.</li>
+      <li><strong>Adders &amp; livestock:</strong> Keep dogs close and on leads near grazing sheep/cattle and scrubby edges.</li>
+      <li><strong>No Scottish right to roam:</strong> Stay on marked rights of way or mapped CRoW Act 2000 Access Land.</li>
+      <li><strong>Cliffs &amp; paper maps:</strong> Never follow desire lines along undercut Seven Sisters edges. Buy <strong>OS Explorer OL11 (Brighton &amp; Hove)</strong> first (OL25 covers Seven Sisters/Eastbourne).</li>
+    </ul>
+  </Callout>
+
+  <h2 id="bonfire-and-calendar">Lewes Bonfire &amp; the Sussex cultural calendar</h2>
+  <Callout variant="trap" label="5 November · World’s Biggest Bonfire Night" title="Plan Lewes Bonfire carefully—it closes the town">
+    <p>
+      Always held on <strong>5 November</strong> (or the Saturday prior when the 5th falls on a Sunday). Seven Lewes bonfire societies plus 25–30 visiting societies march with burning crosses, torches, and fireworks, drawing up to <strong>80,000 spectators</strong> into a town of 17,000.
+    </p>
+    <p>
+      <strong>Lewes, Falmer, Glynde, and Southease stations typically close</strong> for parts of the evening to manage crushing. Wear old clothes for woodsmoke and debris, arrive early, and know your return plan. Between <strong>September and November</strong>, dozens of Sussex villages (Rye, Firle, Battle, Uckfield, Hastings, Mayfield) host smaller torchlit “outmeetings” almost every weekend.
+    </p>
+  </Callout>
+
+  <p>
+    Year-round anchors beyond Hove: <strong>Glyndebourne</strong> opera (late May–late August, 20 min east), <strong>Chichester Festival Theatre</strong> (April–October), <strong>Goodwood</strong> (Festival of Speed Jun, Glorious Goodwood Jul, Revival Sep), <strong>Findon Sheep Fair</strong> (second weekend of September), and National Hunt jump racing at <strong>Plumpton</strong> and <strong>Fontwell Park</strong>.
+  </p>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.explorer-tab'));
+    const panels = Array.from(document.querySelectorAll<HTMLElement>('.explorer-panel'));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+        panels.forEach((p) => {
+          p.hidden = p.dataset.panel !== target;
+        });
+      });
+    });
+
+    function setupFilter(group: string) {
+      const pills = Array.from(document.querySelectorAll<HTMLButtonElement>(`[data-filter-group="${group}"] .filter-pill`));
+      const search = document.querySelector<HTMLInputElement>(`[data-search="${group}"]`);
+      const tbody = document.querySelector<HTMLElement>(`[data-tbody="${group}"]`);
+      const countEl = document.querySelector<HTMLElement>(`[data-count="${group}"]`);
+      if (!tbody || !countEl) return;
+
+      const rows = Array.from(tbody.querySelectorAll<HTMLTableRowElement>('tr'));
+      let activeFilter = 'all';
+
+      const apply = () => {
+        const query = (search?.value || '').trim().toLowerCase();
+        let visible = 0;
+
+        rows.forEach((row) => {
+          const tags = (row.dataset.tags || '').split('|');
+          const text = row.dataset.text || '';
+          const matchFilter = activeFilter === 'all' || tags.includes(activeFilter);
+          const matchQuery = !query || text.includes(query);
+          const show = matchFilter && matchQuery;
+          row.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        countEl.textContent = `Showing ${visible} of ${rows.length} entries`;
+      };
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeFilter = pill.dataset.filter || 'all';
+          pills.forEach((p) => p.classList.toggle('is-active', p === pill));
+          apply();
+        });
+      });
+
+      search?.addEventListener('input', apply);
+    }
+
+    ['walks', 'cinemas', 'markets', 'vineyards', 'trips'].forEach(setupFilter);
+  </script>
+</ChapterLayout>

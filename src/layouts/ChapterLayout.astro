@@ -1,0 +1,137 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import WaitlistCallout from '../components/WaitlistCallout.astro';
+import { getChapterNeighbours, SITE_TITLE } from '../data/navigation';
+
+export interface SectionLink {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  deck: string;
+  sections: SectionLink[];
+  stampText?: string;
+}
+
+const {
+  slug,
+  title,
+  description,
+  deck,
+  sections,
+  stampText = 'Verified against primary sources',
+} = Astro.props;
+
+const { current, prev, next } = getChapterNeighbours(slug);
+const chapterNum = current?.number || '01';
+const readingTime = current?.readingTime || '';
+const sidebarWaitlistId = `sidebar-wl-${slug.replace(/[^a-z0-9]/gi, '')}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'en-GB',
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_TITLE,
+  },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={slug}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <header class="chapter-masthead">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Chapter {chapterNum}</span>
+      </nav>
+
+      <div class="chapter-meta-row">
+        <span class="eyebrow">Chapter {chapterNum}</span>
+        <span class="chapter-stamp">
+          <span aria-hidden="true">✓</span>
+          {stampText}
+        </span>
+        {readingTime && <span class="chapter-reading-time">{readingTime}</span>}
+      </div>
+
+      <h1>{title}</h1>
+      <p class="chapter-deck">{deck}</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="chapter-shell">
+      <aside class="chapter-sidebar" aria-label="Chapter navigation and briefings">
+        {sections.length > 0 && (
+          <nav class="toc-box" aria-label="In this chapter">
+            <p class="toc-title">In this chapter</p>
+            <ol class="toc-list">
+              {sections.map((section) => (
+                <li>
+                  <a href={`#${section.id}`}>{section.label}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
+        <WaitlistCallout variant="sidebar" idPrefix={sidebarWaitlistId} />
+      </aside>
+
+      <article class="chapter-article">
+        <slot />
+      </article>
+    </div>
+
+    <nav class="chapter-pager" aria-label="Previous and next chapters">
+      {prev && (
+        <a href={prev.slug} class="pager-link pager-link--prev">
+          <span class="pager-dir">← Chapter {prev.number}</span>
+          <span class="pager-title">{prev.title}</span>
+        </a>
+      )}
+      {next && (
+        <a href={next.slug} class="pager-link pager-link--next">
+          <span class="pager-dir">Chapter {next.number} →</span>
+          <span class="pager-title">{next.title}</span>
+        </a>
+      )}
+    </nav>
+  </div>
+
+  <script>
+    const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc-list a'));
+    const headings = tocLinks
+      .map((a) => document.querySelector<HTMLElement>(a.getAttribute('href') || ''))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if ('IntersectionObserver' in window && headings.length > 0) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.find((entry) => entry.isIntersecting);
+          if (!visible) return;
+          const id = visible.target.id;
+          tocLinks.forEach((link) => {
+            link.classList.toggle('is-current', link.getAttribute('href') === `#${id}`);
+          });
+        },
+        { rootMargin: '-15% 0px -70% 0px', threshold: 0 }
+      );
+      headings.forEach((h) => observer.observe(h));
+    }
+  </script>
+</BaseLayout>
