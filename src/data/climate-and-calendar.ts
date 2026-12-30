@@ -93,14 +93,14 @@ export const LIVING_CALENDAR: LivingMonth[] = [
     headline: 'Longest days & calmest breeze',
     disruption: 'Low',
     summary: 'Up to 16h 35m daylight (21 Jun, latest sunset ~9:20pm). Many swimmers shed wetsuits by late month.',
-    highlights: ['London to Brighton Bike Ride', 'Glyndebourne opera season', 'South of England Show, Love Supreme & Goodwood Festival of Speed', 'Sussex Day (16 Jun)'],
+    highlights: ['London to Brighton Bike Ride', 'Glyndebourne opera season', 'South of England Show & Love Supreme', 'Sussex Day (16 Jun)'],
   },
   {
     month: 'July',
     headline: 'Hove Lawns festival season',
     disruption: 'Moderate',
     summary: 'Fewest rain days of the year; school holidays lift visitor numbers sharply from the third week.',
-    highlights: ['Paddle Round the Pier (free beach & watersports festival on Hove Lawns)', 'Brighton Kite Festival (Preston Park)', 'Glorious Goodwood & Petworth Festival'],
+    highlights: ['Goodwood Festival of Speed (15 to 18 July 2027)', 'Paddle Round the Pier (free beach & watersports festival on Hove Lawns)', 'Brighton Kite Festival (Preston Park)', 'Glorious Goodwood & Petworth Festival'],
   },
   {
     month: 'August',
@@ -114,7 +114,7 @@ export const LIVING_CALENDAR: LivingMonth[] = [
     headline: "The locals' favourite month",
     disruption: 'Low',
     summary: 'Schools return, crowds vanish, and the sea stays warm (14–17°C). Vintage vineyard harvests get underway.',
-    highlights: ['Sussex vineyard harvest tours', 'Findon Sheep Fair & Goodwood Revival', 'Brighton Speed Trials & Rye Arts Festival', 'Bonfire season begins across Sussex villages'],
+    highlights: ['Sussex vineyard harvest tours', 'Findon Sheep Fair & Goodwood Revival', 'Rye Arts Festival', 'Bonfire season begins across Sussex villages'],
   },
   {
     month: 'October',
