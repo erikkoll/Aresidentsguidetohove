@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SourcesList from '../components/SourcesList.astro';
+import { EDITORIAL_EMAIL, SITE_TITLE } from '../config/site.mjs';
+import { PAGE_SOURCES } from '../data/page-sources';
+
+const { lastChecked, sources } = PAGE_SOURCES['/privacy/'];
+const description = `Privacy statement for ${SITE_TITLE}.`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `Privacy | ${SITE_TITLE}`,
+  description,
+  inLanguage: 'en-GB',
+};
+---
+
+<BaseLayout
+  title="Privacy"
+  description={description}
+  canonicalPath="/privacy/"
+  jsonLd={jsonLd}
+>
+  <div class="container simple-page">
+    <h1>Privacy</h1>
+    <p class="last-checked">Last checked {lastChecked}</p>
+    <p>
+      This is a static website. It has no database, no user accounts, no advertising networks and no tracking cookies.
+    </p>
+    <p>
+      Page view counts use Vercel Web Analytics, which sets no cookies and measures visits in aggregate without identifying individual readers.
+    </p>
+    <p>
+      If you email <a href={`mailto:${EDITORIAL_EMAIL}`}>{EDITORIAL_EMAIL}</a> using the Spotted a mistake link, your message goes directly to the editor so the correction can be checked.
+    </p>
+
+    <SourcesList sources={sources} />
+  </div>
+</BaseLayout>

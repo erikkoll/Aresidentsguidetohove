@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_TITLE } from '../config/site.mjs';
+import { PAGE_SOURCES } from '../data/page-sources';
+
+const { lastChecked } = PAGE_SOURCES['/about/'];
+const description = `About ${SITE_TITLE}.`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: `About | ${SITE_TITLE}`,
+  description,
+  inLanguage: 'en-GB',
+};
+---
+
+<BaseLayout
+  title="About"
+  description={description}
+  canonicalPath="/about/"
+  jsonLd={jsonLd}
+>
+  <div class="container simple-page">
+    <h1>About</h1>
+    <p class="last-checked">Last checked {lastChecked}</p>
+    <p>TODO(EDITOR): Add about text explaining who writes this guide and how it is maintained.</p>
+  </div>
+</BaseLayout>

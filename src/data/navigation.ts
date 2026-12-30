@@ -9,6 +9,7 @@ export interface ChapterItem {
 export interface UtilityLink {
   slug: string;
   title: string;
+  showInHeader?: boolean;
 }
 
 export const SITE_TITLE = "A Resident's Guide to Hove";
@@ -70,6 +71,19 @@ export const UTILITY_LINKS: UtilityLink[] = [
   {
     slug: "/where-to-look-things-up/",
     title: "Where to look things up",
+    showInHeader: true,
+  },
+  {
+    slug: "/about/",
+    title: "About",
+  },
+  {
+    slug: "/corrections/",
+    title: "Corrections",
+  },
+  {
+    slug: "/privacy/",
+    title: "Privacy",
   },
 ];
 

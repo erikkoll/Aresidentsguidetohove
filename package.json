@@ -13,6 +13,7 @@
   "dependencies": {
     "@fontsource/cabin": "^6.0.2",
     "@fontsource/stix-two-text": "^6.0.2",
+    "@vercel/analytics": "^2.0.1",
     "astro": "^7.5.5"
   }
 }

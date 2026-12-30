@@ -9,7 +9,14 @@ import '@fontsource/stix-two-text/700.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import { CHAPTERS, UTILITY_LINKS } from '../data/navigation';
-import { LAST_UPDATED, OG_IMAGE_PATH, SITE_TITLE, SITE_URL } from '../config/site.mjs';
+import {
+  EDITORIAL_EMAIL,
+  LAST_UPDATED,
+  OG_IMAGE_PATH,
+  SITE_TAGLINE,
+  SITE_TITLE,
+  SITE_URL,
+} from '../config/site.mjs';
 
 interface Props {
   title: string;
@@ -32,6 +39,8 @@ const canonicalUrl = `${siteOrigin}${canonicalPath}`;
 const ogImageUrl = `${siteOrigin}${OG_IMAGE_PATH}`;
 const fullTitle = canonicalPath === '/' ? title : `${title} | ${SITE_TITLE}`;
 const currentPath = Astro.url.pathname;
+const headerUtilityLinks = UTILITY_LINKS.filter((item) => item.showInHeader);
+const mistakeHref = `mailto:${EDITORIAL_EMAIL}?subject=${encodeURIComponent(`Spotted a mistake: ${title}`)}`;
 ---
 
 <!doctype html>
@@ -75,6 +84,7 @@ const currentPath = Astro.url.pathname;
         <div class="header-top">
           <div class="brand-block">
             <a href="/" class="brand-link">{SITE_TITLE}</a>
+            <p class="site-tagline">{SITE_TAGLINE}</p>
             <p class="header-updated">Last updated {LAST_UPDATED}</p>
           </div>
 
@@ -102,7 +112,7 @@ const currentPath = Astro.url.pathname;
               </a>
             );
           })}
-          {UTILITY_LINKS.map((item) => {
+          {headerUtilityLinks.map((item) => {
             const active = currentPath === item.slug;
             return (
               <a
@@ -154,6 +164,9 @@ const currentPath = Astro.url.pathname;
 
     <footer class="site-footer">
       <div class="container">
+        <p class="mistake-note">
+          <a href={mistakeHref}>Spotted a mistake?</a>
+        </p>
         <ul class="footer-links">
           <li><a href="/">Home</a></li>
           {CHAPTERS.map((c) => (
@@ -168,6 +181,11 @@ const currentPath = Astro.url.pathname;
         </p>
       </div>
     </footer>
+
+    <script>
+      import { inject } from '@vercel/analytics';
+      inject();
+    </script>
 
     <script>
       const toggle = document.getElementById('mobile-nav-toggle');

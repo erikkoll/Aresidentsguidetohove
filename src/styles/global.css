@@ -202,11 +202,19 @@ main {
   color: var(--cherry);
 }
 
+.site-tagline {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--ink);
+  margin: 0.2rem 0 0;
+  max-width: none;
+}
+
 .header-updated {
   font-family: var(--font-ui);
   font-size: 0.82rem;
   color: var(--ink);
-  margin: 0.25rem 0 0;
+  margin: 0.2rem 0 0;
   max-width: none;
 }
 
@@ -940,6 +948,14 @@ td {
   margin-top: auto;
   font-family: var(--font-ui);
   font-size: 0.88rem;
+}
+
+.mistake-note {
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin: 0 0 0.85rem;
+  max-width: none;
 }
 
 .footer-links {
