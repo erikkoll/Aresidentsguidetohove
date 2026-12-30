@@ -79,6 +79,11 @@ export const UTILITY_LINKS: UtilityLink[] = [
     showInHeader: true,
   },
   {
+    slug: "/windows/",
+    title: "Window test",
+    showInHeader: true,
+  },
+  {
     slug: "/where-to-look-things-up/",
     title: "Where to look things up",
     showInHeader: true,

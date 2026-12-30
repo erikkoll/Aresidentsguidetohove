@@ -717,4 +717,29 @@ export const PAGE_SOURCES: Record<string, { lastChecked: string; sources: PageSo
       },
     ],
   },
+  '/windows/': {
+    lastChecked: READ_DATE,
+    sources: [
+      {
+        title: 'Brighton & Hove City Council: Article 4 Direction, The Avenues',
+        url: 'https://www.brighton-hove.gov.uk/planning/heritage/article-4-direction-avenues',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Brighton & Hove City Council: Article 4 Directions',
+        url: 'https://www.brighton-hove.gov.uk/planning/heritage/article-4-directions',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Brighton & Hove City Council: List of Article 4 Directions',
+        url: 'https://www.brighton-hove.gov.uk/list-article-4-directions-brighton-hove',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'UK Legislation: Planning (Listed Buildings and Conservation Areas) Act 1990',
+        url: 'https://www.legislation.gov.uk/ukpga/1990/9/contents',
+        dateRead: READ_DATE,
+      },
+    ],
+  },
 };

@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SourcesList from '../components/SourcesList.astro';
+import { SITE_TITLE } from '../config/site.mjs';
+import { PAGE_SOURCES } from '../data/page-sources';
+import { WINDOW_QUESTIONS, WINDOW_RULES } from '../data/window-rules';
+
+const { lastChecked, sources } = PAGE_SOURCES['/windows/'];
+const description =
+  'Five-question browser check for window repairs and replacements in BN3 and The Avenues Conservation Area, quoting the relevant planning clause.';
+const rulesList = Object.values(WINDOW_RULES);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `Window Test | ${SITE_TITLE}`,
+  description,
+  inLanguage: 'en-GB',
+};
+---
+
+<BaseLayout
+  title="Window Test"
+  description={description}
+  canonicalPath="/windows/"
+  ogImage="/og/can-i-change-my-windows.png"
+  ogImageAlt="Window test for BN3 and The Avenues"
+  jsonLd={jsonLd}
+>
+  <div class="container simple-page">
+    <h1>Window test</h1>
+    <p class="last-checked">Last checked {lastChecked}</p>
+    <p>
+      Answer five questions to see whether window work in BN3 normally needs council consent. Everything runs in your browser and stores nothing.
+    </p>
+
+    <section class="window-test" id="window-test" aria-live="polite">
+      <p class="window-progress" id="wt-progress">Question 1 of 5</p>
+
+      <div id="wt-question-panel">
+        <h2 class="window-prompt" id="wt-prompt">{WINDOW_QUESTIONS[0].prompt}</h2>
+        <p class="window-help" id="wt-help">{WINDOW_QUESTIONS[0].help}</p>
+        <div class="window-options" id="wt-options">
+          {WINDOW_QUESTIONS[0].options.map((opt) => (
+            <button type="button" class="window-option-btn" data-value={opt.value}>
+              {opt.label}
+            </button>
+          ))}
+        </div>
+        <div class="window-nav">
+          <button type="button" class="window-back-btn" id="wt-back" hidden>
+            Back
+          </button>
+        </div>
+      </div>
+
+      <div id="wt-result-panel" hidden>
+        <h2 class="window-outcome" id="wt-outcome"></h2>
+        <p id="wt-explanation"></p>
+        <blockquote class="window-clause">
+          <p id="wt-clause-quote"></p>
+          <footer id="wt-clause-source"></footer>
+        </blockquote>
+        <p id="wt-freeholder-note"></p>
+        <p class="window-disclaimer">
+          This is a guide, not planning advice. Check with the council before you order anything.
+        </p>
+        <div class="window-nav">
+          <button type="button" class="window-back-btn" id="wt-restart">
+            Start again
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <p>
+      For costs, secondary glazing acoustics and the five window options, read <a href="/can-i-change-my-windows/">Can I change my windows?</a>.
+    </p>
+
+    <details class="jump-menu">
+      <summary>View all rules and clauses</summary>
+      <ul class="ruled-list">
+        {rulesList.map((rule) => (
+          <li>
+            <h3>{rule.outcome}: {rule.clauseTitle}</h3>
+            <p><em>“{rule.clauseQuote}”</em></p>
+            <p>{rule.explanation}</p>
+            <p>
+              <a href={rule.sourceUrl} target="_blank" rel="noopener noreferrer">
+                {rule.sourceTitle}
+              </a>
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p>
+        Freeholder consent under your lease is always separate from council planning consent. This is a guide, not planning advice. Check with the council before you order anything.
+      </p>
+    </details>
+
+    <SourcesList sources={sources} />
+  </div>
+
+  <script>
+    import {
+      WINDOW_QUESTIONS,
+      evaluateWindowTest,
+      type WindowAnswers,
+    } from '../data/window-rules';
+
+    const progressEl = document.getElementById('wt-progress');
+    const questionPanel = document.getElementById('wt-question-panel');
+    const resultPanel = document.getElementById('wt-result-panel');
+    const promptEl = document.getElementById('wt-prompt');
+    const helpEl = document.getElementById('wt-help');
+    const optionsEl = document.getElementById('wt-options');
+    const backBtn = document.getElementById('wt-back') as HTMLButtonElement | null;
+    const restartBtn = document.getElementById('wt-restart') as HTMLButtonElement | null;
+
+    const outcomeEl = document.getElementById('wt-outcome');
+    const explanationEl = document.getElementById('wt-explanation');
+    const clauseQuoteEl = document.getElementById('wt-clause-quote');
+    const clauseSourceEl = document.getElementById('wt-clause-source');
+    const freeholderEl = document.getElementById('wt-freeholder-note');
+
+    let step = 0;
+    const answers: Partial<WindowAnswers> = {};
+
+    function renderQuestion() {
+      if (!progressEl || !questionPanel || !resultPanel || !promptEl || !helpEl || !optionsEl || !backBtn) return;
+      const q = WINDOW_QUESTIONS[step];
+      questionPanel.hidden = false;
+      resultPanel.hidden = true;
+      progressEl.textContent = `Question ${step + 1} of ${WINDOW_QUESTIONS.length}`;
+      promptEl.textContent = q.prompt;
+      helpEl.textContent = q.help;
+      backBtn.hidden = step === 0;
+
+      optionsEl.innerHTML = '';
+      for (const opt of q.options) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'window-option-btn';
+        btn.textContent = opt.label;
+        btn.dataset.value = opt.value;
+        btn.addEventListener('click', () => {
+          (answers as Record<string, string>)[q.id] = opt.value;
+          if (step < WINDOW_QUESTIONS.length - 1) {
+            step += 1;
+            renderQuestion();
+          } else {
+            renderResult();
+          }
+        });
+        optionsEl.appendChild(btn);
+      }
+    }
+
+    function renderResult() {
+      if (
+        !progressEl ||
+        !questionPanel ||
+        !resultPanel ||
+        !outcomeEl ||
+        !explanationEl ||
+        !clauseQuoteEl ||
+        !clauseSourceEl ||
+        !freeholderEl
+      ) {
+        return;
+      }
+
+      const rule = evaluateWindowTest(answers as WindowAnswers);
+      questionPanel.hidden = true;
+      resultPanel.hidden = false;
+      progressEl.textContent = 'Result';
+      outcomeEl.textContent = rule.outcome;
+      explanationEl.textContent = rule.explanation;
+      clauseQuoteEl.textContent = `“${rule.clauseQuote}”`;
+
+      clauseSourceEl.innerHTML = '';
+      const prefix = document.createTextNode(`${rule.clauseTitle} · `);
+      const link = document.createElement('a');
+      link.href = rule.sourceUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = rule.sourceTitle;
+      clauseSourceEl.appendChild(prefix);
+      clauseSourceEl.appendChild(link);
+
+      if (answers.tenure === 'leasehold') {
+        freeholderEl.textContent =
+          'Freeholder consent is separate: even where the council requires no consent, your lease or share-of-freehold company may still require written permission before touching external windows.';
+      } else {
+        freeholderEl.textContent =
+          'Freeholder consent is separate: if a lease or covenant applies to your building, permission from the freeholder or management company is still required separately from council planning consent.';
+      }
+    }
+
+    backBtn?.addEventListener('click', () => {
+      if (step > 0) {
+        step -= 1;
+        renderQuestion();
+      }
+    });
+
+    restartBtn?.addEventListener('click', () => {
+      step = 0;
+      for (const key of Object.keys(answers)) {
+        delete (answers as Record<string, unknown>)[key];
+      }
+      renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
+</BaseLayout>
