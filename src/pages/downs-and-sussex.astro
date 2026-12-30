@@ -29,29 +29,24 @@ const sections = [
   sections={sections}
 >
   <h2 id="doorstep-walks">Three routes requiring zero car, plus key walking buses</h2>
-  <div class="two-col">
-    <div class="info-panel">
-      <h4>Flat seafront routes</h4>
-      <ul style="font-size:0.9rem;">
-        <li><strong>West to Shoreham Beach (5–6 mi):</strong> Tarmac prom past Hove Beach Park and Portslade; direct train back (9–12 min).</li>
-        <li><strong>East via Undercliff (9 mi):</strong> Prom past the Marina then 2.8 mi sheltered cliff path to Saltdean; return on Coaster 12. Check winter rockfall closures.</li>
-      </ul>
-    </div>
-    <div class="info-panel">
-      <h4>Hidden route north &amp; buses to memorise</h4>
-      <ul style="font-size:0.9rem;">
-        <li><strong>Devil’s Dyke via NCR 20 (4 mi):</strong> Disused railway line rising gently from Hangleton right onto the ridge—no timetable needed.</li>
-        <li><strong>Buses:</strong> <strong>Coaster 12/12A/12X</strong> (Brighton→Eastbourne every 15–20 min), <strong>Breeze 77</strong> (Devil’s Dyke), <strong>Breeze 79</strong> (summer Ditchling Beacon).</li>
-      </ul>
-    </div>
-  </div>
+  <ul class="ruled-list">
+    <li>
+      <h3>Flat seafront routes</h3>
+      <p>West to Shoreham Beach (5–6 mi): Tarmac prom past Hove Beach Park and Portslade; direct train back (9–12 min).</p>
+      <p>East via Undercliff (9 mi): Prom past the Marina then 2.8 mi sheltered cliff path to Saltdean; return on Coaster 12. Check winter rockfall closures.</p>
+    </li>
+    <li>
+      <h3>North to the Downs &amp; walking buses</h3>
+      <p>Devil’s Dyke via NCR 20 (4 mi): Disused railway line rising gently from Hangleton right onto the ridge—no timetable needed.</p>
+      <p>Buses: Coaster 12/12A/12X (Brighton→Eastbourne every 15–20 min), Breeze 77 (Devil’s Dyke), Breeze 79 (summer Ditchling Beacon).</p>
+    </li>
+  </ul>
 
   <h2 id="interactive-explorer">Filterable Sussex directory</h2>
   <p>
     Switch between walks, cinemas, markets, vineyards, and day trips—then filter by difficulty, access, or category or search by keyword.
   </p>
 
-  <!-- Tabs -->
   <div class="explorer-tabs" role="tablist" aria-label="Sussex directory categories">
     <button class="explorer-tab" role="tab" type="button" id="tab-walks" aria-selected="true" aria-controls="panel-walks" data-tab="walks">
       Walks ({WALKS.length})
@@ -70,7 +65,6 @@ const sections = [
     </button>
   </div>
 
-  <!-- Walks Panel -->
   <section class="explorer-panel" id="panel-walks" role="tabpanel" aria-labelledby="tab-walks" data-panel="walks">
     <div class="filter-toolbar">
       <div class="filter-pills" data-filter-group="walks">
@@ -91,15 +85,11 @@ const sections = [
         <tbody data-tbody="walks">
           {WALKS.map((w) => (
             <tr data-tags={`${w.difficulty}|${w.accessType}`} data-text={`${w.name} ${w.accessDetail} ${w.highlights}`.toLowerCase()}>
-              <td><strong>{w.name}</strong></td>
-              <td class="mono-num">{w.distance}</td>
-              <td>
-                <span class={`tag ${w.difficulty === 'Easy' ? 'tag--sage' : w.difficulty === 'Moderate' ? 'tag--amber' : 'tag--crimson'}`}>
-                  {w.difficulty}
-                </span>
-              </td>
-              <td style="font-size:0.86rem;">{w.accessDetail}</td>
-              <td style="font-size:0.86rem;">{w.highlights}</td>
+              <td>{w.name}</td>
+              <td class="num">{w.distance}</td>
+              <td>{w.difficulty}</td>
+              <td>{w.accessDetail}</td>
+              <td>{w.highlights}</td>
             </tr>
           ))}
         </tbody>
@@ -107,7 +97,6 @@ const sections = [
     </div>
   </section>
 
-  <!-- Cinemas Panel -->
   <section class="explorer-panel" id="panel-cinemas" role="tabpanel" aria-labelledby="tab-cinemas" data-panel="cinemas" hidden>
     <div class="filter-toolbar">
       <div class="filter-pills" data-filter-group="cinemas">
@@ -127,11 +116,11 @@ const sections = [
         <tbody data-tbody="cinemas">
           {CINEMAS.map((c) => (
             <tr data-tags={c.category} data-text={`${c.name} ${c.location} ${c.verdict}`.toLowerCase()}>
-              <td><strong>{c.name}</strong><br /><span style="font-size:0.78rem;color:var(--ink-muted);">{c.location}</span></td>
-              <td><span class="tag tag--navy">{c.category}</span></td>
-              <td class="mono-num" style="font-size:0.84rem;">{c.travel}</td>
-              <td style="font-size:0.84rem;">{c.prices}</td>
-              <td style="font-size:0.86rem;">{c.verdict}</td>
+              <td>{c.name}<br /><span>{c.location}</span></td>
+              <td>{c.category}</td>
+              <td class="num">{c.travel}</td>
+              <td>{c.prices}</td>
+              <td>{c.verdict}</td>
             </tr>
           ))}
         </tbody>
@@ -142,7 +131,6 @@ const sections = [
     </p>
   </section>
 
-  <!-- Markets Panel -->
   <section class="explorer-panel" id="panel-markets" role="tabpanel" aria-labelledby="tab-markets" data-panel="markets" hidden>
     <div class="filter-toolbar">
       <div class="filter-pills" data-filter-group="markets">
@@ -161,10 +149,10 @@ const sections = [
         <tbody data-tbody="markets">
           {MARKETS.map((m) => (
             <tr data-tags={m.when.includes('Seven days') ? 'Daily' : 'Monthly'} data-text={`${m.name} ${m.where} ${m.notes}`.toLowerCase()}>
-              <td><strong>{m.name}</strong></td>
-              <td style="font-size:0.88rem;">{m.when}</td>
-              <td style="font-size:0.88rem;">{m.where}</td>
-              <td style="font-size:0.88rem;">{m.notes}</td>
+              <td>{m.name}</td>
+              <td>{m.when}</td>
+              <td>{m.where}</td>
+              <td>{m.notes}</td>
             </tr>
           ))}
         </tbody>
@@ -173,7 +161,6 @@ const sections = [
     <p class="table-note">Small-town market days shift periodically; confirm locally before travelling except Brighton Open Market.</p>
   </section>
 
-  <!-- Vineyards Panel -->
   <section class="explorer-panel" id="panel-vineyards" role="tabpanel" aria-labelledby="tab-vineyards" data-panel="vineyards" hidden>
     <div class="filter-toolbar">
       <div class="filter-pills" data-filter-group="vineyards">
@@ -193,15 +180,11 @@ const sections = [
         <tbody data-tbody="vineyards">
           {VINEYARDS.map((v) => (
             <tr data-tags={v.visitStyle} data-text={`${v.name} ${v.area} ${v.notes}`.toLowerCase()}>
-              <td><strong>{v.name}</strong></td>
-              <td style="font-size:0.88rem;">{v.area}</td>
-              <td class="mono-num" style="font-size:0.84rem;">{v.driveTime}</td>
-              <td>
-                <span class={`tag ${v.visitStyle === 'Dining & Tours' ? 'tag--sage' : v.visitStyle === 'Cellar Door' ? 'tag--navy' : 'tag--amber'}`}>
-                  {v.visitStyle}
-                </span>
-              </td>
-              <td style="font-size:0.86rem;">{v.notes}</td>
+              <td>{v.name}</td>
+              <td>{v.area}</td>
+              <td class="num">{v.driveTime}</td>
+              <td>{v.visitStyle}</td>
+              <td>{v.notes}</td>
             </tr>
           ))}
         </tbody>
@@ -210,7 +193,6 @@ const sections = [
     <p class="table-note">Best seasons: summer for terraces, late September–October for hand harvest tours. Sussex shares Champagne’s chalk geology and carries its own Protected Designation of Origin.</p>
   </section>
 
-  <!-- Day Trips Panel -->
   <section class="explorer-panel" id="panel-trips" role="tabpanel" aria-labelledby="tab-trips" data-panel="trips" hidden>
     <div class="filter-toolbar">
       <div class="filter-pills" data-filter-group="trips">
@@ -232,11 +214,11 @@ const sections = [
         <tbody data-tbody="trips">
           {DAY_TRIPS.map((t) => (
             <tr data-tags={`${t.category}|${t.carFree ? 'Car-Free' : 'Car-Best'}`} data-text={`${t.name} ${t.category} ${t.notes}`.toLowerCase()}>
-              <td><strong>{t.name}</strong>{t.carFree && <span class="tag tag--sage" style="margin-left:0.4rem;">Car-free</span>}</td>
-              <td><span class="tag tag--stone">{t.category}</span></td>
-              <td class="mono-num" style="font-size:0.84rem;">{t.travelTime}</td>
-              <td style="font-size:0.84rem;">{t.cost}</td>
-              <td style="font-size:0.86rem;">{t.notes}</td>
+              <td>{t.name}{t.carFree ? ' (car-free)' : ''}</td>
+              <td>{t.category}</td>
+              <td class="num">{t.travelTime}</td>
+              <td>{t.cost}</td>
+              <td>{t.notes}</td>
             </tr>
           ))}
         </tbody>
@@ -249,7 +231,7 @@ const sections = [
 
   <h2 id="south-downs-way">The South Downs Way as a weekend project</h2>
   <p>
-    One hundred miles from Winchester to Eastbourne (~3,900 m ascent), opened in 1972 as Britain’s first long-distance bridleway. Walk it <strong>west to east</strong> so the prevailing south-westerly wind sits behind you and the finale builds across the Seven Sisters and Beachy Head. Every stage below connects by rail (with two short Hampshire bus links):
+    One hundred miles from Winchester to Eastbourne (~3,900 m ascent), opened in 1972 as Britain’s first long-distance bridleway. Walk it west to east so the prevailing south-westerly wind sits behind you and the finale builds across the Seven Sisters and Beachy Head. Every stage below connects by rail (with two short Hampshire bus links):
   </p>
 
   <div class="table-wrap">
@@ -260,21 +242,20 @@ const sections = [
       <tbody>
         {SDW_STAGES.map((s) => (
           <tr>
-            <td class="mono-num"><strong>{s.stage}</strong></td>
-            <td><strong>{s.route}</strong></td>
-            <td class="mono-num">{s.distance}</td>
-            <td style="font-size:0.88rem;">{s.access}</td>
+            <td class="num">{s.stage}</td>
+            <td>{s.route}</td>
+            <td class="num">{s.distance}</td>
+            <td>{s.access}</td>
           </tr>
         ))}
       </tbody>
     </table>
   </div>
 
-  <Callout variant="trap" label="Trail Logistics · Water" title="There is virtually no water on the chalk ridge">
-    <p>
-      Save this official tap and refill list before a long Downs day (some taps turn off in winter frosts): <strong>Milburys pub (Beauworth), Queen Elizabeth Country Park, Amberley, Botolphs, Truleigh Hill YHA, Devil’s Dyke, Saddlescombe Farm, Housedean Farm, Southease church, Alfriston village, Eight Bells (Jevington), Seven Sisters Country Park, Birling Gap, and Beachy Head.</strong>
-    </p>
-  </Callout>
+  <h3>Water taps on the chalk ridge</h3>
+  <p>
+    There is virtually no water on the chalk ridge. Official tap and refill points (some turn off in winter frosts): Milburys pub (Beauworth), Queen Elizabeth Country Park, Amberley, Botolphs, Truleigh Hill YHA, Devil’s Dyke, Saddlescombe Farm, Housedean Farm, Southease church, Alfriston village, Eight Bells (Jevington), Seven Sisters Country Park, Birling Gap, and Beachy Head.
+  </p>
 
   <h3>Other named trails &amp; Sussex races</h3>
   <div class="table-wrap">
@@ -282,7 +263,7 @@ const sections = [
       <thead><tr><th>Trail</th><th>Length</th><th>Connection to Hove</th></tr></thead>
       <tbody>
         {LONG_TRAILS.map((t) => (
-          <tr><td><strong>{t.name}</strong></td><td class="mono-num">{t.length}</td><td style="font-size:0.88rem;">{t.summary}</td></tr>
+          <tr><td>{t.name}</td><td class="num">{t.length}</td><td>{t.summary}</td></tr>
         ))}
       </tbody>
     </table>
@@ -293,36 +274,34 @@ const sections = [
       <thead><tr><th>Event</th><th>Timing</th><th>Overview</th></tr></thead>
       <tbody>
         {RACES.map((r) => (
-          <tr><td><strong>{r.event}</strong></td><td style="font-size:0.86rem;">{r.slot}</td><td style="font-size:0.88rem;">{r.details}</td></tr>
+          <tr><td>{r.event}</td><td>{r.slot}</td><td>{r.details}</td></tr>
         ))}
       </tbody>
     </table>
   </div>
 
   <h2 id="safety-notes">Chalk, ticks, access land &amp; cliff safety</h2>
-  <Callout variant="note" label="Six Things Inland Walkers Notice" title="Downland safety & practical prep">
-    <ul>
-      <li><strong>Wet chalk is slick:</strong> Steep bostals turn genuinely slippery from October to April—bring lugged trail shoes and consider poles.</li>
-      <li><strong>Exposed ridge wind:</strong> Even mild seafront afternoons feel bitingly cold atop Ditchling Beacon or Beachy Head; always carry a windproof layer.</li>
-      <li><strong>Ticks &amp; Lyme disease:</strong> Sheep- and deer-grazed chalk grassland is tick habitat; check skin after off-path grass and watch for bullseye rashes.</li>
-      <li><strong>Adders &amp; livestock:</strong> Keep dogs close and on leads near grazing sheep/cattle and scrubby edges.</li>
-      <li><strong>No Scottish right to roam:</strong> Stay on marked rights of way or mapped CRoW Act 2000 Access Land.</li>
-      <li><strong>Cliffs &amp; paper maps:</strong> Never follow desire lines along undercut Seven Sisters edges. Buy <strong>OS Explorer OL11 (Brighton &amp; Hove)</strong> first (OL25 covers Seven Sisters/Eastbourne).</li>
-    </ul>
-  </Callout>
+  <ul>
+    <li>Wet chalk is slick: Steep bostals turn genuinely slippery from October to April—bring lugged trail shoes and consider poles.</li>
+    <li>Exposed ridge wind: Even mild seafront afternoons feel bitingly cold atop Ditchling Beacon or Beachy Head; always carry a windproof layer.</li>
+    <li>Ticks &amp; Lyme disease: Sheep- and deer-grazed chalk grassland is tick habitat; check skin after off-path grass and watch for bullseye rashes.</li>
+    <li>Adders &amp; livestock: Keep dogs close and on leads near grazing sheep/cattle and scrubby edges.</li>
+    <li>No Scottish right to roam: Stay on marked rights of way or mapped CRoW Act 2000 Access Land.</li>
+    <li>Cliffs &amp; paper maps: Never follow desire lines along undercut Seven Sisters edges. Buy OS Explorer OL11 (Brighton &amp; Hove) first (OL25 covers Seven Sisters/Eastbourne).</li>
+  </ul>
 
   <h2 id="bonfire-and-calendar">Lewes Bonfire &amp; the Sussex cultural calendar</h2>
-  <Callout variant="trap" label="5 November · World’s Biggest Bonfire Night" title="Plan Lewes Bonfire carefully—it closes the town">
+  <Callout title="Plan Lewes Bonfire carefully—it closes the town">
     <p>
-      Always held on <strong>5 November</strong> (or the Saturday prior when the 5th falls on a Sunday). Seven Lewes bonfire societies plus 25–30 visiting societies march with burning crosses, torches, and fireworks, drawing up to <strong>80,000 spectators</strong> into a town of 17,000.
+      Always held on 5 November (or the Saturday prior when the 5th falls on a Sunday). Seven Lewes bonfire societies plus 25–30 visiting societies march with burning crosses, torches, and fireworks, drawing up to 80,000 spectators into a town of 17,000.
     </p>
     <p>
-      <strong>Lewes, Falmer, Glynde, and Southease stations typically close</strong> for parts of the evening to manage crushing. Wear old clothes for woodsmoke and debris, arrive early, and know your return plan. Between <strong>September and November</strong>, dozens of Sussex villages (Rye, Firle, Battle, Uckfield, Hastings, Mayfield) host smaller torchlit “outmeetings” almost every weekend.
+      Lewes, Falmer, Glynde, and Southease stations typically close for parts of the evening to manage crushing. Wear old clothes for woodsmoke and debris, arrive early, and know your return plan. Between September and November, dozens of Sussex villages (Rye, Firle, Battle, Uckfield, Hastings, Mayfield) host smaller torchlit “outmeetings” almost every weekend.
     </p>
   </Callout>
 
   <p>
-    Year-round anchors beyond Hove: <strong>Glyndebourne</strong> opera (late May–late August, 20 min east), <strong>Chichester Festival Theatre</strong> (April–October), <strong>Goodwood</strong> (Festival of Speed 15 to 18 July 2027, Glorious Goodwood in July, Revival in September), <strong>Findon Sheep Fair</strong> (second weekend of September), and National Hunt jump racing at <strong>Plumpton</strong> and <strong>Fontwell Park</strong>.
+    Year-round anchors beyond Hove: Glyndebourne opera (late May–late August, 20 min east), Chichester Festival Theatre (April–October), Goodwood (Festival of Speed 15 to 18 July 2027, Glorious Goodwood in July, Revival in September), Findon Sheep Fair (second weekend of September), and National Hunt jump racing at Plumpton and Fontwell Park.
   </p>
 
   <script>

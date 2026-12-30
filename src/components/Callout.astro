@@ -1,16 +1,12 @@
 ---
 interface Props {
-  variant?: 'trap' | 'verified' | 'verdict' | 'note';
-  label: string;
   title?: string;
-  wide?: boolean;
 }
 
-const { variant = 'verdict', label, title, wide = false } = Astro.props;
+const { title } = Astro.props;
 ---
 
-<aside class:list={['callout', `callout--${variant}`, wide && 'callout--wide']} role="note">
-  <div class="callout-label">{label}</div>
+<aside class="callout" role="note">
   {title && <h4 class="callout-title">{title}</h4>}
   <div class="callout-body">
     <slot />

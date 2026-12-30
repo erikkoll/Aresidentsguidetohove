@@ -11,6 +11,8 @@
     "check:privacy": "node scripts/check-privacy.mjs"
   },
   "dependencies": {
+    "@fontsource/cabin": "^6.0.2",
+    "@fontsource/stix-two-text": "^6.0.2",
     "astro": "^7.5.5"
   }
 }

@@ -1,8 +1,15 @@
 ---
+import '@fontsource/cabin/400.css';
+import '@fontsource/cabin/600.css';
+import '@fontsource/cabin/700.css';
+import '@fontsource/stix-two-text/400.css';
+import '@fontsource/stix-two-text/400-italic.css';
+import '@fontsource/stix-two-text/600.css';
+import '@fontsource/stix-two-text/700.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
-import { CHAPTERS, SITE_TITLE } from '../data/navigation';
-import { OG_IMAGE_PATH, SITE_URL } from '../config/site';
+import { CHAPTERS, UTILITY_LINKS } from '../data/navigation';
+import { LAST_UPDATED, OG_IMAGE_PATH, SITE_TITLE, SITE_URL } from '../config/site.mjs';
 
 interface Props {
   title: string;
@@ -23,7 +30,7 @@ const {
 const siteOrigin = SITE_URL.replace(/\/$/, '');
 const canonicalUrl = `${siteOrigin}${canonicalPath}`;
 const ogImageUrl = `${siteOrigin}${OG_IMAGE_PATH}`;
-const fullTitle = canonicalPath === '/' ? title : `${title} · ${SITE_TITLE}`;
+const fullTitle = canonicalPath === '/' ? title : `${title} | ${SITE_TITLE}`;
 const currentPath = Astro.url.pathname;
 ---
 
@@ -53,13 +60,6 @@ const currentPath = Astro.url.pathname;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
     {jsonLd && (
       <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     )}
@@ -67,12 +67,27 @@ const currentPath = Astro.url.pathname;
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
+    <div class="hut-stripe-green" aria-hidden="true"></div>
+    <div class="hut-stripe-cherry" aria-hidden="true"></div>
+
     <header class="site-header">
       <div class="container header-inner">
-        <a href="/" class="brand-mark" aria-label={`${SITE_TITLE} home`}>
-          <span class="brand-icon" aria-hidden="true">H</span>
-          <span class="brand-text">{SITE_TITLE}</span>
-        </a>
+        <div class="header-top">
+          <div class="brand-block">
+            <a href="/" class="brand-link">{SITE_TITLE}</a>
+            <p class="header-updated">Last updated {LAST_UPDATED}</p>
+          </div>
+
+          <button
+            type="button"
+            class="nav-toggle"
+            id="mobile-nav-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+          >
+            Menu
+          </button>
+        </div>
 
         <nav class="site-nav" aria-label="Chapters">
           {CHAPTERS.map((chapter) => {
@@ -87,44 +102,51 @@ const currentPath = Astro.url.pathname;
               </a>
             );
           })}
-        </nav>
-
-        <button
-          type="button"
-          class="nav-toggle"
-          id="mobile-nav-toggle"
-          aria-expanded="false"
-          aria-controls="mobile-nav-drawer"
-        >
-          <span>Chapters</span>
-          <span aria-hidden="true">☰</span>
-        </button>
-      </div>
-    </header>
-
-    <div class="nav-drawer" id="mobile-nav-drawer" hidden>
-      <nav aria-label="Mobile chapters navigation">
-        <ul class="nav-drawer-list">
-          <li>
-            <a href="/" class:list={[currentPath === '/' && 'is-active']}>
-              <span class="nav-drawer-num">00</span>
-              <span>Overview & Contents</span>
-            </a>
-          </li>
-          {CHAPTERS.map((chapter) => {
-            const active = currentPath === chapter.slug;
+          {UTILITY_LINKS.map((item) => {
+            const active = currentPath === item.slug;
             return (
-              <li>
-                <a href={chapter.slug} class:list={[active && 'is-active']}>
-                  <span class="nav-drawer-num">{chapter.number}</span>
-                  <span>{chapter.title}</span>
-                </a>
-              </li>
+              <a
+                href={item.slug}
+                class:list={[active && 'is-active']}
+                aria-current={active ? 'page' : undefined}
+              >
+                {item.title}
+              </a>
             );
           })}
-        </ul>
-      </nav>
-    </div>
+        </nav>
+
+        <div class="nav-drawer" id="mobile-nav-drawer" hidden>
+          <nav aria-label="Mobile navigation">
+            <ul class="nav-drawer-list">
+              <li>
+                <a href="/" class:list={[currentPath === '/' && 'is-active']}>Home</a>
+              </li>
+              {CHAPTERS.map((chapter) => {
+                const active = currentPath === chapter.slug;
+                return (
+                  <li>
+                    <a href={chapter.slug} class:list={[active && 'is-active']}>
+                      {chapter.title}
+                    </a>
+                  </li>
+                );
+              })}
+              {UTILITY_LINKS.map((item) => {
+                const active = currentPath === item.slug;
+                return (
+                  <li>
+                    <a href={item.slug} class:list={[active && 'is-active']}>
+                      {item.title}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
 
     <main id="main-content">
       <slot />
@@ -132,30 +154,18 @@ const currentPath = Astro.url.pathname;
 
     <footer class="site-footer">
       <div class="container">
-        <div class="footer-grid">
-          <div>
-            <p class="footer-brand">{SITE_TITLE}</p>
-            <p class="footer-desc">
-              An independent, calm editorial reference for Central Hove, The Avenues, and the Sussex coast. Compiled and verified against primary council, transport, admissions, coastal, and meteorological sources.
-            </p>
-          </div>
-
-          <div>
-            <h2 class="footer-heading">Chapters</h2>
-            <ul class="footer-links">
-              <li><a href="/">Overview & Contents</a></li>
-              {CHAPTERS.map((c) => (
-                <li><a href={c.slug}>{c.number} · {c.shortNavTitle}</a></li>
-              ))}
-              <li><a href="/where-to-look-things-up/">Where to look things up</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="footer-bottom">
-          <span>Central Hove &amp; The Avenues</span>
-          <span><a href="/where-to-look-things-up/">Where to look things up</a></span>
-        </div>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          {CHAPTERS.map((c) => (
+            <li><a href={c.slug}>{c.shortNavTitle}</a></li>
+          ))}
+          {UTILITY_LINKS.map((u) => (
+            <li><a href={u.slug}>{u.title}</a></li>
+          ))}
+        </ul>
+        <p class="footer-note">
+          The green and the red are the two colours the council requires on every Hove beach hut, BS 4800 14 C 35 and 04 D 45.
+        </p>
       </div>
     </footer>
 
@@ -167,14 +177,12 @@ const currentPath = Astro.url.pathname;
         toggle.addEventListener('click', () => {
           const isOpen = toggle.getAttribute('aria-expanded') === 'true';
           toggle.setAttribute('aria-expanded', String(!isOpen));
-          drawer.classList.toggle('is-open', !isOpen);
           drawer.hidden = isOpen;
         });
 
         drawer.querySelectorAll('a').forEach((link) => {
           link.addEventListener('click', () => {
             toggle.setAttribute('aria-expanded', 'false');
-            drawer.classList.remove('is-open');
             drawer.hidden = true;
           });
         });
@@ -182,7 +190,6 @@ const currentPath = Astro.url.pathname;
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
             toggle.setAttribute('aria-expanded', 'false');
-            drawer.classList.remove('is-open');
             drawer.hidden = true;
             toggle.focus();
           }

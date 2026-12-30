@@ -13,18 +13,17 @@ const sections = [
   { id: 'huts-and-swimming', label: 'Huts, Lagoon & sea pools' },
 ];
 
-// Timeline span: 2024 (0%) to end of 2029 (100%) — 6 years (each year = 16.667%)
 const timelineRows = [
   { name: 'Hove Beach Park', meta: '£15.3m · Complete May 2025', start: 0, width: 23, cls: 'done', label: 'Open' },
-  { name: 'Kings Esplanade Groynes', meta: '9 groynes · King Alfred → 2nd Ave', start: 29, width: 12, cls: 'doorstep', label: 'Built' },
+  { name: 'Kings Esplanade Groynes', meta: '9 groynes · King Alfred to 2nd Ave', start: 29, width: 12, cls: 'doorstep', label: 'Built' },
   { name: 'Shingle Placement', meta: 'Beach closed 3 Aug–early Sep 2026', start: 43, width: 5, cls: 'doorstep', label: 'Aug 26' },
-  { name: 'A259 Active Travel Ph. 1', meta: '£4.3m · Fourth Ave → Wharf Rd', start: 46, width: 18, cls: 'doorstep', label: 'Autumn 26+' },
+  { name: 'A259 Active Travel Ph. 1', meta: '£4.3m · Fourth Ave to Wharf Rd', start: 46, width: 18, cls: 'doorstep', label: 'Autumn 26+' },
   { name: 'King Alfred Rebuild', meta: '£65m · Approved 29 Jul 2026', start: 47, width: 32, cls: 'west', label: 'Autumn 2028' },
-  { name: 'Kings Road Arches Ph. 4–5', meta: '£24.85m · Brighton seafront', start: 34, width: 32, cls: 'brighton', label: '2026 → Nov 27', slipStart: 66, slipWidth: 12 },
-  { name: 'Madeira Terrace Ph. 1', meta: '~£11.5m · 28 of 151 arches', start: 15, width: 28, cls: 'brighton', label: 'Nov 24 → 2026', slipStart: 43, slipWidth: 11 },
+  { name: 'Kings Road Arches Ph. 4–5', meta: '£24.85m · Brighton seafront', start: 34, width: 32, cls: 'brighton', label: '2026–Nov 27', slipStart: 66, slipWidth: 12 },
+  { name: 'Madeira Terrace Ph. 1', meta: '~£11.5m · 28 of 151 arches', start: 15, width: 28, cls: 'brighton', label: 'Nov 24–2026', slipStart: 43, slipWidth: 11 },
   { name: 'Valley Gardens Ph. 3', meta: 'Old Steine junction', start: 5, width: 38, cls: 'done', label: 'Finishing 2026' },
-  { name: 'Sussex Cancer Centre', meta: 'RSCH 3Ts Stage 2', start: 38, width: 54, cls: 'brighton', label: '2026 → 2029' },
-  { name: 'Annual Shingle Recycling', meta: '~16,000 m³/yr · permanent', start: 0, width: 100, cls: 'done', label: 'Ongoing Marina → West' },
+  { name: 'Sussex Cancer Centre', meta: 'RSCH 3Ts Stage 2', start: 38, width: 54, cls: 'brighton', label: '2026–2029' },
+  { name: 'Annual Shingle Recycling', meta: '~16,000 m³/yr · permanent', start: 0, width: 100, cls: 'done', label: 'Ongoing' },
 ];
 ---
 
@@ -37,47 +36,45 @@ const timelineRows = [
 >
   <h2 id="flood-paradox">Why the public flood map and commercial searches disagree</h2>
   <p>
-    Anyone buying or insuring a home in Central Hove near Kingsway encounters an apparent contradiction: the free Gov.uk long-term flood map classifies the area as <strong>very low risk</strong>, while a commercial conveyancing search (Landmark or Groundsure) can come back flagged <strong>high risk</strong>. Neither report is wrong—they answer two different questions.
+    Anyone buying or insuring a home in Central Hove near Kingsway encounters an apparent contradiction: the free Gov.uk long-term flood map classifies the area as very low risk, while a commercial conveyancing search (Landmark or Groundsure) can come back flagged high risk. Neither report is wrong—they answer two different questions.
   </p>
 
-  <div class="compare-diagram" aria-label="Comparison of public flood map versus commercial search">
-    <div class="compare-box compare-box--sage">
-      <span class="tag tag--sage">Gov.uk Public Map · Residual Risk</span>
-      <h3>“Given today’s defences, will this flood?”</h3>
+  <ul class="ruled-list">
+    <li>
+      <h3>Gov.uk Public Map (Residual Risk): “Given today’s defences, will this flood?”</h3>
       <p>
-        Brighton &amp; Hove’s frontage is a <strong>“hold the line”</strong> seafront: shingle beach, timber groynes, sea wall, and promenade maintained under the Brighton Marina to River Adur strategy. Crediting those defences, residual tidal risk is genuinely <strong>very low</strong>.
+        Brighton &amp; Hove’s frontage is a “hold the line” seafront: shingle beach, timber groynes, sea wall, and promenade maintained under the Brighton Marina to River Adur strategy. Crediting those defences, residual tidal risk is genuinely very low.
       </p>
-    </div>
-    <div class="compare-box compare-box--trap">
-      <span class="tag tag--terracotta">Commercial Search · Undefended + All Sources</span>
-      <h3>“What does an underwriter need to know?”</h3>
+    </li>
+    <li>
+      <h3>Commercial Search (Undefended + All Sources): “What does an underwriter need to know?”</h3>
       <p>
-        Layers in the Environment Agency’s <strong>undefended Flood Zone</strong> (assuming walls or groynes fail or overtop), historic events, finer surface-water modelling, sewer flooding data, and <strong>chalk groundwater susceptibility</strong> after wet winters.
+        Layers in the Environment Agency’s undefended Flood Zone (assuming walls or groynes fail or overtop), historic events, finer surface-water modelling, sewer flooding data, and chalk groundwater susceptibility after wet winters.
       </p>
-    </div>
-  </div>
+    </li>
+  </ul>
 
   <p>
-    In a converted seafront villa, physical exposure on upper floors is materially lower than at ground or basement level. Yet <strong>buildings insurance is almost always pooled</strong> across the entire block via a freehold company and recharged through the service charge—meaning a flood loading driven by ground-floor risk affects every leaseholder’s bill equally.
+    In a converted seafront villa, physical exposure on upper floors is materially lower than at ground or basement level. Yet buildings insurance is almost always pooled across the entire block via a freehold company and recharged through the service charge—meaning a flood loading driven by ground-floor risk affects every leaseholder’s bill equally.
   </p>
 
   <h2 id="flood-re">Flood Re and the multi-flat block rule</h2>
   <p>
-    <strong>Flood Re</strong> is the UK industry-backed reinsurance scheme designed to keep flood cover affordable for high-risk homes. Property age is rarely the obstacle in Central Hove: Flood Re requires construction before <strong>1 January 2009</strong>, and The Avenues date largely from 1879 to 1903. The trap is <strong>block size and tenure</strong>.
+    Flood Re is the UK industry-backed reinsurance scheme designed to keep flood cover affordable for high-risk homes. Property age is rarely the obstacle in Central Hove: Flood Re requires construction before 1 January 2009, and The Avenues date largely from 1879 to 1903. The trap is block size and tenure.
   </p>
 
-  <Callout variant="trap" label="Insurance Trap · Flood Re Eligibility" title="Converted villas with four or more flats fall outside the buildings backstop">
+  <Callout title="Converted villas with four or more flats fall outside the buildings backstop">
     <p>
-      Flood Re’s published rules cover single dwellings, or leasehold blocks containing <strong>three residential units or fewer</strong> where the freeholder lives in one of the insured units. Blocks of <strong>four or more flats</strong>—which covers a great many converted five-flat villas across The Avenues—are explicitly <strong>ineligible for Flood Re buildings or combined cover</strong>.
+      Flood Re’s published rules cover single dwellings, or leasehold blocks containing three residential units or fewer where the freeholder lives in one of the insured units. Blocks of four or more flats—which covers a great many converted five-flat villas across The Avenues—are explicitly ineligible for Flood Re buildings or combined cover.
     </p>
     <p>
-      <em>Useful carve-out:</em> Individual tenants and leaseholders can still qualify for Flood Re on a standalone <strong>contents policy</strong>, even inside larger blocks.
+      Individual tenants and leaseholders can still qualify for Flood Re on a standalone contents policy, even inside larger blocks.
     </p>
-    <p><strong>Three documents every buyer or leaseholder should obtain from the managing agent before committing:</strong></p>
+    <p>Three documents every buyer or leaseholder should obtain from the managing agent before committing:</p>
     <ol>
-      <li>The full <strong>buildings insurance schedule</strong> (not a summary certificate) showing any flood excess or premium loading.</li>
-      <li>The exact <strong>undefended Environment Agency Flood Zone</strong> recorded in the search.</li>
-      <li>Which specific water source—<strong>tidal, surface water, groundwater, or sewer</strong>—drove the high-risk flag.</li>
+      <li>The full buildings insurance schedule (not a summary certificate) showing any flood excess or premium loading.</li>
+      <li>The exact undefended Environment Agency Flood Zone recorded in the search.</li>
+      <li>Which specific water source—tidal, surface water, groundwater, or sewer—drove the high-risk flag.</li>
     </ol>
   </Callout>
 
@@ -86,17 +83,17 @@ const timelineRows = [
     Central Hove sits on valley deposits and made ground over the edge of the South Downs chalk aquifer—producing very different housing maintenance realities than inland clay cities like London:
   </p>
   <ul>
-    <li><strong>Low subsidence risk:</strong> Chalk does not shrink and swell like London clay. Historic chalk workings are primarily a Downland concern rather than a seafront avenue one.</li>
-    <li><strong>Fast drainage—with a groundwater footnote:</strong> Chalk absorbs surface rainfall well and river flooding is not a factor, though the coastal water table can rise after prolonged wet winters.</li>
-    <li><strong>Salt air corrosion:</strong> Within a few hundred metres of the Channel, external render, timber sashes, railings, bikes, and metalwork degrade noticeably faster. Phased external redecoration cycles belong in every block’s reserve-fund planning.</li>
+    <li>Low subsidence risk: Chalk does not shrink and swell like London clay. Historic chalk workings are primarily a Downland concern rather than a seafront avenue one.</li>
+    <li>Fast drainage—with a groundwater footnote: Chalk absorbs surface rainfall well and river flooding is not a factor, though the coastal water table can rise after prolonged wet winters.</li>
+    <li>Salt air corrosion: Within a few hundred metres of the Channel, external render, timber sashes, railings, bikes, and metalwork degrade noticeably faster. Phased external redecoration cycles belong in every block’s reserve-fund planning.</li>
   </ul>
 
   <h2 id="works-timeline">Seafront works programme, 2024–2029</h2>
   <p>
-    Two active projects begin directly at the southern edge of The Avenues: the <strong>Kings Esplanade groyne field</strong> (King Alfred to Second Avenue) and Phase 1 of the <strong>A259 Hove-to-Portslade active travel scheme</strong> (Fourth Avenue to Wharf Road). Solid bars reflect confirmed windows; hatched extensions show realistic slippage risk.
+    Two active projects begin directly at the southern edge of The Avenues: the Kings Esplanade groyne field (King Alfred to Second Avenue) and Phase 1 of the A259 Hove-to-Portslade active travel scheme (Fourth Avenue to Wharf Road). Solid bars reflect confirmed windows; dashed extensions show slippage risk.
   </p>
 
-  <div class="figure-card">
+  <div class="figure-block">
     <h3 class="figure-title">Hove &amp; Brighton coastal programme (2024–2029)</h3>
     <p class="figure-subtitle">Major coastal defence, active travel, leisure, and heritage schemes along the A259 corridor.</p>
     <div class="gantt-wrap">
@@ -117,6 +114,9 @@ const timelineRows = [
               <span>{row.meta}</span>
             </div>
             <div class="gantt-lane">
+              <div class="gantt-grid-lines" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
               <div
                 class={`gantt-bar gantt-bar--${row.cls}`}
                 style={`left:${row.start}%;width:${row.width}%;`}
@@ -139,55 +139,46 @@ const timelineRows = [
       </div>
     </div>
     <div class="gantt-legend">
-      <span class="gantt-legend-item"><span class="gantt-swatch" style="background:var(--terracotta);"></span> Direct Avenues frontage</span>
-      <span class="gantt-legend-item"><span class="gantt-swatch" style="background:var(--navy);"></span> West Hove</span>
-      <span class="gantt-legend-item"><span class="gantt-swatch" style="background:var(--navy-soft);"></span> Brighton side</span>
-      <span class="gantt-legend-item"><span class="gantt-swatch" style="background:var(--sage);"></span> Complete / ongoing</span>
-      <span class="gantt-legend-item"><span class="gantt-swatch" style="border:1px dashed var(--navy);background:rgba(22,56,76,0.15);"></span> Expected slippage</span>
+      <span class="gantt-legend-item"><span class="gantt-swatch" style="background:var(--cherry);"></span> Direct Avenues frontage</span>
+      <span class="gantt-legend-item"><span class="gantt-swatch" style="background:var(--ink);"></span> West Hove</span>
+      <span class="gantt-legend-item"><span class="gantt-swatch" style="background:var(--white);border:1px solid var(--ink);"></span> Brighton side</span>
+      <span class="gantt-legend-item"><span class="gantt-swatch" style="background:var(--green);"></span> Complete / ongoing</span>
+      <span class="gantt-legend-item"><span class="gantt-swatch" style="background:var(--white);border:1px dashed var(--ink);"></span> Expected slippage</span>
     </div>
   </div>
 
   <h2 id="groynes-and-defences">The new groynes: a wider beach</h2>
   <p>
-    Along the 780-metre stretch between the King Alfred Leisure Centre and Second Avenue, <strong>nine new timber groynes</strong> were constructed between autumn 2025 and early 2026 to trap shingle against sea-level rise and storm overtopping.
+    Along the 780-metre stretch between the King Alfred Leisure Centre and Second Avenue, nine new timber groynes were constructed between autumn 2025 and early 2026 to trap shingle against sea-level rise and storm overtopping.
   </p>
   <p>
-    Beginning <strong>3 August 2026</strong>, an offshore dredger roughly 700 metres out in the Channel began pumping thousands of tonnes of shingle ashore over a four-week window to fill the bays—extending the beach roughly <strong>25 metres further seaward</strong>. Only the active shingle beach closes during pumping; the promenade and Kingsway remain open throughout.
+    Beginning 3 August 2026, an offshore dredger roughly 700 metres out in the Channel began pumping thousands of tonnes of shingle ashore over a four-week window to fill the bays—extending the beach roughly 25 metres further seaward. Only the active shingle beach closes during pumping; the promenade and Kingsway remain open throughout.
   </p>
   <p>
-    All of this sits inside the wider <strong>10 km Brighton Marina to River Adur Flood and Coastal Erosion Risk Management Scheme</strong> (targeting a 1-in-200-year protection standard, funded primarily by the Environment Agency). Its permanent backbone is the annual recycling of roughly <strong>16,000 m³ of shingle</strong> moved westward from around the Marina to counteract natural longshore drift.
+    All of this sits inside the wider 10 km Brighton Marina to River Adur Flood and Coastal Erosion Risk Management Scheme (targeting a 1-in-200-year protection standard, funded primarily by the Environment Agency). Its permanent backbone is the annual recycling of roughly 16,000 m³ of shingle moved westward from around the Marina to counteract natural longshore drift.
   </p>
 
   <h2 id="beach-park-king-alfred">Hove Beach Park &amp; the King Alfred rebuild</h2>
-  <div class="two-col">
-    <div class="info-panel">
-      <span class="tag tag--sage">Open &amp; Complete</span>
-      <h3 style="margin-top:0.6rem;">Hove Beach Park (£15.3m)</h3>
+  <ul class="ruled-list">
+    <li>
+      <h3>Hove Beach Park (£15.3m) — open and complete</h3>
       <p>
-        Formerly working-titled <em>Kingsway to the Sea</em>, the 40,000 m² park between the King Alfred and Hove Lagoon opened officially on <strong>16 May 2025</strong>—Brighton &amp; Hove’s first new park in over a century.
+        Formerly working-titled <em>Kingsway to the Sea</em>, the 40,000 m² park between the King Alfred and Hove Lagoon opened officially on 16 May 2025—Brighton &amp; Hove’s first new park in over a century.
       </p>
-      <ul style="font-size:0.92rem;">
-        <li>Skate park, 145 m BMX pump track &amp; 600 m² roller area</li>
-        <li>6 tennis courts, 4 padel courts, croquet lawn &amp; bowls clubhouse</li>
-        <li>3 sand-sports courts, beach soccer pitch &amp; Babble Beach café</li>
-        <li>Lit until ~10pm; zero ongoing construction impact</li>
-      </ul>
-    </div>
-
-    <div class="info-panel">
-      <span class="tag tag--amber">Approved · Autumn 2028</span>
-      <h3 style="margin-top:0.6rem;">King Alfred Leisure Centre (£65m)</h3>
       <p>
-        After decades of collapsed proposals (including Frank Gehry’s scrapped 2003 towers and Haworth Tompkins’ 2016 scheme), Willmott Dixon’s £65m rebuild won planning permission <strong>8–1 on 29 July 2026</strong>—amid 613 objections and a 1,917-signature petition. Demolition and enabling works are due to finish by the end of February 2027, the final price goes to Cabinet in January 2027, and completion is now expected in autumn 2028.
+        Facilities include a skate park, 145 m BMX pump track and 600 m² roller area, 6 tennis courts, 4 padel courts, croquet lawn and bowls clubhouse, 3 sand-sports courts, beach soccer pitch and Babble Beach café. Lit until ~10pm; zero ongoing construction impact.
       </p>
-      <ul style="font-size:0.92rem;">
-        <li>New 25 m eight-lane pool, learning pool, splash pad &amp; sports hall</li>
-        <li>122-space undercroft car park (plus temporary 107-space lawn park)</li>
-        <li>Heritage &amp; size concerns mean call-in challenges remain possible</li>
-        <li><strong>Impact:</strong> Expect pool closure &amp; displaced parking into surrounding Zone N streets during build.</li>
-      </ul>
-    </div>
-  </div>
+    </li>
+    <li>
+      <h3>King Alfred Leisure Centre (£65m) — approved, completion expected autumn 2028</h3>
+      <p>
+        After decades of collapsed proposals (including Frank Gehry’s scrapped 2003 towers and Haworth Tompkins’ 2016 scheme), Willmott Dixon’s £65m rebuild won planning permission 8–1 on 29 July 2026—amid 613 objections and a 1,917-signature petition. Demolition and enabling works are due to finish by the end of February 2027, the final price goes to Cabinet in January 2027, and completion is now expected in autumn 2028.
+      </p>
+      <p>
+        Includes a new 25 m eight-lane pool, learning pool, splash pad, sports hall, and 122-space undercroft car park (plus temporary 107-space lawn park). Heritage and size concerns mean call-in challenges remain possible. Expect pool closure and displaced parking into surrounding Zone N streets during build.
+      </p>
+    </li>
+  </ul>
 
   <h2 id="east-along-prom">East along the promenade (Brighton side)</h2>
   <div class="table-wrap">
@@ -201,19 +192,19 @@ const timelineRows = [
       </thead>
       <tbody>
         <tr>
-          <td><strong>Kings Road Arches (Phases 4–5)</strong></td>
+          <td>Kings Road Arches (Phases 4–5)</td>
           <td>£24.85m approved Feb 2026 (£22.2m DfT MRN bid); Grade II Victorian arches supporting the upper prom east of Hove.</td>
           <td>Phase 4/5 completion targeted late 2027 (slippage likely). A259 carriageway and lower prom stay open (narrowed at times).</td>
         </tr>
         <tr>
-          <td><strong>Madeira Terrace (Phase 1)</strong></td>
+          <td>Madeira Terrace (Phase 1)</td>
           <td>~£11.5m (scaled down from 40 to 28 of the 151 cast-iron arches), new 24-hr accessible lift &amp; coastal repaint.</td>
           <td>Started Nov 2024; targeted summer 2026, though each replacement cast-iron piece adds ~26 weeks. Remaining 123 arches unfunded.</td>
         </tr>
         <tr>
-          <td><strong>Brighton i360</strong></td>
+          <td>Brighton i360</td>
           <td>Opened 2016 (£46m cost). Entered administration Dec 2024; bought by Nightcap Ltd for £150,000 in Feb 2025.</td>
-          <td>Reopened March 2025. BHCC wrote off £51m and still repays <strong>£32m</strong> over 16 years (~£2m/yr)—a major context behind tight city budgets.</td>
+          <td>Reopened March 2025. BHCC wrote off £51m and still repays £32m over 16 years (~£2m/yr)—a major context behind tight city budgets.</td>
         </tr>
       </tbody>
     </table>
@@ -221,52 +212,10 @@ const timelineRows = [
 
   <h2 id="huts-and-swimming">Beach huts, Hove Lagoon &amp; year-round swimming</h2>
   <ul>
-    <li><strong>Beach huts:</strong> In March 2026 the council installed eleven new huts between Hove Lagoon and Hove Beach Park (residents-only sealed bids starting £25,000–£30,000+). Existing huts change hands mostly via private resale. Annual council licence fee is <strong>£534.27 including VAT</strong> for 2026/27; no overnight sleeping; beach chalet waiting list is closed.</li>
-    <li><strong>Hove Lagoon:</strong> Sheltered 200 × 100 m lagoon hosting Lagoon Watersports (windsurfing, wing-surfing, wakeboarding, kayaking, paddleboarding) and café. Roughly 23 min on foot or 7 min by bike west of Central Hove.</li>
-    <li><strong>Sea Lanes (Madeira Drive):</strong> 50 m six-lane heated outdoor pool open year-round at a minimum 19°C, surrounded by food, drink, and fitness studios—the key fallback pool while the King Alfred rebuild runs.</li>
-    <li><strong>Volk’s Electric Railway:</strong> World’s oldest operating electric railway running Aquarium to Black Rock (143rd season in 2026).</li>
-    <li><strong>Black Rock:</strong> Former station site east of the Marina licensed for temporary uses (pop-ups, potential pump track) ahead of longer-term redevelopment.</li>
+    <li>Beach huts: In March 2026 the council installed eleven new huts between Hove Lagoon and Hove Beach Park (residents-only sealed bids starting £25,000–£30,000+). Existing huts change hands mostly via private resale. Annual council licence fee is £534.27 including VAT for 2026/27; no overnight sleeping; beach chalet waiting list is closed.</li>
+    <li>Hove Lagoon: Sheltered 200 × 100 m lagoon hosting Lagoon Watersports (windsurfing, wing-surfing, wakeboarding, kayaking, paddleboarding) and café. Roughly 23 min on foot or 7 min by bike west of Central Hove.</li>
+    <li>Sea Lanes (Madeira Drive): 50 m six-lane heated outdoor pool open year-round at a minimum 19°C, surrounded by food, drink, and fitness studios—the key fallback pool while the King Alfred rebuild runs.</li>
+    <li>Volk’s Electric Railway: World’s oldest operating electric railway running Aquarium to Black Rock (143rd season in 2026).</li>
+    <li>Black Rock: Former station site east of the Marina licensed for temporary uses (pop-ups, potential pump track) ahead of longer-term redevelopment.</li>
   </ul>
 </ChapterLayout>
-
-<style>
-  .compare-diagram {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-    margin: 1.5rem 0 1.75rem;
-  }
-
-  .compare-box {
-    border-radius: var(--radius-md);
-    padding: 1.35rem;
-    border: 1px solid var(--border);
-  }
-
-  .compare-box--sage {
-    background: var(--sage-soft);
-    border-top: 3px solid var(--sage);
-  }
-
-  .compare-box--trap {
-    background: var(--terracotta-soft);
-    border-top: 3px solid var(--terracotta);
-  }
-
-  .compare-box h3 {
-    margin: 0.7rem 0 0.5rem;
-    font-size: 1.18rem;
-  }
-
-  .compare-box p {
-    margin: 0;
-    font-size: 0.93rem;
-    max-width: none;
-  }
-
-  @media (max-width: 720px) {
-    .compare-diagram {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
