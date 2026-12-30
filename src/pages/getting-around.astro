@@ -7,11 +7,11 @@ const { lastChecked, sources } = PAGE_SOURCES['/getting-around/'];
 
 const sections = [
   { id: 'hove-vs-brighton', label: 'Hove vs Brighton station' },
-  { id: 'fares-and-times', label: 'Journey times & fares' },
+  { id: 'fares-and-times', label: 'Journey times and fares' },
   { id: 'rail-closures', label: 'Engineering-closure calendar' },
-  { id: 'buses-and-cycling', label: 'Buses, fares & cycling' },
-  { id: 'driving-and-car-club', label: 'Driving & car club maths' },
-  { id: 'airports-and-future', label: 'Airports, ferries & future' },
+  { id: 'buses-and-cycling', label: 'Buses, fares and cycling' },
+  { id: 'driving-and-car-club', label: 'Driving and car club figures' },
+  { id: 'airports-and-future', label: 'Airports, ferries and future schemes' },
 ];
 
 const railTimes = [
@@ -43,7 +43,7 @@ const driveTimes = [
   { place: 'Chichester', dist: '31 mi', time: '50–65 min', note: 'A27 pinchpoint' },
   { place: 'Hastings', dist: '37 mi', time: '1h10–1h20', note: 'Or 75 min train from Brighton' },
   { place: 'Rye', dist: '48 mi', time: '1h25–1h40', note: 'Medieval Cinque Port' },
-  { place: 'Portsmouth', dist: '48 mi', time: '1h15–1h30', note: 'Ferries & Dockyard' },
+  { place: 'Portsmouth', dist: '48 mi', time: '1h15–1h30', note: 'Ferries and Dockyard' },
   { place: 'Central London', dist: '54 mi', time: '1h30–1h45', note: '2h30+ on summer Fridays' },
   { place: 'Heathrow Airport', dist: '68 mi', time: '1h45–2h15', note: 'Coach 025 often simpler' },
 ];
@@ -52,22 +52,22 @@ const driveTimes = [
 <ChapterLayout
   slug="/getting-around/"
   title="Getting Around"
-  description="Hove vs Brighton station strategy, 2026 rail fares and engineering closures, bus fare caps, seafront cycling, A27 reality, and an interactive car club break-even calculator."
-  deck="Hove station is a flat 13-minute walk north of The Avenues, yet connects to less than newcomers expect. Brighton station sits four minutes further on the line—and unlocks the entire network."
+  description="Hove vs Brighton station options, 2026 rail fares and engineering closures, bus fare caps, seafront cycling, A27 conditions and an interactive car club break-even calculator."
+  deck="Hove station is a flat 13-minute walk north of The Avenues, with fewer direct routes than Brighton. Brighton station sits four minutes further on the line and connects to the wider network."
   sections={sections}
   lastChecked={lastChecked}
   sources={sources}
 >
   <h2 id="hove-vs-brighton">The Hove station problem</h2>
   <p>
-    Hove sits on the West Coastway line between Brighton and Portsmouth. Brighton, one stop east, is a mainline hub where Thameslink core trains originate and East Coastway services begin. Hove receives a narrower subset—creating two weekly realities:
+    Hove sits on the West Coastway line between Brighton and Portsmouth. Brighton, one stop east, is a mainline hub where Thameslink core trains originate and East Coastway services begin. Hove receives a narrower subset, creating two everyday limits:
   </p>
   <ul>
-    <li>No direct Thameslink service: Hove lost its direct Bedford extension in 2023. Brighton retains roughly four trains an hour to Blackfriars, City Thameslink, Farringdon, and St Pancras.</li>
-    <li>Nothing east of Brighton is direct: Lewes, Eastbourne, and Hastings always require a change at Brighton. (Gatwick Express serves Brighton and skips Hove; Hove has 66 direct Southern trains a day to Gatwick.)</li>
+    <li>No direct Thameslink service: Hove lost its direct Bedford extension in 2023. Brighton retains roughly four trains an hour to Blackfriars, City Thameslink, Farringdon and St Pancras.</li>
+    <li>Nothing east of Brighton is direct: Lewes, Eastbourne and Hastings always require a change at Brighton. (Gatwick Express serves Brighton and skips Hove; Hove has 66 direct Southern trains a day to Gatwick.)</li>
   </ul>
   <p>
-    Start at Hove for Victoria (65 trains/day), London Bridge, Gatwick, Haywards Heath, Worthing, Shoreham, Chichester, and Portsmouth. Take the four-minute hop to Brighton first for St Pancras, Farringdon, Blackfriars, Lewes, Eastbourne, Hastings, or peak-hour seat selection.
+    Start at Hove for Victoria (65 trains/day), London Bridge, Gatwick, Haywards Heath, Worthing, Shoreham, Chichester and Portsmouth. Take the four-minute hop to Brighton first for St Pancras, Farringdon, Blackfriars, Lewes, Eastbourne, Hastings or peak-hour seat selection.
   </p>
 
   <h2 id="fares-and-times">Journey times &amp; 2026 season tickets</h2>
@@ -87,7 +87,7 @@ const driveTimes = [
       ))}
     </div>
     <p class="figure-caption">
-      Verified against August 2026 timetable data. The wide gap on Brighton and Lewes shows why checking live departures before walking to Hove station saves real time.
+      Checked against August 2026 timetable data. The wide gap on Brighton and Lewes shows why checking live departures before walking to Hove station saves time.
     </p>
   </div>
 
@@ -119,27 +119,27 @@ const driveTimes = [
 
   <Callout title="Flexi Seasons do not pay off for one day a week">
     <p>
-      An 8-day Flexi Season (around £363 Hove–London Terminals) expires after 28 calendar days with zero rollover. One day a week only uses four of those eight passes. Flexi Seasons start paying off from two days a week upward; for a once-a-week pattern, book Advance singles or off-peak day returns individually.
+      An 8-day Flexi Season (around £363 Hove to London Terminals) expires after 28 calendar days with zero rollover. One day a week only uses four of those eight passes. Flexi Seasons start paying off from two days a week upward; for a once-a-week pattern, book Advance singles or off-peak day returns individually.
     </p>
   </Callout>
 
   <h2 id="rail-closures">The engineering-closure calendar</h2>
   <p>
-    The Brighton Main Line closes between Brighton, Hove, Lewes, and Three Bridges roughly six to eight times a year, clustered between October and May (Network Rail avoids June–September for peak visitor season).
+    The Brighton Main Line closes between Brighton, Hove, Lewes and Three Bridges roughly six to eight times a year, clustered between October and May (Network Rail avoids June to September for peak visitor season).
   </p>
 
   <ul class="ruled-list">
     <li>
-      <h3>10–11 October 2026 — weekend block</h3>
-      <p>No direct trains to Three Bridges. Diverted Southern trains run west via Worthing &amp; Horsham.</p>
+      <h3>10–11 October 2026: weekend block</h3>
+      <p>No direct trains to Three Bridges. Diverted Southern trains run west via Worthing and Horsham.</p>
     </li>
     <li>
-      <h3>29 November 2026 — Sunday block</h3>
+      <h3>29 November 2026: Sunday block</h3>
       <p>Main Line engineering shutdown. Allow 2–2.5 hours to Victoria via diverted route.</p>
     </li>
     <li>
-      <h3>13–21 February 2027 — major nine-day closure</h3>
-      <p>Full nine-day block that Network Rail states cannot be completed on weekends. Plan London &amp; Gatwick travel well ahead.</p>
+      <h3>13–21 February 2027: nine-day closure</h3>
+      <p>Full nine-day block that Network Rail states cannot be completed on weekends. Plan London and Gatwick travel well ahead.</p>
     </li>
   </ul>
   <p>
@@ -148,7 +148,7 @@ const driveTimes = [
 
   <h2 id="buses-and-cycling">Buses, contactless caps &amp; seafront cycling</h2>
   <p>
-    Brighton &amp; Hove ranks second nationally for bus journeys per head (154 journeys/person/year vs a national average of 37). Central Hove enjoys two strong corridors: the 700 Coastliner along Kingsway (every 12 min Mon–Sat, 15 min Sun, plus hourly overnight N700), and Church Road (routes 1/1X/N1, 6, 49, plus the 3X linking Hangleton, Hove station, Brighton station, and Falmer).
+    Brighton &amp; Hove ranks second nationally for bus journeys per head (154 journeys/person/year vs a national average of 37). Central Hove enjoys two strong corridors: the 700 Coastliner along Kingsway (every 12 min Mon–Sat, 15 min Sun, plus hourly overnight N700), and Church Road (routes 1/1X/N1, 6, 49, plus the 3X linking Hangleton, Hove station, Brighton station and Falmer).
   </p>
 
   <div class="table-wrap">
@@ -171,14 +171,14 @@ const driveTimes = [
   </div>
 
   <ul>
-    <li>Scenic leisure buses: The Coaster (12, 12A, 12X) runs Brighton → Eastbourne via Rottingdean, Seaford, and the Seven Sisters every 15–20 min year-round. The Breeze 77 reaches Devil’s Dyke (~every 45 min in summer; weekends spring/autumn/winter — note past council subsidy reviews).</li>
-    <li>Cycling &amp; NCR 2: A two-way segregated promenade track already covers 600 m between Fourth Avenue and Hove Street. Phase 1 of the £4.3m A259 active travel scheme extends this west toward Wharf Road starting autumn 2026.</li>
-    <li>BTN BikeShare (Beryl): ~780 bikes (468 electric) across 108 hubs. Pedal bikes: £1 unlock + 8p/min; e-bikes: £1 unlock + 16p/min (passes from £12 / 100 min to £32 / 800 min).</li>
+    <li>Scenic leisure buses: The Coaster (12, 12A, 12X) runs Brighton → Eastbourne via Rottingdean, Seaford and the Seven Sisters every 15–20 min year-round. The Breeze 77 reaches Devil’s Dyke (about every 45 min in summer; weekends spring, autumn and winter; note past council subsidy reviews).</li>
+    <li>Cycling and NCR 2: A two-way segregated promenade track already covers 600 m between Fourth Avenue and Hove Street. Phase 1 of the £4.3m A259 active travel scheme extends this west toward Wharf Road starting autumn 2026.</li>
+    <li>BTN BikeShare (Beryl): about 780 bikes (468 electric) across 108 hubs. Pedal bikes: £1 starting fee + 8p/min; e-bikes: £1 starting fee + 16p/min (passes from £12 / 100 min to £32 / 800 min).</li>
   </ul>
 
-  <h2 id="driving-and-car-club">Driving, the A27 &amp; car club break-even maths</h2>
+  <h2 id="driving-and-car-club">Driving, the A27 &amp; car club break-even figures</h2>
   <p>
-    The A27 is the sole east-west trunk road south of the M25—and the major upgrades to fix its pinchpoints were cancelled: the Arundel Bypass and Worthing/Lancing improvements (July 2024; route protection dropped Jan 2025) and a modest Chichester junction scheme (March 2026). Brighton operates no ULEZ and no Clean Air Zone, though North Street carries an actively enforced bus gate.
+    The A27 is the sole east-west trunk road south of the M25, and the major upgrades to fix its pinchpoints were cancelled: the Arundel Bypass and Worthing/Lancing improvements (July 2024; route protection dropped Jan 2025) and a modest Chichester junction scheme (March 2026). Brighton operates no ULEZ and no Clean Air Zone, though North Street carries an actively enforced bus gate.
   </p>
 
   <div class="table-wrap">
@@ -206,7 +206,7 @@ const driveTimes = [
 
   <h3>Accredited Hove car clubs</h3>
   <p>
-    Zipcar stopped operating in the UK in January 2026. Brighton &amp; Hove names two accredited operators across 100+ on-street bays—both minutes from Central Hove. Note that mileage is charged from mile one with no free allowance.
+    Zipcar stopped operating in the UK in January 2026. Brighton &amp; Hove names two accredited operators across 100+ on-street bays, both minutes from Central Hove. Mileage is charged from mile one with no free allowance.
   </p>
 
   <div class="table-wrap">
@@ -236,13 +236,13 @@ const driveTimes = [
     </table>
   </div>
   <p class="table-note">
-    A circulating local rumour claims car club membership earns a council discount on resident parking permits. No primary BHCC source confirms this—do not budget on it.
+    A circulating local rumour claims car club membership earns a council discount on resident parking permits. No primary BHCC source confirms this, so do not budget on it.
   </p>
 
   <div class="figure-block" id="car-club-calc">
     <h3 class="figure-title">Interactive estimator: Owning a car vs Co-wheels Car Club</h3>
     <p class="figure-subtitle">
-      Compares a modest used petrol car with a Zone N permit (~£2,930 fixed cost/yr before fuel) against Co-wheels Standard day rates (£5/mo, £44/day, 24p/mile hybrid). Break-even typically sits around 4,000–6,000 miles/yr (~1 day/week).
+      Compares a modest used petrol car with a Zone N permit (about £2,930 fixed cost/yr before fuel) against Co-wheels Standard day rates (£5/mo, £44/day, 24p/mile hybrid). Break-even typically sits around 4,000–6,000 miles/yr (about 1 day/week).
     </p>
 
     <div class="calc-controls">
@@ -261,7 +261,7 @@ const driveTimes = [
           <span class="num" id="calc-miles-val">3,000 mi</span>
         </div>
         <input type="range" id="calc-miles" min="500" max="12000" step="250" value="3000" />
-        <div class="calc-hint">Ownership fuel modelled at ~18p/mile; hybrid club at 24p/mile</div>
+        <div class="calc-hint">Ownership fuel modelled at about 18p/mile; hybrid club at 24p/mile</div>
       </div>
     </div>
 
@@ -283,12 +283,12 @@ const driveTimes = [
     </div>
   </div>
 
-  <h2 id="airports-and-future">Airports, ferries &amp; five future schemes</h2>
+  <h2 id="airports-and-future">Airports, ferries &amp; future schemes</h2>
   <ul>
-    <li>Gatwick: Default choice—66 direct trains/day from Hove, fastest 32 minutes, advance fares from £8.</li>
-    <li>Heathrow: No direct rail (1h50 via Victoria/Paddington or ~2h05 Elizabeth line). Often easiest on National Express coach 025 direct from Brighton Coach Station to T5 (~1h45, fares from £5.40, up to 19/day).</li>
-    <li>Newhaven → Dieppe (DFDS): 20–25 min drive to port, 4 hr day / 5 hr overnight crossing (from ~£117 one way car + 4). Historically subject to subsidy disputes—confirm sailings before planning ahead.</li>
-    <li>Portsmouth (~1h15 drive): Brittany Ferries to France/Spain plus Isle of Wight links.</li>
+    <li>Gatwick: 66 direct trains/day from Hove, fastest 32 minutes, advance fares from £8.</li>
+    <li>Heathrow: No direct rail (1h50 via Victoria/Paddington or about 2h05 Elizabeth line). Often easiest on National Express coach 025 direct from Brighton Coach Station to T5 (about 1h45, fares from £5.40, up to 19/day).</li>
+    <li>Newhaven → Dieppe (DFDS): 20–25 min drive to port, 4 hr day / 5 hr overnight crossing (from about £117 one way car + 4). Historically subject to subsidy disputes, so confirm sailings before planning ahead.</li>
+    <li>Portsmouth (about 1h15 drive): Brittany Ferries to France/Spain plus Isle of Wight links.</li>
   </ul>
 
   <div class="table-wrap">
@@ -297,14 +297,14 @@ const driveTimes = [
         <tr>
           <th>Scheme</th>
           <th>What It Is</th>
-          <th>Tuesday-Morning Reality</th>
+          <th>Everyday Impact</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td>Valley Gardens Phase 3</td>
-          <td>Rebuilding the Old Steine seafront gyratory, bus interchange &amp; cycle links.</td>
-          <td>Effectively done. Finishing 2026 — smoother traffic through central Brighton.</td>
+          <td>Rebuilding the Old Steine seafront gyratory, bus interchange and cycle links.</td>
+          <td>Effectively done. Finishing 2026; smoother traffic through central Brighton.</td>
         </tr>
         <tr>
           <td>A259 Active Travel Ph. 1</td>
@@ -366,7 +366,7 @@ const driveTimes = [
       } else if (diff < -150) {
         verdict.textContent = `Owning a modest car is approximately ${fmt(Math.abs(diff))}/year cheaper at this usage level (assuming a Zone N permit is secured).`;
       } else {
-        verdict.textContent = `You are right at the break-even zone (~${fmt(Math.abs(diff))}/yr gap). Choose based on whether you value permit freedom or weekday flexibility.`;
+        verdict.textContent = `You are right at the break-even zone (about ${fmt(Math.abs(diff))}/yr gap). Choose based on whether you value permit freedom or weekday flexibility.`;
       }
     }
 

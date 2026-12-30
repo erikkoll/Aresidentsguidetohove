@@ -16,24 +16,24 @@ import { PAGE_SOURCES } from '../data/page-sources';
 const { lastChecked, sources } = PAGE_SOURCES['/downs-and-sussex/'];
 
 const sections = [
-  { id: 'doorstep-walks', label: 'Doorstep walks & buses' },
+  { id: 'doorstep-walks', label: 'Doorstep walks and buses' },
   { id: 'interactive-explorer', label: 'Filterable Sussex directory' },
-  { id: 'south-downs-way', label: 'South Downs Way & trails' },
-  { id: 'safety-notes', label: 'Chalk, ticks & cliff safety' },
-  { id: 'bonfire-and-calendar', label: 'Lewes Bonfire & county calendar' },
+  { id: 'south-downs-way', label: 'South Downs Way and trails' },
+  { id: 'safety-notes', label: 'Chalk, ticks and cliff safety' },
+  { id: 'bonfire-and-calendar', label: 'Lewes Bonfire and county calendar' },
 ];
 ---
 
 <ChapterLayout
   slug="/downs-and-sussex/"
   title="Walking the Downs & Sussex Beyond Hove"
-  description="Filterable directory of South Downs walks, independent cinemas, Sussex markets, sparkling vineyards, and coastal day trips reachable from Hove—plus the South Downs Way by weekend stage."
-  deck="Within an hour of Central Hove sit England’s most dramatic chalk cliffs, a National Park you can reach on foot, a serious sparkling wine region, and the largest Bonfire Night in the world."
+  description="Filterable directory of South Downs walks, independent cinemas, Sussex markets, sparkling vineyards and coastal day trips reachable from Hove, plus the South Downs Way by weekend stage."
+  deck="Within an hour of Central Hove sit dramatic chalk cliffs, a National Park you can reach on foot, a sparkling wine region and the largest Bonfire Night in the world."
   sections={sections}
   lastChecked={lastChecked}
   sources={sources}
 >
-  <h2 id="doorstep-walks">Three routes requiring zero car, plus key walking buses</h2>
+  <h2 id="doorstep-walks">Car-free routes from the door and key walking buses</h2>
   <ul class="ruled-list">
     <li>
       <h3>Flat seafront routes</h3>
@@ -41,15 +41,15 @@ const sections = [
       <p>East via Undercliff (9 mi): Prom past the Marina then 2.8 mi sheltered cliff path to Saltdean; return on Coaster 12. Check winter rockfall closures.</p>
     </li>
     <li>
-      <h3>North to the Downs &amp; walking buses</h3>
-      <p>Devil’s Dyke via NCR 20 (4 mi): Disused railway line rising gently from Hangleton right onto the ridge—no timetable needed.</p>
-      <p>Buses: Coaster 12/12A/12X (Brighton→Eastbourne every 15–20 min), Breeze 77 (Devil’s Dyke), Breeze 79 (summer Ditchling Beacon).</p>
+      <h3>North to the Downs and walking buses</h3>
+      <p>Devil’s Dyke via NCR 20 (4 mi): Disused railway line rising gently from Hangleton right onto the ridge, with no timetable needed.</p>
+      <p>Buses: Coaster 12/12A/12X (Brighton to Eastbourne every 15–20 min), Breeze 77 (Devil’s Dyke), Breeze 79 (summer Ditchling Beacon).</p>
     </li>
   </ul>
 
   <h2 id="interactive-explorer">Filterable Sussex directory</h2>
   <p>
-    Switch between walks, cinemas, markets, vineyards, and day trips—then filter by difficulty, access, or category or search by keyword.
+    Switch between walks, cinemas, markets, vineyards and day trips, then filter by difficulty, access or category or search by keyword.
   </p>
 
   <div class="explorer-tabs" role="tablist" aria-label="Sussex directory categories">
@@ -90,7 +90,7 @@ const sections = [
         <tbody data-tbody="walks">
           {WALKS.map((w) => (
             <tr data-tags={`${w.difficulty}|${w.accessType}`} data-text={`${w.name} ${w.accessDetail} ${w.highlights}`.toLowerCase()}>
-              <td>{w.url ? <a href={w.url} target="_blank" rel="noopener noreferrer">{w.name}</a> : <>{w.name} (official link: TODO(EDITOR))</> }</td>
+              <td>{w.url ? <a href={w.url} target="_blank" rel="noopener noreferrer">{w.name}</a> : w.name}</td>
               <td class="num">{w.distance}</td>
               <td>{w.difficulty}</td>
               <td>{w.accessDetail}</td>
@@ -116,12 +116,12 @@ const sections = [
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Cinema</th><th>Type</th><th>From Hove</th><th>Guide Prices</th><th>Editorial Verdict</th></tr>
+          <tr><th>Cinema</th><th>Type</th><th>From Hove</th><th>Guide Prices</th><th>Notes</th></tr>
         </thead>
         <tbody data-tbody="cinemas">
           {CINEMAS.map((c) => (
             <tr data-tags={c.category} data-text={`${c.name} ${c.location} ${c.verdict}`.toLowerCase()}>
-              <td>{c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a> : <>{c.name} (official link: TODO(EDITOR))</>}<br /><span>{c.location}</span></td>
+              <td>{c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a> : c.name}<br /><span>{c.location}</span></td>
               <td>{c.category}</td>
               <td class="num">{c.travel}</td>
               <td>{c.prices}</td>
@@ -132,7 +132,7 @@ const sections = [
       </table>
     </div>
     <p class="table-note">
-      Best single membership: Regional Picturehouse (covers both Duke of York’s and Duke’s at Komedia). Brighton has no Everyman or Curzon (nearest Everyman: Horsham).
+      Regional Picturehouse membership covers both Duke of York’s and Duke’s at Komedia. Brighton has no Everyman or Curzon (nearest Everyman: Horsham).
     </p>
   </section>
 
@@ -154,7 +154,7 @@ const sections = [
         <tbody data-tbody="markets">
           {MARKETS.map((m) => (
             <tr data-tags={m.when.includes('Seven days') ? 'Daily' : 'Monthly'} data-text={`${m.name} ${m.where} ${m.notes}`.toLowerCase()}>
-              <td>{m.url ? <a href={m.url} target="_blank" rel="noopener noreferrer">{m.name}</a> : <>{m.name} (official link: TODO(EDITOR))</>}</td>
+              <td>{m.url ? <a href={m.url} target="_blank" rel="noopener noreferrer">{m.name}</a> : m.name}</td>
               <td>{m.when}</td>
               <td>{m.where}</td>
               <td>{m.notes}</td>
@@ -185,7 +185,7 @@ const sections = [
         <tbody data-tbody="vineyards">
           {VINEYARDS.map((v) => (
             <tr data-tags={v.visitStyle} data-text={`${v.name} ${v.area} ${v.notes}`.toLowerCase()}>
-              <td>{v.url ? <a href={v.url} target="_blank" rel="noopener noreferrer">{v.name}</a> : <>{v.name} (official link: TODO(EDITOR))</>}</td>
+              <td>{v.url ? <a href={v.url} target="_blank" rel="noopener noreferrer">{v.name}</a> : v.name}</td>
               <td>{v.area}</td>
               <td class="num">{v.driveTime}</td>
               <td>{v.visitStyle}</td>
@@ -195,7 +195,7 @@ const sections = [
         </tbody>
       </table>
     </div>
-    <p class="table-note">Best seasons: summer for terraces, late September–October for hand harvest tours. Sussex shares Champagne’s chalk geology and carries its own Protected Designation of Origin.</p>
+    <p class="table-note">Best seasons: summer for terraces, late September to October for hand harvest tours. Sussex shares Champagne’s chalk geology and carries its own Protected Designation of Origin.</p>
   </section>
 
   <section class="explorer-panel" id="panel-trips" role="tabpanel" aria-labelledby="tab-trips" data-panel="trips" hidden>
@@ -214,12 +214,12 @@ const sections = [
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Destination</th><th>Category</th><th>Travel Time</th><th>Guide Cost</th><th>Why Go</th></tr>
+          <tr><th>Destination</th><th>Category</th><th>Travel Time</th><th>Guide Cost</th><th>Notes</th></tr>
         </thead>
         <tbody data-tbody="trips">
           {DAY_TRIPS.map((t) => (
             <tr data-tags={`${t.category}|${t.carFree ? 'Car-Free' : 'Car-Best'}`} data-text={`${t.name} ${t.category} ${t.notes}`.toLowerCase()}>
-              <td>{t.url ? <a href={t.url} target="_blank" rel="noopener noreferrer">{t.name}</a> : <>{t.name} (official link: TODO(EDITOR))</>}{t.carFree ? ' (car-free)' : ''}</td>
+              <td>{t.url ? <a href={t.url} target="_blank" rel="noopener noreferrer">{t.name}</a> : t.name}{t.carFree ? ' (car-free)' : ''}</td>
               <td>{t.category}</td>
               <td class="num">{t.travelTime}</td>
               <td>{t.cost}</td>
@@ -230,13 +230,13 @@ const sections = [
       </table>
     </div>
     <p class="table-note">
-      Opening hours and entry fees shift seasonally—confirm directly before visiting. Charleston, Great Dixter, Arundel Castle, Pashley Manor, and Borde Hill sit outside National Trust membership.
+      Opening hours and entry fees shift seasonally; confirm directly before visiting. Charleston, Great Dixter, Arundel Castle, Pashley Manor and Borde Hill sit outside National Trust membership.
     </p>
   </section>
 
   <h2 id="south-downs-way">The South Downs Way as a weekend project</h2>
   <p>
-    One hundred miles from Winchester to Eastbourne (~3,900 m ascent), opened in 1972 as Britain’s first long-distance bridleway. Walk it west to east so the prevailing south-westerly wind sits behind you and the finale builds across the Seven Sisters and Beachy Head. Every stage below connects by rail (with two short Hampshire bus links):
+    One hundred miles from Winchester to Eastbourne (about 3,900 m ascent), opened in 1972 as Britain’s first long-distance bridleway. Walk it west to east so the prevailing south-westerly wind sits behind you and the finale builds across the Seven Sisters and Beachy Head. Every stage below connects by rail (with two short Hampshire bus links):
   </p>
 
   <div class="table-wrap">
@@ -259,7 +259,7 @@ const sections = [
 
   <h3>Water taps on the chalk ridge</h3>
   <p>
-    There is virtually no water on the chalk ridge. Official tap and refill points (some turn off in winter frosts): Milburys pub (Beauworth), Queen Elizabeth Country Park, Amberley, Botolphs, Truleigh Hill YHA, Devil’s Dyke, Saddlescombe Farm, Housedean Farm, Southease church, Alfriston village, Eight Bells (Jevington), Seven Sisters Country Park, Birling Gap, and Beachy Head.
+    There is virtually no water on the chalk ridge. Official tap and refill points (some turn off in winter frosts): Milburys pub (Beauworth), Queen Elizabeth Country Park, Amberley, Botolphs, Truleigh Hill YHA, Devil’s Dyke, Saddlescombe Farm, Housedean Farm, Southease church, Alfriston village, Eight Bells (Jevington), Seven Sisters Country Park, Birling Gap and Beachy Head.
   </p>
 
   <h3>Other named trails &amp; Sussex races</h3>
@@ -287,26 +287,26 @@ const sections = [
 
   <h2 id="safety-notes">Chalk, ticks, access land &amp; cliff safety</h2>
   <ul>
-    <li>Wet chalk is slick: Steep bostals turn genuinely slippery from October to April—bring lugged trail shoes and consider poles.</li>
+    <li>Wet chalk is slick: Steep bostals turn slippery from October to April, so bring lugged trail shoes and consider poles.</li>
     <li>Exposed ridge wind: Even mild seafront afternoons feel bitingly cold atop Ditchling Beacon or Beachy Head; always carry a windproof layer.</li>
-    <li>Ticks &amp; Lyme disease: Sheep- and deer-grazed chalk grassland is tick habitat; check skin after off-path grass and watch for bullseye rashes.</li>
-    <li>Adders &amp; livestock: Keep dogs close and on leads near grazing sheep/cattle and scrubby edges.</li>
+    <li>Ticks and Lyme disease: Sheep- and deer-grazed chalk grassland is tick habitat; check skin after off-path grass and watch for bullseye rashes.</li>
+    <li>Adders and livestock: Keep dogs close and on leads near grazing sheep/cattle and scrubby edges.</li>
     <li>No Scottish right to roam: Stay on marked rights of way or mapped CRoW Act 2000 Access Land.</li>
-    <li>Cliffs &amp; paper maps: Never follow desire lines along undercut Seven Sisters edges. Buy OS Explorer OL11 (Brighton &amp; Hove) first (OL25 covers Seven Sisters/Eastbourne).</li>
+    <li>Cliffs and paper maps: Never follow desire lines along undercut Seven Sisters edges. Buy OS Explorer OL11 (Brighton &amp; Hove) first (OL25 covers Seven Sisters and Eastbourne).</li>
   </ul>
 
   <h2 id="bonfire-and-calendar">Lewes Bonfire &amp; the Sussex cultural calendar</h2>
-  <Callout title="Plan Lewes Bonfire carefully—it closes the town">
+  <Callout title="Plan Lewes Bonfire carefully: it closes the town">
     <p>
-      Always held on 5 November (or the Saturday prior when the 5th falls on a Sunday). Seven Lewes bonfire societies plus 25–30 visiting societies march with burning crosses, torches, and fireworks, drawing up to 80,000 spectators into a town of 17,000.
+      Always held on 5 November (or the Saturday prior when the 5th falls on a Sunday). Seven Lewes bonfire societies plus 25–30 visiting societies march with burning crosses, torches and fireworks, drawing up to 80,000 spectators into a town of 17,000.
     </p>
     <p>
-      Lewes, Falmer, Glynde, and Southease stations typically close for parts of the evening to manage crushing. Wear old clothes for woodsmoke and debris, arrive early, and know your return plan. Between September and November, dozens of Sussex villages (Rye, Firle, Battle, Uckfield, Hastings, Mayfield) host smaller torchlit “outmeetings” almost every weekend.
+      Lewes, Falmer, Glynde and Southease stations typically close for parts of the evening to manage crushing. Wear old clothes for woodsmoke and debris, arrive early, and know your return plan. Between September and November, dozens of Sussex villages (Rye, Firle, Battle, Uckfield, Hastings, Mayfield) host smaller torchlit “outmeetings” almost every weekend.
     </p>
   </Callout>
 
   <p>
-    Year-round anchors beyond Hove: Glyndebourne opera (late May–late August, 20 min east), Chichester Festival Theatre (April–October), Goodwood (Festival of Speed 15 to 18 July 2027, Glorious Goodwood in July, Revival in September), Findon Sheep Fair (second weekend of September), and National Hunt jump racing at Plumpton and Fontwell Park.
+    Year-round anchors beyond Hove: Glyndebourne opera (late May to late August, 20 min east), Chichester Festival Theatre (April to October), Goodwood (Festival of Speed 15 to 18 July 2027, Glorious Goodwood in July, Revival in September), Findon Sheep Fair (second weekend of September), and National Hunt jump racing at Plumpton and Fontwell Park.
   </p>
 
   <script>

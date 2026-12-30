@@ -14,7 +14,7 @@ export interface UtilityLink {
 
 export const SITE_TITLE = "A Resident's Guide to Hove";
 export const SITE_DESCRIPTION =
-  "Everything worth knowing about living in Central Hove, The Avenues, and East Sussex — verified against primary council, transport, school, and Met Office sources.";
+  "A local guide to living in Central Hove, The Avenues and Sussex, drawn from council, transport, school and Met Office sources.";
 
 export const CHAPTERS: ChapterItem[] = [
   {
@@ -23,15 +23,15 @@ export const CHAPTERS: ChapterItem[] = [
     shortNavTitle: "Governance",
     title: "Governance, Council Tax & Conservation Areas",
     subtitle:
-      "The unitary authority trap, Sussex devolution, 2026/27 council tax bands, Zone N parking scarcity, and the Article 4 glazing rules that govern The Avenues.",
+      "Unitary council boundaries, Sussex devolution, 2026/27 council tax bands, Zone N parking rules and the Article 4 glazing rules for The Avenues.",
   },
   {
     slug: "/seafront-and-flood/",
     number: "02",
     shortNavTitle: "Seafront & Flood",
-    title: "Seafront Works & Flood/Coast Reality",
+    title: "Seafront Works & Flood Cover",
     subtitle:
-      "Why public flood maps and commercial searches disagree, the Flood Re block-size rule, and the 2026–2029 coastal programme from new groynes to the King Alfred rebuild.",
+      "Why public flood maps and commercial searches differ, the Flood Re block-size rule, and the 2026 to 2029 coastal programme from new groynes to the King Alfred rebuild.",
   },
   {
     slug: "/getting-around/",
@@ -39,7 +39,7 @@ export const CHAPTERS: ChapterItem[] = [
     shortNavTitle: "Getting Around",
     title: "Getting Around",
     subtitle:
-      "When to use Hove station versus Brighton, the 2026/27 rail closure calendar, buses and seafront cycling, A27 realities, and car club break-even maths.",
+      "When to use Hove station or Brighton, the 2026/27 rail closure calendar, buses and seafront cycling, A27 conditions and car club break-even figures.",
   },
   {
     slug: "/schools-and-family/",
@@ -47,7 +47,7 @@ export const CHAPTERS: ChapterItem[] = [
     shortNavTitle: "Schools",
     title: "Schools & Family",
     subtitle:
-      "How road-distance admissions actually work, split-site primaries, the free state English–Spanish bilingual school, and the funded-hours small print.",
+      "How road-distance admissions work, split-site primaries, the free state English and Spanish bilingual school, and the funded-hours small print.",
   },
   {
     slug: "/setting-up-and-living-year/",
@@ -55,7 +55,7 @@ export const CHAPTERS: ChapterItem[] = [
     shortNavTitle: "Living Year",
     title: "Setting Up & The Living Year",
     subtitle:
-      "Hard water, broadband build status, GPs and dental reality, retail shifts, Hove versus London weather with Met Office numbers, and the month-by-month calendar.",
+      "Hard water, broadband build status, GPs and NHS dentists, local retail, Hove and London weather with Met Office figures, and the month-by-month calendar.",
   },
   {
     slug: "/downs-and-sussex/",
@@ -63,7 +63,7 @@ export const CHAPTERS: ChapterItem[] = [
     shortNavTitle: "Downs & Sussex",
     title: "Walking the Downs & Sussex Beyond Hove",
     subtitle:
-      "Doorstep trails, classic car-free South Downs walks, the South Downs Way by weekend stage, plus filterable guides to cinemas, markets, vineyards, and day trips.",
+      "Doorstep trails, car-free South Downs walks, the South Downs Way by weekend stage, plus filterable guides to cinemas, markets, vineyards and day trips.",
   },
 ];
 
