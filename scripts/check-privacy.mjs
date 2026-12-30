@@ -3,8 +3,7 @@
  * Verifies:
  * 1. .gitignore explicitly excludes the source PDF and archive.
  * 2. Zero personal/flat-specific leaks exist across src/, public/, scripts/, .github/, and dist/.
- * 3. src/data/hove-pulse.json stores ONLY headline metadata (no descriptions/article bodies).
- * 4. All internal href/src/anchor links in dist/ resolve cleanly.
+ * 3. All internal href/src/anchor links in dist/ resolve cleanly.
  */
 
 import fs from 'node:fs/promises';
@@ -33,7 +32,6 @@ const BANNED_PATTERNS = [
 
 const TEXT_EXTS = new Set(['.astro', '.ts', '.tsx', '.js', '.mjs', '.css', '.json', '.html', '.yml', '.yaml', '.xml', '.txt', '.svg', '.md']);
 const SCAN_DIRS = ['src', 'public', 'scripts', '.github', 'dist'];
-const ALLOWED_PULSE_KEYS = new Set(['id', 'title', 'publishedAt', 'link', 'source', 'category']);
 
 async function walkFiles(dir) {
   const results = [];
@@ -100,29 +98,7 @@ async function main() {
     }
   }
 
-  // 3. Verify hove-pulse.json schema (no article bodies or descriptions)
-  const pulsePath = path.join(ROOT, 'src/data/hove-pulse.json');
-  if (!(await exists(pulsePath))) {
-    errors.push('src/data/hove-pulse.json is missing');
-  } else {
-    const pulse = JSON.parse(await fs.readFile(pulsePath, 'utf8'));
-    if (!Array.isArray(pulse.items) || pulse.items.length === 0) {
-      errors.push('src/data/hove-pulse.json has no items');
-    } else {
-      for (const item of pulse.items) {
-        for (const k of Object.keys(item)) {
-          if (!ALLOWED_PULSE_KEYS.has(k)) {
-            errors.push(`Unexpected key "${k}" in hove-pulse.json item "${item.id}"`);
-          }
-        }
-        if (typeof item.link !== 'string' || !item.link.startsWith('https://')) {
-          errors.push(`Invalid outbound link in hove-pulse.json item "${item.id}"`);
-        }
-      }
-    }
-  }
-
-  // 4. Verify internal links & assets in dist/
+  // 3. Verify internal links & assets in dist/
   const distDir = path.join(ROOT, 'dist');
   if (!(await exists(distDir))) {
     errors.push('dist/ directory missing — run npm run build first');
@@ -196,7 +172,6 @@ async function main() {
   console.log('Audit PASSED:');
   console.log('  ✓ .gitignore excludes source PDF and zip archive');
   console.log('  ✓ Zero personal or flat-specific leaks found across source & dist/');
-  console.log('  ✓ hove-pulse.json schema contains headlines, dates, and outbound links only');
   console.log('  ✓ All internal links, assets, and anchors in dist/ resolve cleanly');
 }
 

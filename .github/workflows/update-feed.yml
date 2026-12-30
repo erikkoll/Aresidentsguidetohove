@@ -1,37 +1,14 @@
-name: Update Live Hove Pulse Feed
+name: Daily Rebuild (paused)
 
+# Scheduled run disabled when Live Hove Pulse was removed in Phase 1.
+# Kept as a manual placeholder so Phase 2 can reuse it for daily rebuilds
+# from src/data/dates.json.
 on:
-  schedule:
-    # Weekly every Monday at 07:00 UTC
-    - cron: '0 7 * * 1'
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
-  update-feed:
+  placeholder:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      - name: Fetch latest public RSS headlines
-        run: node scripts/update-feed.mjs
-
-      - name: Commit updated feed JSON if changed
-        run: |
-          if git diff --quiet src/data/hove-pulse.json; then
-            echo "No changes to hove-pulse.json"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/hove-pulse.json
-          git commit -m "chore: refresh Live Hove Pulse headlines"
-          git push
+      - name: Paused pending Phase 2 dates rebuild
+        run: echo "Workflow paused until Phase 2 daily dates rebuild is configured."

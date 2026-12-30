@@ -28,7 +28,7 @@ const jsonLd = {
         </p>
         <div class="hero-actions">
           <a href="/governance/" class="btn btn--primary">Start Chapter 01</a>
-          <a href="/hove-pulse/" class="btn btn--secondary">Live Hove Pulse</a>
+          <a href="/where-to-look-things-up/" class="btn btn--secondary">Where to look things up</a>
         </div>
       </div>
 
@@ -84,7 +84,7 @@ const jsonLd = {
         {CHAPTERS.map((chapter) => (
           <a
             href={chapter.slug}
-            class:list={['chapter-card', chapter.isLive && 'chapter-card--pulse']}
+            class="chapter-card"
           >
             <div class="chapter-card-top">
               <span class="chapter-card-num">Chapter {chapter.number}</span>
@@ -98,7 +98,7 @@ const jsonLd = {
               ))}
             </ul>
             <span class="chapter-card-cta">
-              {chapter.isLive ? 'Read latest headlines →' : 'Read chapter →'}
+              Read chapter →
             </span>
           </a>
         ))}

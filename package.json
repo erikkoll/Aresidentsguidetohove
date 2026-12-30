@@ -8,7 +8,6 @@
     "dev": "astro dev --host 127.0.0.1 --port 4321",
     "build": "astro build",
     "preview": "astro preview --host 127.0.0.1 --port 4321",
-    "update-feed": "node scripts/update-feed.mjs",
     "check:privacy": "node scripts/check-privacy.mjs"
   },
   "dependencies": {

@@ -6,7 +6,11 @@ export interface ChapterItem {
   subtitle: string;
   readingTime: string;
   keyTopics: string[];
-  isLive?: boolean;
+}
+
+export interface UtilityLink {
+  slug: string;
+  title: string;
 }
 
 export const SITE_TITLE = "A Resident's Guide to Hove";
@@ -74,16 +78,12 @@ export const CHAPTERS: ChapterItem[] = [
     readingTime: "10 min read",
     keyTopics: ["Doorstep Walks", "Day Trips", "Sussex Vineyards", "Lewes Bonfire"],
   },
+];
+
+export const UTILITY_LINKS: UtilityLink[] = [
   {
-    slug: "/hove-pulse/",
-    number: "07",
-    shortNavTitle: "Live Pulse",
-    title: "Live Hove Pulse",
-    subtitle:
-      "Latest local news, planning committees, and transport updates curated weekly from public Brighton & Hove feeds — headlines, dates, and outbound links only.",
-    readingTime: "Weekly digest",
-    keyTopics: ["Planning", "Hove & Seafront", "Transport", "Local Headlines"],
-    isLive: true,
+    slug: "/where-to-look-things-up/",
+    title: "Where to look things up",
   },
 ];
 

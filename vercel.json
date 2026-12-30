@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/hove-pulse", "destination": "/", "permanent": true },
+    { "source": "/hove-pulse/", "destination": "/", "permanent": true }
+  ]
+}

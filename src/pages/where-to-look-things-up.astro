@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_TITLE } from '../config/site.mjs';
+
+const description =
+  'Official council, planning, transport and South Downs links for looking up current notices and applications affecting Hove.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `Where to look things up · ${SITE_TITLE}`,
+  description,
+  inLanguage: 'en-GB',
+};
+---
+
+<BaseLayout
+  title="Where to look things up"
+  description={description}
+  canonicalPath="/where-to-look-things-up/"
+  jsonLd={jsonLd}
+>
+  <div class="container simple-page">
+    <h1>Where to look things up</h1>
+    <p>
+      For formal planning applications, roadworks notices and rail engineering updates affecting Hove, check these six public sites directly.
+    </p>
+
+    <h2>Planning and conservation</h2>
+    <ul>
+      <li>
+        <a href="https://www.brightonandhovenews.org/category/planning/" target="_blank" rel="noopener noreferrer">Brighton &amp; Hove News: Planning</a>
+      </li>
+      <li>
+        <a href="https://planningapps.brighton-hove.gov.uk/online-applications/" target="_blank" rel="noopener noreferrer">BHCC Planning Register</a>
+      </li>
+      <li>
+        <a href="https://www.hovecivicsociety.org/" target="_blank" rel="noopener noreferrer">Hove Civic Society</a>
+      </li>
+    </ul>
+
+    <h2>Transport, seafront and Downs</h2>
+    <ul>
+      <li>
+        <a href="https://www.brighton-hove.gov.uk/" target="_blank" rel="noopener noreferrer">Brighton &amp; Hove City Council</a>
+      </li>
+      <li>
+        <a href="https://www.southernrailway.com/travel-information/plan-your-journey/planned-engineering-works" target="_blank" rel="noopener noreferrer">Southern Railway Planned Works</a>
+      </li>
+      <li>
+        <a href="https://www.southdowns.gov.uk/" target="_blank" rel="noopener noreferrer">South Downs National Park Authority</a>
+      </li>
+    </ul>
+  </div>
+</BaseLayout>

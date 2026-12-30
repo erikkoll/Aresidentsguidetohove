@@ -80,7 +80,7 @@ const currentPath = Astro.url.pathname;
             return (
               <a
                 href={chapter.slug}
-                class:list={[chapter.isLive && 'nav-pulse', active && 'is-active']}
+                class:list={[active && 'is-active']}
                 aria-current={active ? 'page' : undefined}
               >
                 {chapter.shortNavTitle}
@@ -147,13 +147,14 @@ const currentPath = Astro.url.pathname;
               {CHAPTERS.map((c) => (
                 <li><a href={c.slug}>{c.number} · {c.shortNavTitle}</a></li>
               ))}
+              <li><a href="/where-to-look-things-up/">Where to look things up</a></li>
             </ul>
           </div>
         </div>
 
         <div class="footer-bottom">
-          <span>Verified against primary sources · Central Hove &amp; The Avenues · Civic data checked August 2026</span>
-          <span>Live news feed links directly to original local publishers.</span>
+          <span>Central Hove &amp; The Avenues</span>
+          <span><a href="/where-to-look-things-up/">Where to look things up</a></span>
         </div>
       </div>
     </footer>
