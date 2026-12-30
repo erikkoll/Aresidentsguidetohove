@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SourcesList from '../components/SourcesList.astro';
+import { SITE_TITLE } from '../config/site.mjs';
+import { PAGE_SOURCES } from '../data/page-sources';
+
+const { lastChecked, sources } = PAGE_SOURCES['/broadband/'];
+const description =
+  'How to check Openreach, CityFibre and Hyperoptic full fibre availability in BN3, why a 12-month FTTC bridge contract helps and how indoor 4G behaves in Victorian conversions.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Getting full fibre in BN3',
+  description,
+  inLanguage: 'en-GB',
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_TITLE,
+  },
+};
+---
+
+<BaseLayout
+  title="Getting full fibre in BN3"
+  description={description}
+  canonicalPath="/broadband/"
+  ogType="article"
+  noindex={true}
+  jsonLd={jsonLd}
+>
+  <div class="container simple-page">
+    <h1>Getting full fibre in BN3</h1>
+    <p class="last-checked">Last checked {lastChecked}</p>
+    <p>
+      Price-comparison sites often show only part-fibre FTTC deals across Central Hove (about 66–67 Mbps download, up to 76/15 Mbps). Before signing a two-year deal, check the underlying wholesale networks directly.
+    </p>
+
+    <h2>Check the three physical networks</h2>
+    <ul class="ruled-list">
+      <li>
+        <h3>Openreach Full Fibre</h3>
+        <p>
+          Parts of Central Hove show Openreach Full Fibre (up to 1600/115 Mbps) listed as <em>“building in this area now”</em> with no published switch-on date. Check your exact flat on the <a href="https://www.openreach.com/fibre-checker" target="_blank" rel="noopener noreferrer">Openreach fibre checker</a> and register for build alerts.
+        </p>
+      </li>
+      <li>
+        <h3>CityFibre</h3>
+        <p>
+          CityFibre operates an independent full-fibre network across parts of Brighton &amp; Hove. Check your postcode directly at <a href="https://cityfibre.com/" target="_blank" rel="sponsored noopener noreferrer">CityFibre</a> (paid link; TODO(EDITOR): replace with affiliate URL).
+        </p>
+      </li>
+      <li>
+        <h3>Hyperoptic</h3>
+        <p>
+          Hyperoptic serves selected larger Victorian conversions and mansion blocks in BN3. Check building coverage at <a href="https://www.hyperoptic.com/" target="_blank" rel="sponsored noopener noreferrer">Hyperoptic</a> (paid link; TODO(EDITOR): replace with affiliate URL).
+        </p>
+      </li>
+    </ul>
+
+    <h2>Avoid locking into a 24-month FTTC contract</h2>
+    <p>
+      Where full fibre is still in build, take a 12-month FTTC contract rather than 24 months so you can switch as soon as the fibre splice completes. Upload speed (15 Mbps on FTTC compared with 115 Mbps or higher on full fibre) is the main bottleneck for home working and video calls.
+    </p>
+    <p>
+      Compare 12-month broadband contracts: TODO(EDITOR): Add vetted affiliate link here marked “(paid link)” with <code>rel="sponsored noopener noreferrer"</code>, or remove this line if unused. Move off Vercel’s free plan (non-commercial use only) before making this page public.
+    </p>
+
+    <h2>Indoor mobile signal and Wi-Fi Calling</h2>
+    <p>
+      Indoor 4G reaches 97.7% of Brighton &amp; Hove premises overall, yet thick Victorian masonry creates localised BN3 black spots. Enable Wi-Fi Calling on your phone and check <a href="https://checker.ofcom.org.uk/en-gb/mobile-coverage" target="_blank" rel="noopener noreferrer">Ofcom’s mobile coverage checker</a> before signing a long mobile contract.
+    </p>
+
+    <h2>Editorial policy</h2>
+    <p>
+      This site carries no display ads, no paid directory listings and no sponsored posts. Any affiliate link on this page is marked “paid link” and uses <code>rel="sponsored"</code>.
+    </p>
+
+    <SourcesList sources={sources} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SourcesList from '../components/SourcesList.astro';
+import { SITE_TITLE } from '../config/site.mjs';
+import { PAGE_SOURCES } from '../data/page-sources';
+
+const { lastChecked, sources } = PAGE_SOURCES['/report/'];
+const description =
+  'A bespoke BN3 address report covering council tax, Article 4 planning rules, flood cover, parking zone, schools, broadband and nearby capital works. Limited to four a month.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `The BN3 Address Report | ${SITE_TITLE}`,
+  description,
+  inLanguage: 'en-GB',
+};
+---
+
+<BaseLayout
+  title="The BN3 Address Report"
+  description={description}
+  canonicalPath="/report/"
+  noindex={true}
+  jsonLd={jsonLd}
+>
+  <div class="container simple-page">
+    <h1>The BN3 address report</h1>
+    <p class="last-checked">Last checked {lastChecked}</p>
+    <p>
+      A bespoke written brief for one BN3 address, compiled from primary council, Environment Agency, transport, school and utility records before you exchange or sign a lease. Limited to four a month.
+    </p>
+
+    <h2>What the BN3 report covers</h2>
+    <ul class="ruled-list">
+      <li>
+        <h3>Council tax and governance</h3>
+        <p>
+          Valuation band check on GOV.UK, 2026/27 Brighton &amp; Hove City Council annual and monthly bills, ward councillors and constituency.
+        </p>
+      </li>
+      <li>
+        <h3>Conservation area, listing and windows</h3>
+        <p>
+          Whether the street sits inside a conservation area or Article 4 Direction (such as A4/24 or A4/30), Historic England listing check, permitted masonry paint codes and sash window rules.
+        </p>
+      </li>
+      <li>
+        <h3>Parking zone and permits</h3>
+        <p>
+          Controlled Parking Zone boundary (including Zone N seven-day enforcement hours), 2026 resident and visitor tariffs, waiting-list steps and nearest accredited car club bays.
+        </p>
+      </li>
+      <li>
+        <h3>Flood maps and Flood Re eligibility</h3>
+        <p>
+          GOV.UK residual flood risk alongside undefended coastal and surface-water context, the Flood Re four-flat block exclusion and the insurance schedule questions to put to the managing agent.
+        </p>
+      </li>
+      <li>
+        <h3>Schools, broadband and nearby works</h3>
+        <p>
+          Indicative road-network distance to local primaries (including split-site West Hove Infant rules), secondary catchment, Openreach, CityFibre and Hyperoptic availability, and tracked capital works within walking distance.
+        </p>
+      </li>
+    </ul>
+
+    <h2>Sample excerpt</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Topic</th>
+            <th>Sample entry (anonymised BN3 converted flat)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Conservation &amp; Article 4</td>
+            <td>Inside The Avenues Conservation Area (A4/24 and A4/30). Like-for-like sash repair needs no consent; uPVC and opening-type changes are normally refused.</td>
+          </tr>
+          <tr>
+            <td>Flood Re eligibility</td>
+            <td>Converted villa containing five flats: ineligible for Flood Re buildings cover; individual leaseholder can still obtain Flood Re on standalone contents cover.</td>
+          </tr>
+          <tr>
+            <td>Parking</td>
+            <td>Controlled Parking Zone N (Mon–Sun 9am–8pm, digital permits from 3 November 2025, £193.45/yr standard resident tariff; 50 visitor days/yr cap).</td>
+          </tr>
+          <tr>
+            <td>Full fibre</td>
+            <td>Openreach FTTC available now (about 66–67 Mbps down); Openreach Full Fibre marked “building in this area now”. Take a 12-month FTTC bridge contract.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Price and ordering</h2>
+    <p>
+      Price: TODO(EDITOR). Availability is capped at four a month so every figure is checked by hand against primary sources.
+    </p>
+    <p>
+      Order link: TODO(EDITOR): Insert your Stripe payment link here before unhiding this page. Move off Vercel’s free plan (non-commercial use only) before making this page public.
+    </p>
+    <p class="window-disclaimer">
+      This is not a survey, a valuation or legal advice.
+    </p>
+
+    <SourcesList sources={sources} />
+  </div>
+</BaseLayout>

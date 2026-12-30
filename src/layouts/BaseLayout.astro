@@ -26,6 +26,7 @@ interface Props {
   ogType?: 'website' | 'article';
   ogImage?: string;
   ogImageAlt?: string;
+  noindex?: boolean;
   jsonLd?: Record<string, unknown>;
 }
 
@@ -36,6 +37,7 @@ const {
   ogType = 'website',
   ogImage = OG_IMAGE_PATH,
   ogImageAlt,
+  noindex = false,
   jsonLd,
 } = Astro.props;
 
@@ -56,6 +58,7 @@ const mistakeHref = `mailto:${EDITORIAL_EMAIL}?subject=${encodeURIComponent(`Spo
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 

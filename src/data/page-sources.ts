@@ -747,4 +747,54 @@ export const PAGE_SOURCES: Record<string, { lastChecked: string; sources: PageSo
       },
     ],
   },
+  '/report/': {
+    lastChecked: READ_DATE,
+    sources: [
+      {
+        title: 'Brighton & Hove City Council: How much council tax 2026 to 2027',
+        url: 'https://www.brighton-hove.gov.uk/council-tax/council-tax-information/how-much-council-tax-2026-2027',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Brighton & Hove City Council: Article 4 Direction, The Avenues',
+        url: 'https://www.brighton-hove.gov.uk/planning/heritage/article-4-direction-avenues',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Flood Re: Eligibility criteria',
+        url: 'https://www.floodre.co.uk/find-an-insurer/eligibility-criteria/',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Brighton & Hove City Council: Parking zones',
+        url: 'https://www.brighton-hove.gov.uk/parking-zones',
+        dateRead: READ_DATE,
+      },
+    ],
+  },
+  '/broadband/': {
+    lastChecked: READ_DATE,
+    sources: [
+      {
+        title: 'Openreach: Fibre checker',
+        url: 'https://www.openreach.com/fibre-checker',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Ofcom: Mobile coverage checker',
+        url: 'https://checker.ofcom.org.uk/en-gb/mobile-coverage',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'CityFibre',
+        url: 'https://cityfibre.com/',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Hyperoptic',
+        url: 'https://www.hyperoptic.com/',
+        dateRead: READ_DATE,
+      },
+    ],
+  },
 };
