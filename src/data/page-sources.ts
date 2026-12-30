@@ -22,6 +22,16 @@ export const PAGE_SOURCES: Record<string, { lastChecked: string; sources: PageSo
         dateRead: READ_DATE,
       },
       {
+        title: 'Southern Railway: Brighton Main Line engineering work',
+        url: 'https://www.southernrailway.com/service-updates/service-updates/brighton-main-line-engineering-work',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Brighton & Hove Buses: Industrial action update',
+        url: 'https://www.buses.co.uk/industrial-action-update',
+        dateRead: READ_DATE,
+      },
+      {
         title: 'Met Office: UK climate averages (1991 to 2020)',
         url: 'https://www.metoffice.gov.uk/research/climate/maps-and-data/location-specific-long-term-averages',
         dateRead: READ_DATE,

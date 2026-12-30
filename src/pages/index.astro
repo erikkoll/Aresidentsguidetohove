@@ -1,10 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SourcesList from '../components/SourcesList.astro';
-import { CHAPTERS, SITE_DESCRIPTION, SITE_TITLE } from '../data/navigation';
+import { CHAPTERS, SITE_DESCRIPTION, SITE_TITLE, UTILITY_LINKS } from '../data/navigation';
 import { PAGE_SOURCES } from '../data/page-sources';
+import { CORRECTIONS } from '../data/corrections';
+import rawNotices from '../data/planning-notices.json';
+import type { PlanningNotice } from '../types/planning';
+import { formatDateRange, formatKind, getThisWeekAndNext } from '../utils/dates';
 
 const { lastChecked, sources } = PAGE_SOURCES['/'];
+const thisWeekAndNext = getThisWeekAndNext();
+const recentChanges = CORRECTIONS.slice(0, 4);
+const planningNotices = (rawNotices as PlanningNotice[]).slice(0, 6);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -22,55 +29,105 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <div class="container simple-page">
-    <p class="last-checked">Last checked {lastChecked}</p>
-    <p>
-      Council tax, Article 4 glazing rules, coastal flood insurance, rail engineering closures, road-distance school admissions and Sussex beyond the seafront.
-    </p>
+    <section aria-labelledby="lead-story">
+      <h1 id="lead-story">
+        <a href="/closures/february-2027/">
+          For nine days in February, the London train goes via Littlehampton
+        </a>
+      </h1>
+      <p class="last-checked">Last checked {lastChecked}</p>
+      <p>
+        From Saturday 13 to Sunday 21 February 2027, no trains run between Hove and Three Bridges via Haywards Heath. A diverted Southern train calls at Hove and runs to London Victoria via Littlehampton and Horsham. <a href="/closures/february-2027/">Read the full nine-day guide</a>.
+      </p>
 
-    <figure class="photo-slot">
-      <div class="photo-slot-box">
-        TODO(EDITOR): Insert one horizontal photograph of Hove here.
-      </div>
-      <figcaption>Caption: TODO(EDITOR). Date: TODO(EDITOR).</figcaption>
-    </figure>
+      <figure class="photo-slot">
+        <div class="photo-slot-box">
+          TODO(EDITOR): Insert one horizontal photograph of Hove here.
+        </div>
+        <figcaption>Caption: TODO(EDITOR). Date: TODO(EDITOR).</figcaption>
+      </figure>
+    </section>
 
-    <h2>Chapters</h2>
-    <ul class="ruled-list">
-      {CHAPTERS.map((chapter) => (
-        <li>
-          <h3><a href={chapter.slug}>{chapter.title}</a></h3>
-          <p>{chapter.subtitle}</p>
-        </li>
-      ))}
-    </ul>
+    <section aria-labelledby="this-week-and-next">
+      <h2 id="this-week-and-next">This week and next</h2>
+      {thisWeekAndNext.length > 0 ? (
+        <ul class="ruled-list">
+          {thisWeekAndNext.map((item) => (
+            <li>
+              <p class="num">
+                {formatDateRange(item.start, item.end)} · {formatKind(item.kind)}
+              </p>
+              <h3>
+                <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  {item.title}
+                </a>
+              </h3>
+              <p>{item.summary}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No closures or deadlines are scheduled in the next two weeks.</p>
+      )}
+      <p>
+        See all upcoming dates on <a href="/closures/">Closures and dates</a> or subscribe in your calendar app via <a href="/hove.ics">hove.ics</a>.
+      </p>
+    </section>
 
-    <h2>Common misunderstandings about Hove</h2>
-    <ul class="ruled-list">
-      <li>
-        <h3>The Avenues run west to east</h3>
+    <section aria-labelledby="what-changed">
+      <h2 id="what-changed">What changed</h2>
+      <ul class="ruled-list">
+        {recentChanges.map((entry) => (
+          <li>
+            <p class="num">{entry.date}</p>
+            <p>{entry.right}</p>
+          </li>
+        ))}
+      </ul>
+      <p>
+        Full log on <a href="/corrections/">Corrections</a>.
+      </p>
+    </section>
+
+    <section aria-labelledby="latest-planning-notices">
+      <h2 id="latest-planning-notices">Latest planning notices</h2>
+      {planningNotices.length > 0 ? (
+        <ul class="ruled-list">
+          {planningNotices.map((notice) => (
+            <li>
+              <p class="num">
+                {notice.street} ·{' '}
+                <a href={notice.registerUrl} target="_blank" rel="noopener noreferrer">
+                  {notice.reference}
+                </a>
+              </p>
+              <p>{notice.proposal}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
         <p>
-          Fourth Avenue is the westernmost numbered avenue, furthest from Brighton. Moving east: Fourth, Third, Grand, Second, First, then Adelaide Crescent and Palmeira Square. That places Fourth to Second directly beside the new groyne scheme.
+          No BN3 planning notices have been published yet. Weekly drafts from the council register are edited before appearing here. Look up live applications on <a href="/where-to-look-things-up/">Where to look things up</a>.
         </p>
-      </li>
-      <li>
-        <h3>Hove is separate from East Sussex County Council</h3>
-        <p>
-          Brighton &amp; Hove has been an independent unitary authority since 1997. Searches for “East Sussex school catchments” or “East Sussex garden waste” return rules that stop at the city boundary.
-        </p>
-      </li>
-      <li>
-        <h3>School distance follows roads</h3>
-        <p>
-          Primary tie-breaks use OS shortest paved and lit road routes, typically 15–30% longer than a mapping app’s straight-line pin, with no shortcuts across Hove Lawns. Split-site schools like West Hove Infant are separate preferences.
-        </p>
-      </li>
-      <li>
-        <h3>The coast is wetter than London</h3>
-        <p>
-          Shoreham Airport records 753 mm of annual rain compared with 628 mm at Kew, which is 20% wetter despite 12% more sunshine. August peaks are 2.4°C cooler than London, yet January daytime highs offer no warmth advantage.
-        </p>
-      </li>
-    </ul>
+      )}
+    </section>
+
+    <section aria-labelledby="contents">
+      <h2 id="contents">Contents</h2>
+      <ul class="ruled-list">
+        {CHAPTERS.map((chapter) => (
+          <li>
+            <h3><a href={chapter.slug}>{chapter.title}</a></h3>
+            <p>{chapter.subtitle}</p>
+          </li>
+        ))}
+        {UTILITY_LINKS.map((item) => (
+          <li>
+            <h3><a href={item.slug}>{item.title}</a></h3>
+          </li>
+        ))}
+      </ul>
+    </section>
 
     <SourcesList sources={sources} />
   </div>
