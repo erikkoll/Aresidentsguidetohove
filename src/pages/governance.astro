@@ -1,6 +1,9 @@
 ---
 import ChapterLayout from '../layouts/ChapterLayout.astro';
 import Callout from '../components/Callout.astro';
+import { PAGE_SOURCES } from '../data/page-sources';
+
+const { lastChecked, sources } = PAGE_SOURCES['/governance/'];
 
 const sections = [
   { id: 'who-governs', label: 'Who governs what' },
@@ -87,6 +90,8 @@ const glazingRungs = [
   description="Brighton & Hove unitary governance, Sussex devolution, The Avenues Article 4 Direction A4/24, the sash window glazing ladder, 2026/27 council tax bands, and Zone N parking rules."
   deck="Central Hove sits inside a unitary city council, a strict late-Victorian conservation area, and a seven-day-a-week controlled parking zone. These are the rules that actually govern daily life and building work."
   sections={sections}
+  lastChecked={lastChecked}
+  sources={sources}
 >
   <h2 id="who-governs">Who governs what</h2>
   <p>

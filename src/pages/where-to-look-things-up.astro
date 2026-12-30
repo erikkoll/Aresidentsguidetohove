@@ -1,6 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SourcesList from '../components/SourcesList.astro';
 import { SITE_TITLE } from '../config/site.mjs';
+import { PAGE_SOURCES } from '../data/page-sources';
+
+const { lastChecked, sources } = PAGE_SOURCES['/where-to-look-things-up/'];
 
 const description =
   'Official council, planning, transport and South Downs links for looking up current notices and applications affecting Hove.';
@@ -22,6 +26,7 @@ const jsonLd = {
 >
   <div class="container simple-page">
     <h1>Where to look things up</h1>
+    <p class="last-checked">Last checked {lastChecked}</p>
     <p>
       For formal planning applications, roadworks notices and rail engineering updates affecting Hove, check these six public sites directly.
     </p>
@@ -51,5 +56,7 @@ const jsonLd = {
         <a href="https://www.southdowns.gov.uk/" target="_blank" rel="noopener noreferrer">South Downs National Park Authority</a>
       </li>
     </ul>
+
+    <SourcesList sources={sources} />
   </div>
 </BaseLayout>

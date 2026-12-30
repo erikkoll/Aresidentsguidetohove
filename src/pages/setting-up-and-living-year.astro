@@ -2,6 +2,9 @@
 import ChapterLayout from '../layouts/ChapterLayout.astro';
 import Callout from '../components/Callout.astro';
 import { LIVING_CALENDAR, MONTHLY_CLIMATE, WEATHER_COMPARISON } from '../data/climate-and-calendar';
+import { PAGE_SOURCES } from '../data/page-sources';
+
+const { lastChecked, sources } = PAGE_SOURCES['/setting-up-and-living-year/'];
 
 const sections = [
   { id: 'utilities-broadband', label: 'Broadband, water & power' },
@@ -19,6 +22,8 @@ const sections = [
   description="Hard water, Openreach full-fibre rollout, NHS GP & dentist access, recycling & retail, Met Office weather compared to London, Sussex sport, and the 12-month Hove calendar."
   deck="The practical realities of everyday life in Central Hove: a different water company, seriously hard chalk water, full fibre under construction, tighter NHS dental access, and a sharper coastal rhythm across the year."
   sections={sections}
+  lastChecked={lastChecked}
+  sources={sources}
 >
   <h2 id="utilities-broadband">Broadband, hard water &amp; power</h2>
   <h3>Southern Water &amp; ~274 ppm chalk water</h3>
@@ -87,7 +92,7 @@ const sections = [
     <li>Royal Sussex County Hospital (Eastern Rd, BN2 5BF): Main acute A&amp;E. The Louisa Martindale Building opened in 2023; Stage 2 (new Sussex Cancer Centre) starts 2026 for a 2029 opening. Note the December 2025 CQC rating of <em>requires improvement</em> for maternity and urgent &amp; emergency care.</li>
     <li>Urgent Treatment Centre: Brighton Station Health Centre (84–87 Queens Rd, BN1 3XE · 0333 321 0946), open 8am–8pm daily including bank holidays. Default stop for urgent non-emergencies.</li>
     <li>Hove Polyclinic (Nevill Ave, BN3 7HY): Outpatients, X-ray, and phlebotomy, Mon–Fri 8:30–5 only (free parking; <em>not</em> urgent care).</li>
-    <li>Maternity: Self-refer via <code>womenshealthsussex.org</code> choosing home birth, Royal Sussex (Thomas Kemp Tower), or Princess Royal Hospital (Haywards Heath).</li>
+    <li>Maternity: Self-refer via <a href="https://womenshealthsussex.org/" target="_blank" rel="noopener noreferrer">womenshealthsussex.org</a> choosing home birth, Royal Sussex (Thomas Kemp Tower), or Princess Royal Hospital (Haywards Heath).</li>
   </ul>
 
   <h2 id="bins-and-shopping">Bins, tips, daily food &amp; retail</h2>

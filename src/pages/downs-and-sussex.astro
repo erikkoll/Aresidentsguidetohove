@@ -11,6 +11,9 @@ import {
   VINEYARDS,
   WALKS,
 } from '../data/downs-and-sussex';
+import { PAGE_SOURCES } from '../data/page-sources';
+
+const { lastChecked, sources } = PAGE_SOURCES['/downs-and-sussex/'];
 
 const sections = [
   { id: 'doorstep-walks', label: 'Doorstep walks & buses' },
@@ -27,6 +30,8 @@ const sections = [
   description="Filterable directory of South Downs walks, independent cinemas, Sussex markets, sparkling vineyards, and coastal day trips reachable from Hove—plus the South Downs Way by weekend stage."
   deck="Within an hour of Central Hove sit England’s most dramatic chalk cliffs, a National Park you can reach on foot, a serious sparkling wine region, and the largest Bonfire Night in the world."
   sections={sections}
+  lastChecked={lastChecked}
+  sources={sources}
 >
   <h2 id="doorstep-walks">Three routes requiring zero car, plus key walking buses</h2>
   <ul class="ruled-list">
@@ -85,7 +90,7 @@ const sections = [
         <tbody data-tbody="walks">
           {WALKS.map((w) => (
             <tr data-tags={`${w.difficulty}|${w.accessType}`} data-text={`${w.name} ${w.accessDetail} ${w.highlights}`.toLowerCase()}>
-              <td>{w.name}</td>
+              <td>{w.url ? <a href={w.url} target="_blank" rel="noopener noreferrer">{w.name}</a> : <>{w.name} (official link: TODO(EDITOR))</> }</td>
               <td class="num">{w.distance}</td>
               <td>{w.difficulty}</td>
               <td>{w.accessDetail}</td>
@@ -116,7 +121,7 @@ const sections = [
         <tbody data-tbody="cinemas">
           {CINEMAS.map((c) => (
             <tr data-tags={c.category} data-text={`${c.name} ${c.location} ${c.verdict}`.toLowerCase()}>
-              <td>{c.name}<br /><span>{c.location}</span></td>
+              <td>{c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a> : <>{c.name} (official link: TODO(EDITOR))</>}<br /><span>{c.location}</span></td>
               <td>{c.category}</td>
               <td class="num">{c.travel}</td>
               <td>{c.prices}</td>
@@ -149,7 +154,7 @@ const sections = [
         <tbody data-tbody="markets">
           {MARKETS.map((m) => (
             <tr data-tags={m.when.includes('Seven days') ? 'Daily' : 'Monthly'} data-text={`${m.name} ${m.where} ${m.notes}`.toLowerCase()}>
-              <td>{m.name}</td>
+              <td>{m.url ? <a href={m.url} target="_blank" rel="noopener noreferrer">{m.name}</a> : <>{m.name} (official link: TODO(EDITOR))</>}</td>
               <td>{m.when}</td>
               <td>{m.where}</td>
               <td>{m.notes}</td>
@@ -180,7 +185,7 @@ const sections = [
         <tbody data-tbody="vineyards">
           {VINEYARDS.map((v) => (
             <tr data-tags={v.visitStyle} data-text={`${v.name} ${v.area} ${v.notes}`.toLowerCase()}>
-              <td>{v.name}</td>
+              <td>{v.url ? <a href={v.url} target="_blank" rel="noopener noreferrer">{v.name}</a> : <>{v.name} (official link: TODO(EDITOR))</>}</td>
               <td>{v.area}</td>
               <td class="num">{v.driveTime}</td>
               <td>{v.visitStyle}</td>
@@ -214,7 +219,7 @@ const sections = [
         <tbody data-tbody="trips">
           {DAY_TRIPS.map((t) => (
             <tr data-tags={`${t.category}|${t.carFree ? 'Car-Free' : 'Car-Best'}`} data-text={`${t.name} ${t.category} ${t.notes}`.toLowerCase()}>
-              <td>{t.name}{t.carFree ? ' (car-free)' : ''}</td>
+              <td>{t.url ? <a href={t.url} target="_blank" rel="noopener noreferrer">{t.name}</a> : <>{t.name} (official link: TODO(EDITOR))</>}{t.carFree ? ' (car-free)' : ''}</td>
               <td>{t.category}</td>
               <td class="num">{t.travelTime}</td>
               <td>{t.cost}</td>
@@ -243,7 +248,7 @@ const sections = [
         {SDW_STAGES.map((s) => (
           <tr>
             <td class="num">{s.stage}</td>
-            <td>{s.route}</td>
+            <td>{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{s.route}</a> : s.route}</td>
             <td class="num">{s.distance}</td>
             <td>{s.access}</td>
           </tr>
@@ -263,7 +268,7 @@ const sections = [
       <thead><tr><th>Trail</th><th>Length</th><th>Connection to Hove</th></tr></thead>
       <tbody>
         {LONG_TRAILS.map((t) => (
-          <tr><td>{t.name}</td><td class="num">{t.length}</td><td>{t.summary}</td></tr>
+          <tr><td>{t.url ? <a href={t.url} target="_blank" rel="noopener noreferrer">{t.name}</a> : t.name}</td><td class="num">{t.length}</td><td>{t.summary}</td></tr>
         ))}
       </tbody>
     </table>
@@ -274,7 +279,7 @@ const sections = [
       <thead><tr><th>Event</th><th>Timing</th><th>Overview</th></tr></thead>
       <tbody>
         {RACES.map((r) => (
-          <tr><td>{r.event}</td><td>{r.slot}</td><td>{r.details}</td></tr>
+          <tr><td>{r.url ? <a href={r.url} target="_blank" rel="noopener noreferrer">{r.event}</a> : r.event}</td><td>{r.slot}</td><td>{r.details}</td></tr>
         ))}
       </tbody>
     </table>

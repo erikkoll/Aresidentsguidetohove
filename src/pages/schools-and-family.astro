@@ -1,6 +1,9 @@
 ---
 import ChapterLayout from '../layouts/ChapterLayout.astro';
 import Callout from '../components/Callout.astro';
+import { PAGE_SOURCES } from '../data/page-sources';
+
+const { lastChecked, sources } = PAGE_SOURCES['/schools-and-family/'];
 
 const sections = [
   { id: 'admissions-system', label: 'How admissions work' },
@@ -64,6 +67,8 @@ const secondaries = [
   description="Brighton & Hove primary road-distance admissions, split-site West Hove Infant rules, The Bilingual Primary School English-Spanish ballot, funded-hours top-ups, and secondary catchments."
   deck="Brighton & Hove runs admissions unlike almost anywhere else in England: road-network distance for primaries, catchments plus random ballot for secondaries, and a rare free state English–Spanish bilingual primary school."
   sections={sections}
+  lastChecked={lastChecked}
+  sources={sources}
 >
   <h2 id="admissions-system">How admissions actually work</h2>
   <p>

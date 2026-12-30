@@ -1,6 +1,9 @@
 ---
 import ChapterLayout from '../layouts/ChapterLayout.astro';
 import Callout from '../components/Callout.astro';
+import { PAGE_SOURCES } from '../data/page-sources';
+
+const { lastChecked, sources } = PAGE_SOURCES['/getting-around/'];
 
 const sections = [
   { id: 'hove-vs-brighton', label: 'Hove vs Brighton station' },
@@ -52,6 +55,8 @@ const driveTimes = [
   description="Hove vs Brighton station strategy, 2026 rail fares and engineering closures, bus fare caps, seafront cycling, A27 reality, and an interactive car club break-even calculator."
   deck="Hove station is a flat 13-minute walk north of The Avenues, yet connects to less than newcomers expect. Brighton station sits four minutes further on the line—and unlocks the entire network."
   sections={sections}
+  lastChecked={lastChecked}
+  sources={sources}
 >
   <h2 id="hove-vs-brighton">The Hove station problem</h2>
   <p>

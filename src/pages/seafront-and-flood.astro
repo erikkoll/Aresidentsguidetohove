@@ -1,6 +1,9 @@
 ---
 import ChapterLayout from '../layouts/ChapterLayout.astro';
 import Callout from '../components/Callout.astro';
+import { PAGE_SOURCES } from '../data/page-sources';
+
+const { lastChecked, sources } = PAGE_SOURCES['/seafront-and-flood/'];
 
 const sections = [
   { id: 'flood-paradox', label: 'Why flood answers disagree' },
@@ -33,6 +36,8 @@ const timelineRows = [
   description="Why Gov.uk flood maps and commercial searches disagree on Hove seafront, the Flood Re rule for converted flats of 4+ units, and the 2026–2029 coastal capital works timeline."
   deck="Hove’s seafront is undergoing its largest transformation in a century—while coastal insurers ask tougher questions than the public flood map. Here is how both stories fit together."
   sections={sections}
+  lastChecked={lastChecked}
+  sources={sources}
 >
   <h2 id="flood-paradox">Why the public flood map and commercial searches disagree</h2>
   <p>

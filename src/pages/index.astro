@@ -1,6 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SourcesList from '../components/SourcesList.astro';
 import { CHAPTERS, SITE_DESCRIPTION, SITE_TITLE } from '../data/navigation';
+import { PAGE_SOURCES } from '../data/page-sources';
+
+const { lastChecked, sources } = PAGE_SOURCES['/'];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -18,6 +22,7 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <div class="container simple-page">
+    <p class="last-checked">Last checked {lastChecked}</p>
     <p>
       Council tax, Article 4 glazing rules, coastal flood insurance, rail engineering closures, road-distance school admissions, and Sussex beyond the seafront.
     </p>
@@ -66,5 +71,7 @@ const jsonLd = {
         </p>
       </li>
     </ul>
+
+    <SourcesList sources={sources} />
   </div>
 </BaseLayout>
