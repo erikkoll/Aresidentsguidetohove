@@ -122,6 +122,7 @@ a {
   color: var(--cherry);
   text-decoration: underline;
   text-underline-offset: 2px;
+  overflow-wrap: anywhere;
 }
 
 a:hover {
@@ -136,6 +137,10 @@ code,
 .num {
   font-family: var(--font-ui);
   font-variant-numeric: tabular-nums;
+}
+
+code {
+  overflow-wrap: anywhere;
 }
 
 img {
