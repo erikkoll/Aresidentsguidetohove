@@ -1,0 +1,50 @@
+name: Weekly Planning Notices Draft
+
+# Fetches unseen BN3 planning applications from PlanIt and opens a draft
+# Pull Request for the editor to review, edit and merge. Never auto-merges.
+on:
+  schedule:
+    - cron: '0 8 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  fetch-planning:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch unseen BN3 notices from PlanIt
+        id: planit
+        run: node scripts/fetch-planning-notices.mjs --report /tmp/planning-pr.md
+
+      - name: Open draft Pull Request if new notices found
+        if: steps.planit.outputs.new_count != '0' && steps.planit.outputs.new_count != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          BRANCH="planning-notices/$TODAY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add src/data/planning-notices.json src/data/planning-seen.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Planning notices draft ($TODAY)"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --draft \
+            --title "Planning notices draft ($TODAY)" \
+            --body-file /tmp/planning-pr.md
