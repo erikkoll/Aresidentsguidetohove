@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SourcesList from '../components/SourcesList.astro';
+import FridayNoteSignup from '../components/FridayNoteSignup.astro';
 import { CHAPTERS, SITE_DESCRIPTION, SITE_TITLE, UTILITY_LINKS } from '../data/navigation';
 import { QUESTIONS } from '../data/questions';
 import { PAGE_SOURCES } from '../data/page-sources';
@@ -135,6 +136,8 @@ const jsonLd = {
         ))}
       </ul>
     </section>
+
+    <FridayNoteSignup idPrefix="home" />
 
     <SourcesList sources={sources} />
   </div>

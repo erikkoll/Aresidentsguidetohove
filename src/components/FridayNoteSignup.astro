@@ -1,0 +1,57 @@
+---
+import { MAILERLITE_FORM_ACTION } from '../config/site.mjs';
+
+interface Props {
+  idPrefix: string;
+}
+
+const { idPrefix } = Astro.props;
+const inputId = `${idPrefix}-friday-note-email`;
+const isConfigured = Boolean(MAILERLITE_FORM_ACTION);
+---
+
+<section class="friday-note" aria-labelledby={`${idPrefix}-friday-note-heading`}>
+  <h2 id={`${idPrefix}-friday-note-heading`}>The Friday note</h2>
+  <p>
+    One short email on Fridays: next week’s closures, works updates and BN3 planning notices. Double opt-in via MailerLite; unsubscribe in one click. See <a href="/privacy/">Privacy</a>.
+  </p>
+
+  {isConfigured ? (
+    <form
+      class="friday-note-form"
+      action={MAILERLITE_FORM_ACTION}
+      method="post"
+    >
+      <label for={inputId} class="friday-note-label">Email address</label>
+      <div class="friday-note-row">
+        <input
+          id={inputId}
+          type="email"
+          name="fields[email]"
+          required
+          autocomplete="email"
+          placeholder="you@example.com"
+          class="friday-note-input"
+        />
+        <input type="submit" value="Subscribe" class="friday-note-submit" />
+      </div>
+    </form>
+  ) : (
+    <div class="friday-note-form">
+      <label for={inputId} class="friday-note-label">Email address</label>
+      <div class="friday-note-row">
+        <input
+          id={inputId}
+          type="email"
+          disabled
+          placeholder="Sign-ups opening shortly"
+          class="friday-note-input"
+        />
+        <input type="submit" value="Subscribe" disabled class="friday-note-submit" />
+      </div>
+      <p class="friday-note-todo">
+        TODO(EDITOR): Add your MailerLite double opt-in embedded form action URL in <code>src/config/site.mjs</code> (<code>MAILERLITE_FORM_ACTION</code>) to enable sign-ups.
+      </p>
+    </div>
+  )}
+</section>

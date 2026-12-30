@@ -8,6 +8,7 @@ import '@fontsource/stix-two-text/600.css';
 import '@fontsource/stix-two-text/700.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
+import FridayNoteSignup from '../components/FridayNoteSignup.astro';
 import { CHAPTERS, UTILITY_LINKS } from '../data/navigation';
 import {
   EDITORIAL_EMAIL,
@@ -166,6 +167,12 @@ const mistakeHref = `mailto:${EDITORIAL_EMAIL}?subject=${encodeURIComponent(`Spo
     <main id="main-content">
       <slot />
     </main>
+
+    {canonicalPath !== '/' && (
+      <div class="container">
+        <FridayNoteSignup idPrefix="footer" />
+      </div>
+    )}
 
     <footer class="site-footer">
       <div class="container">

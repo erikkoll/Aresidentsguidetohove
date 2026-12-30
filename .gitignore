@@ -32,3 +32,6 @@ dist/
 .gnupg/
 .bash_history
 .wget-hsts
+
+# Weekly Friday note drafts (local editor working copies)
+drafts/

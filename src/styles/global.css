@@ -1040,6 +1040,81 @@ td {
   border-top: 1px solid var(--rule);
 }
 
+/* The Friday note signup */
+.friday-note {
+  margin: 2rem 0 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  max-width: var(--measure);
+}
+
+.friday-note h2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.friday-note-form {
+  margin-top: 0.75rem;
+}
+
+.friday-note-label {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.friday-note-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.friday-note-input {
+  flex: 1 1 220px;
+  min-width: 0;
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--ink);
+  background: var(--white);
+  color: var(--ink);
+}
+
+.friday-note-submit {
+  appearance: none;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  color: var(--white);
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.friday-note-submit:hover:not(:disabled) {
+  background: var(--cherry);
+  border-color: var(--cherry);
+}
+
+.friday-note-input:disabled,
+.friday-note-submit:disabled {
+  border-color: var(--rule);
+  background: var(--white);
+  color: var(--ink);
+  cursor: not-allowed;
+}
+
+.friday-note-todo {
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  margin-top: 0.6rem;
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--rule);

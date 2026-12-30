@@ -506,6 +506,11 @@ export const PAGE_SOURCES: Record<string, { lastChecked: string; sources: PageSo
         url: 'https://vercel.com/docs/analytics/privacy-policy',
         dateRead: READ_DATE,
       },
+      {
+        title: 'MailerLite privacy policy',
+        url: 'https://www.mailerlite.com/legal/privacy-policy',
+        dateRead: READ_DATE,
+      },
     ],
   },
   '/corrections/': {
