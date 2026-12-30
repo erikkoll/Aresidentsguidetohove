@@ -18,7 +18,7 @@ const BANNED_PATTERNS = [
   { label: 'Building number (Number 14 / No. 14)', re: /\b(?:number|no\.?)\s*14\b/i },
   { label: 'Private postcode (BN3 2PH/2PD)', re: /\bbn3\s*2p[hd]\b/i },
   { label: 'Private postcode (BN3 2LG)', re: /\bbn3\s*2lg\b/i },
-  { label: 'Personal origin (Clapham)', re: /\bclapham\b/i },
+  { label: 'Personal origin (Clapham)', re: /\bclapham(?!\s+junction)\b/i },
   { label: 'Personal vet note (Vetcall)', re: /\bvetcall\b/i },
   { label: 'Personal vet note (Coastway Vets)', re: /\bcoastway\s+vets\b/i },
   { label: 'Pet microchip note', re: /\bmicrochip(?:ping|ped)?\b/i },

@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SourcesList from '../../components/SourcesList.astro';
+import { SITE_TITLE, SITE_URL } from '../../config/site.mjs';
+import { PAGE_SOURCES } from '../../data/page-sources';
+import { formatDateRange, formatKind, getUpcomingDates } from '../../utils/dates';
+
+const { lastChecked, sources } = PAGE_SOURCES['/closures/'];
+const upcoming = getUpcomingDates();
+const calendarUrl = `${SITE_URL.replace(/\/$/, '')}/hove.ics`;
+const description =
+  'Upcoming rail closures, bus strikes, school deadlines, council meetings and seafront events affecting BN3, with a live calendar feed.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `Closures and Dates | ${SITE_TITLE}`,
+  description,
+  inLanguage: 'en-GB',
+};
+---
+
+<BaseLayout
+  title="Closures and Dates"
+  description={description}
+  canonicalPath="/closures/"
+  jsonLd={jsonLd}
+>
+  <div class="container simple-page">
+    <h1>Closures and dates</h1>
+    <p class="last-checked">Last checked {lastChecked}</p>
+    <p>
+      Upcoming rail engineering works, bus disruption, school deadlines, council meetings and major seafront events for BN3. Past dates drop off automatically when the site rebuilds each morning.
+    </p>
+
+    <h2>Upcoming dates</h2>
+    {upcoming.length > 0 ? (
+      <ul class="ruled-list">
+        {upcoming.map((item) => (
+          <li>
+            <p class="num">
+              {formatDateRange(item.start, item.end)} · {formatKind(item.kind)}
+            </p>
+            <h3>
+              {item.id === 'rail-nine-day-2027-02' ? (
+                <a href="/closures/february-2027/">{item.title}</a>
+              ) : (
+                item.title
+              )}
+            </h3>
+            <p>{item.summary}</p>
+            <p>
+              <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
+                Official notice
+              </a>
+              {item.id === 'rail-nine-day-2027-02' && (
+                <>
+                  {' '}· <a href="/closures/february-2027/">Read the full nine-day guide</a>
+                </>
+              )}
+            </p>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>No upcoming dates are currently listed.</p>
+    )}
+
+    <h2 id="subscribe">Add this calendar</h2>
+    <p>
+      Subscribe to <a href="/hove.ics">{calendarUrl}</a> so new closures and deadlines appear automatically in your calendar app with fixed event IDs.
+    </p>
+    <ul class="ruled-list">
+      <li>
+        <h3>iPhone and iPad (Apple Calendar)</h3>
+        <p>
+          Open Settings, tap Apps, then Calendar, then Calendar Accounts, then Add Account, then Other, then Add Subscribed Calendar. Paste <code>{calendarUrl}</code> and tap Next, then Save.
+        </p>
+      </li>
+      <li>
+        <h3>Google Calendar</h3>
+        <p>
+          Open Google Calendar in a desktop browser. In the left sidebar next to Other calendars, click the plus icon, choose From URL, paste <code>{calendarUrl}</code> and click Add calendar.
+        </p>
+      </li>
+      <li>
+        <h3>Outlook</h3>
+        <p>
+          Open Outlook Calendar on the web, select Add calendar, then Subscribe from web. Paste <code>{calendarUrl}</code>, name it Hove closures and select Import.
+        </p>
+      </li>
+    </ul>
+
+    <SourcesList sources={sources} />
+  </div>
+</BaseLayout>

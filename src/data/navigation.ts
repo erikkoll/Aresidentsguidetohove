@@ -69,6 +69,11 @@ export const CHAPTERS: ChapterItem[] = [
 
 export const UTILITY_LINKS: UtilityLink[] = [
   {
+    slug: "/closures/",
+    title: "Closures",
+    showInHeader: true,
+  },
+  {
     slug: "/where-to-look-things-up/",
     title: "Where to look things up",
     showInHeader: true,

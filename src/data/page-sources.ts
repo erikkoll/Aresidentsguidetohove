@@ -522,4 +522,54 @@ export const PAGE_SOURCES: Record<string, { lastChecked: string; sources: PageSo
     lastChecked: READ_DATE,
     sources: [],
   },
+  '/closures/': {
+    lastChecked: READ_DATE,
+    sources: [
+      {
+        title: 'Brighton & Hove Buses: Industrial action update',
+        url: 'https://www.buses.co.uk/industrial-action-update',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Southern Railway: Brighton Main Line engineering work',
+        url: 'https://www.southernrailway.com/service-updates/service-updates/brighton-main-line-engineering-work',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Brighton & Hove City Council: Important dates for school applications',
+        url: 'https://www.brighton-hove.gov.uk/schools-and-learning/apply-accept-or-appeal-school-place/school-applications/important-dates-school-applications',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Brighton & Hove City Council: Cabinet meeting, 21 January 2027',
+        url: 'https://democracy.brighton-hove.gov.uk/ieListDocuments.aspx?CId=1110&MId=12302&Ver=4',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Brighton Half Marathon',
+        url: 'https://brightonhalfmarathon.com/',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Brighton Marathon Weekend',
+        url: 'https://www.londonmarathonevents.co.uk/brighton-marathon-weekend',
+        dateRead: READ_DATE,
+      },
+    ],
+  },
+  '/closures/february-2027/': {
+    lastChecked: READ_DATE,
+    sources: [
+      {
+        title: 'Southern Railway: Brighton Main Line engineering work',
+        url: 'https://www.southernrailway.com/service-updates/service-updates/brighton-main-line-engineering-work',
+        dateRead: READ_DATE,
+      },
+      {
+        title: 'Southern Railway: Planned engineering works',
+        url: 'https://www.southernrailway.com/travel-information/plan-your-journey/planned-engineering-works',
+        dateRead: READ_DATE,
+      },
+    ],
+  },
 };

@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SourcesList from '../../components/SourcesList.astro';
+import { SITE_TITLE } from '../../config/site.mjs';
+import { PAGE_SOURCES } from '../../data/page-sources';
+
+const { lastChecked, sources } = PAGE_SOURCES['/closures/february-2027/'];
+const title = 'For nine days in February, the London train goes via Littlehampton';
+const description =
+  'From Saturday 13 to Sunday 21 February 2027, no trains run between Hove and Three Bridges via Haywards Heath. Diverted London Victoria trains call at Hove via Littlehampton and Horsham.';
+
+const divertedStops = [
+  'Brighton',
+  'Hove',
+  'Shoreham-by-Sea',
+  'Worthing',
+  'Angmering',
+  'Littlehampton',
+  'Horsham',
+  'Three Bridges',
+  'Gatwick Airport',
+  'East Croydon',
+  'Clapham Junction',
+  'London Victoria',
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'en-GB',
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_TITLE,
+  },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/closures/february-2027/"
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <div class="container simple-page">
+    <h1>{title}</h1>
+    <p class="last-checked">Last checked {lastChecked}</p>
+    <p>
+      From Saturday 13 to Sunday 21 February 2027, Network Rail closes the Brighton Main Line between Brighton, Hove, Lewes and Three Bridges via Haywards Heath for nine consecutive days.
+    </p>
+    <p>
+      Engineers are carrying out embankment work around Haywards Heath alongside track replacements around Plumpton and Preston Park. Because no trains can run north through Haywards Heath, Hove passengers heading to Gatwick Airport or London use a diverted Southern service running west along the coast and north through Horsham.
+    </p>
+
+    <h2>The diverted Hove to London Victoria train</h2>
+    <p>
+      Throughout all nine days, a diverted Southern service runs between Brighton and London Victoria calling directly at Hove. The route adds 35 to 40 miles compared with the direct line, so allow 2 to 2.5 hours to reach London Victoria.
+    </p>
+    <p>Scheduled calling points on the diverted service:</p>
+    <ol>
+      {divertedStops.map((stop) => (
+        <li>{stop}</li>
+      ))}
+    </ol>
+
+    <h2>What else changes</h2>
+    <ul>
+      <li>Replacement buses operate on closed sections between Three Bridges and Brighton or Lewes.</li>
+      <li>No direct Thameslink service runs between Brighton and Three Bridges during the nine-day closure.</li>
+      <li>Check live times and platform changes with Southern before leaving for Hove station, as individual weekend days can carry additional timetable adjustments.</li>
+    </ul>
+
+    <p>
+      See all upcoming disruption dates on <a href="/closures/">Closures and dates</a>, add the calendar feed at <a href="/hove.ics">hove.ics</a>, or read the full rail guide in <a href="/getting-around/">Getting Around</a>.
+    </p>
+
+    <SourcesList sources={sources} />
+  </div>
+</BaseLayout>

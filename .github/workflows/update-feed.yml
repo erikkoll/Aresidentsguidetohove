@@ -1,14 +1,38 @@
-name: Daily Rebuild (paused)
+name: Daily Dates Rebuild
 
-# Scheduled run disabled when Live Hove Pulse was removed in Phase 1.
-# Kept as a manual placeholder so Phase 2 can reuse it for daily rebuilds
-# from src/data/dates.json.
+# Rebuilds daily so past entries in src/data/dates.json drop off
+# the front page, /closures/, and /hove.ics automatically.
 on:
+  schedule:
+    - cron: '30 5 * * *'
   workflow_dispatch:
 
 jobs:
-  placeholder:
+  rebuild:
     runs-on: ubuntu-latest
     steps:
-      - name: Paused pending Phase 2 dates rebuild
-        run: echo "Workflow paused until Phase 2 daily dates rebuild is configured."
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and verify privacy and links
+        run: npm run build && npm run check:privacy
+
+      - name: Trigger Vercel daily deploy hook
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$VERCEL_DEPLOY_HOOK_URL" ]; then
+            echo "TODO(EDITOR): Add VERCEL_DEPLOY_HOOK_URL in GitHub repository secrets to trigger daily Vercel rebuilds."
+            exit 0
+          fi
+          curl -fsS -X POST "$VERCEL_DEPLOY_HOOK_URL"
+          echo "Triggered Vercel deploy hook."

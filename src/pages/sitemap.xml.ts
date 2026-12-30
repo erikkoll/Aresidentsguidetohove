@@ -16,6 +16,7 @@ export const GET: APIRoute = () => {
       priority: '0.5',
       changefreq: 'monthly',
     })),
+    { loc: `${origin}/closures/february-2027/`, priority: '0.8', changefreq: 'weekly' },
   ];
 
   const lastmod = new Date().toISOString().split('T')[0];

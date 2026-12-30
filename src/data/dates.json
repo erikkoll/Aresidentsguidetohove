@@ -1,0 +1,72 @@
+[
+  {
+    "id": "bus-strike-2027-01",
+    "title": "Brighton & Hove Buses strike",
+    "start": "2027-01-05",
+    "end": "2027-01-06",
+    "kind": "bus",
+    "summary": "Unite strike on 5 and 6 January. Reduced service on many routes; some routes will not run.",
+    "sourceUrl": "https://www.buses.co.uk/industrial-action-update",
+    "lastChecked": "2026-12-30"
+  },
+  {
+    "id": "rail-gatwick-croydon-2027-01-10",
+    "title": "No trains between Gatwick Airport and East Croydon or Purley",
+    "start": "2027-01-10",
+    "end": "2027-01-10",
+    "kind": "rail",
+    "summary": "All lines closed between Gatwick Airport or Reigate and Purley or East Croydon. Replacement buses and diverted trains operate.",
+    "sourceUrl": "https://www.southernrailway.com/service-updates/service-updates/brighton-main-line-engineering-work",
+    "lastChecked": "2026-12-30"
+  },
+  {
+    "id": "school-reception-2027-01-15",
+    "title": "Reception school applications close",
+    "start": "2027-01-15",
+    "end": "2027-01-15",
+    "kind": "school",
+    "summary": "Closing date to apply for September 2027 Reception and Year 3 junior places in Brighton & Hove.",
+    "sourceUrl": "https://www.brighton-hove.gov.uk/schools-and-learning/apply-accept-or-appeal-school-place/school-applications/important-dates-school-applications",
+    "lastChecked": "2026-12-30"
+  },
+  {
+    "id": "council-king-alfred-cabinet-2027-01-21",
+    "title": "King Alfred final price due at Cabinet",
+    "start": "2027-01-21",
+    "end": "2027-01-21",
+    "kind": "council",
+    "summary": "Cabinet meets at Hove Town Hall at 10:30am. Final King Alfred price expected; agenda papers not yet published.",
+    "sourceUrl": "https://democracy.brighton-hove.gov.uk/ieListDocuments.aspx?CId=1110&MId=12302&Ver=4",
+    "lastChecked": "2026-12-30"
+  },
+  {
+    "id": "rail-nine-day-2027-02",
+    "title": "No trains between Hove and Three Bridges via Haywards Heath",
+    "start": "2027-02-13",
+    "end": "2027-02-21",
+    "kind": "rail",
+    "summary": "Nine-day closure via Haywards Heath. Diverted London Victoria trains call at Hove via Littlehampton and Horsham.",
+    "sourceUrl": "https://www.southernrailway.com/service-updates/service-updates/brighton-main-line-engineering-work",
+    "lastChecked": "2026-12-30"
+  },
+  {
+    "id": "event-brighton-half-2027-02-28",
+    "title": "Brighton Half Marathon",
+    "start": "2027-02-28",
+    "end": "2027-02-28",
+    "kind": "event",
+    "summary": "Seafront half marathon with road closures along Hove seafront. Youth races take place on 27 February.",
+    "sourceUrl": "https://brightonhalfmarathon.com/",
+    "lastChecked": "2026-12-30"
+  },
+  {
+    "id": "event-brighton-marathon-2027-04-04",
+    "title": "Brighton Marathon",
+    "start": "2027-04-04",
+    "end": "2027-04-04",
+    "kind": "event",
+    "summary": "Brighton Marathon finishes at Hove Lawns with seafront road closures. Weekend events begin Saturday 3 April.",
+    "sourceUrl": "https://www.londonmarathonevents.co.uk/brighton-marathon-weekend",
+    "lastChecked": "2026-12-30"
+  }
+]
