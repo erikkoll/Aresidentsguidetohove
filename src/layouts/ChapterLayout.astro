@@ -50,8 +50,8 @@ const jsonLd = {
     <p class="chapter-deck">{deck}</p>
 
     {sections.length > 0 && (
-      <nav class="toc-nav" aria-label="In this chapter">
-        <p>In this chapter</p>
+      <details class="jump-menu">
+        <summary>Jump to</summary>
         <ol>
           {sections.map((section) => (
             <li>
@@ -59,7 +59,7 @@ const jsonLd = {
             </li>
           ))}
         </ol>
-      </nav>
+      </details>
     )}
 
     <article class="chapter-article">

@@ -14,16 +14,16 @@ const sections = [
 ];
 
 const timelineRows = [
-  { name: 'Hove Beach Park', meta: '£15.3m · Complete May 2025', start: 0, width: 23, cls: 'done', label: 'Open' },
-  { name: 'Kings Esplanade Groynes', meta: '9 groynes · King Alfred to 2nd Ave', start: 29, width: 12, cls: 'doorstep', label: 'Built' },
-  { name: 'Shingle Placement', meta: 'Beach closed 3 Aug–early Sep 2026', start: 43, width: 5, cls: 'doorstep', label: 'Aug 26' },
-  { name: 'A259 Active Travel Ph. 1', meta: '£4.3m · Fourth Ave to Wharf Rd', start: 46, width: 18, cls: 'doorstep', label: 'Autumn 26+' },
-  { name: 'King Alfred Rebuild', meta: '£65m · Approved 29 Jul 2026', start: 47, width: 32, cls: 'west', label: 'Autumn 2028' },
-  { name: 'Kings Road Arches Ph. 4–5', meta: '£24.85m · Brighton seafront', start: 34, width: 32, cls: 'brighton', label: '2026–Nov 27', slipStart: 66, slipWidth: 12 },
-  { name: 'Madeira Terrace Ph. 1', meta: '~£11.5m · 28 of 151 arches', start: 15, width: 28, cls: 'brighton', label: 'Nov 24–2026', slipStart: 43, slipWidth: 11 },
-  { name: 'Valley Gardens Ph. 3', meta: 'Old Steine junction', start: 5, width: 38, cls: 'done', label: 'Finishing 2026' },
-  { name: 'Sussex Cancer Centre', meta: 'RSCH 3Ts Stage 2', start: 38, width: 54, cls: 'brighton', label: '2026–2029' },
-  { name: 'Annual Shingle Recycling', meta: '~16,000 m³/yr · permanent', start: 0, width: 100, cls: 'done', label: 'Ongoing' },
+  { name: 'Hove Beach Park', meta: '£15.3m · Complete May 2025', start: 0, width: 23, cls: 'done', label: 'Open', status: 'Open', nextDate: 'Complete (opened 16 May 2025)' },
+  { name: 'Kings Esplanade Groynes', meta: '9 groynes · King Alfred to 2nd Ave', start: 29, width: 12, cls: 'doorstep', label: 'Built', status: 'Built', nextDate: 'Nine groynes completed early 2026' },
+  { name: 'Shingle Placement', meta: 'Beach closed 3 Aug–early Sep 2026', start: 43, width: 5, cls: 'doorstep', label: 'Aug 26', status: 'Completed', nextDate: 'Started 3 August 2026' },
+  { name: 'A259 Active Travel Ph. 1', meta: '£4.3m · Fourth Ave to Wharf Rd', start: 46, width: 18, cls: 'doorstep', label: 'Autumn 26+', status: 'In construction', nextDate: 'Started autumn 2026' },
+  { name: 'King Alfred Rebuild', meta: '£65m · Approved 29 Jul 2026', start: 47, width: 32, cls: 'west', label: 'Autumn 2028', status: 'Approved', nextDate: 'Cabinet price January 2027; demolition ends February 2027; completion expected autumn 2028' },
+  { name: 'Kings Road Arches Ph. 4–5', meta: '£24.85m · Brighton seafront', start: 34, width: 32, cls: 'brighton', label: '2026–Nov 27', slipStart: 66, slipWidth: 12, status: 'In progress', nextDate: 'Targeted late 2027' },
+  { name: 'Madeira Terrace Ph. 1', meta: '~£11.5m · 28 of 151 arches', start: 15, width: 28, cls: 'brighton', label: 'Nov 24–2026', slipStart: 43, slipWidth: 11, status: 'In progress', nextDate: 'Targeted 2026 (subject to cast-iron repairs)' },
+  { name: 'Valley Gardens Ph. 3', meta: 'Old Steine junction', start: 5, width: 38, cls: 'done', label: 'Finishing 2026', status: 'Finishing', nextDate: 'Finishing 2026' },
+  { name: 'Sussex Cancer Centre', meta: 'RSCH 3Ts Stage 2', start: 38, width: 54, cls: 'brighton', label: '2026–2029', status: 'Starting', nextDate: '2026 to 2029' },
+  { name: 'Annual Shingle Recycling', meta: '~16,000 m³/yr · permanent', start: 0, width: 100, cls: 'done', label: 'Ongoing', status: 'Ongoing', nextDate: 'Annual programme' },
 ];
 ---
 
@@ -96,55 +96,67 @@ const timelineRows = [
   <div class="figure-block">
     <h3 class="figure-title">Hove &amp; Brighton coastal programme (2024–2029)</h3>
     <p class="figure-subtitle">Major coastal defence, active travel, leisure, and heritage schemes along the A259 corridor.</p>
-    <div class="gantt-wrap">
-      <div class="gantt">
-        <div class="gantt-header">
-          <div>Project</div>
-          <div>2024</div>
-          <div>2025</div>
-          <div>2026</div>
-          <div>2027</div>
-          <div>2028</div>
-          <div>2029</div>
-        </div>
-        {timelineRows.map((row) => (
-          <div class="gantt-row">
-            <div class="gantt-name">
-              {row.name}
-              <span>{row.meta}</span>
-            </div>
-            <div class="gantt-lane">
-              <div class="gantt-grid-lines" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span><span></span>
-              </div>
-              <div
-                class={`gantt-bar gantt-bar--${row.cls}`}
-                style={`left:${row.start}%;width:${row.width}%;`}
-                title={`${row.name}: ${row.label}`}
-              >
-                {row.label}
-              </div>
-              {row.slipStart !== undefined && row.slipWidth !== undefined && (
-                <div
-                  class="gantt-bar gantt-bar--slip"
-                  style={`left:${row.slipStart}%;width:${row.slipWidth}%;`}
-                  title="Possible slippage window"
-                >
-                  Slip?
-                </div>
-              )}
-            </div>
+    <div class="gantt-desktop">
+      <div class="gantt-wrap">
+        <div class="gantt">
+          <div class="gantt-header">
+            <div>Project</div>
+            <div>2024</div>
+            <div>2025</div>
+            <div>2026</div>
+            <div>2027</div>
+            <div>2028</div>
+            <div>2029</div>
           </div>
-        ))}
+          {timelineRows.map((row) => (
+            <div class="gantt-row">
+              <div class="gantt-name">
+                {row.name}
+                <span>{row.meta}</span>
+              </div>
+              <div class="gantt-lane">
+                <div class="gantt-grid-lines" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div
+                  class={`gantt-bar gantt-bar--${row.cls}`}
+                  style={`left:${row.start}%;width:${row.width}%;`}
+                  title={`${row.name}: ${row.label}`}
+                >
+                  {row.label}
+                </div>
+                {row.slipStart !== undefined && row.slipWidth !== undefined && (
+                  <div
+                    class="gantt-bar gantt-bar--slip"
+                    style={`left:${row.slipStart}%;width:${row.slipWidth}%;`}
+                    title="Possible slippage window"
+                  >
+                    Slip?
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="gantt-legend">
+        <span class="gantt-legend-item"><span class="gantt-swatch" style="background:var(--cherry);"></span> Direct Avenues frontage</span>
+        <span class="gantt-legend-item"><span class="gantt-swatch" style="background:var(--ink);"></span> West Hove</span>
+        <span class="gantt-legend-item"><span class="gantt-swatch" style="background:var(--white);border:1px solid var(--ink);"></span> Brighton side</span>
+        <span class="gantt-legend-item"><span class="gantt-swatch" style="background:var(--green);"></span> Complete / ongoing</span>
+        <span class="gantt-legend-item"><span class="gantt-swatch" style="background:var(--white);border:1px dashed var(--ink);"></span> Expected slippage</span>
       </div>
     </div>
-    <div class="gantt-legend">
-      <span class="gantt-legend-item"><span class="gantt-swatch" style="background:var(--cherry);"></span> Direct Avenues frontage</span>
-      <span class="gantt-legend-item"><span class="gantt-swatch" style="background:var(--ink);"></span> West Hove</span>
-      <span class="gantt-legend-item"><span class="gantt-swatch" style="background:var(--white);border:1px solid var(--ink);"></span> Brighton side</span>
-      <span class="gantt-legend-item"><span class="gantt-swatch" style="background:var(--green);"></span> Complete / ongoing</span>
-      <span class="gantt-legend-item"><span class="gantt-swatch" style="background:var(--white);border:1px dashed var(--ink);"></span> Expected slippage</span>
-    </div>
+
+    <ul class="works-mobile-list">
+      {timelineRows.map((row) => (
+        <li>
+          <span class="works-mobile-project">{row.name}</span>
+          <span class="works-mobile-meta">Status: {row.status}</span>
+          <span class="works-mobile-meta">Next date: {row.nextDate}</span>
+        </li>
+      ))}
+    </ul>
   </div>
 
   <h2 id="groynes-and-defences">The new groynes: a wider beach</h2>
