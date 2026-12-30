@@ -1,8 +1,9 @@
 import type { APIRoute } from 'astro';
 import { CHAPTERS } from '../data/navigation';
+import { SITE_URL } from '../config/site';
 
-export const GET: APIRoute = ({ site }) => {
-  const origin = (site?.toString() || 'https://residentsguidetohove.uk/').replace(/\/$/, '');
+export const GET: APIRoute = () => {
+  const origin = SITE_URL.replace(/\/$/, '');
   const urls = [
     { loc: `${origin}/`, priority: '1.0', changefreq: 'monthly' },
     ...CHAPTERS.map((c) => ({

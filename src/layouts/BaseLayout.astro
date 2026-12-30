@@ -2,6 +2,7 @@
 import '../styles/tokens.css';
 import '../styles/global.css';
 import { CHAPTERS, SITE_TITLE } from '../data/navigation';
+import { OG_IMAGE_PATH, SITE_URL } from '../config/site';
 import WaitlistCallout from '../components/WaitlistCallout.astro';
 
 interface Props {
@@ -20,8 +21,9 @@ const {
   jsonLd,
 } = Astro.props;
 
-const siteOrigin = (Astro.site?.toString() || 'https://residentsguidetohove.uk/').replace(/\/$/, '');
+const siteOrigin = SITE_URL.replace(/\/$/, '');
 const canonicalUrl = `${siteOrigin}${canonicalPath}`;
+const ogImageUrl = `${siteOrigin}${OG_IMAGE_PATH}`;
 const fullTitle = canonicalPath === '/' ? title : `${title} · ${SITE_TITLE}`;
 const currentPath = Astro.url.pathname;
 const footerWaitlistId = `footer-wl-${canonicalPath.replace(/[^a-z0-9]/gi, '') || 'home'}`;
@@ -43,11 +45,15 @@ const footerWaitlistId = `footer-wl-${canonicalPath.replace(/[^a-z0-9]/gi, '') |
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content="en_GB" />
-    <meta property="og:image" content={`${siteOrigin}/images/hove-hero.jpg`} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={SITE_TITLE} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

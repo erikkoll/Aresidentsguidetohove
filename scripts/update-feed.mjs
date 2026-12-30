@@ -167,7 +167,7 @@ async function fetchFeed(feed) {
     const res = await fetch(feed.url, {
       signal: controller.signal,
       headers: {
-        'User-Agent': 'ResidentsGuideToHove/1.0 (+https://residentsguidetohove.uk)',
+        'User-Agent': 'ResidentsGuideToHove/1.0 (+https://aresidentsguidetohove.vercel.app)',
         Accept: 'application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.1',
       },
     });
