@@ -3,7 +3,6 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import { CHAPTERS, SITE_TITLE } from '../data/navigation';
 import { OG_IMAGE_PATH, SITE_URL } from '../config/site';
-import WaitlistCallout from '../components/WaitlistCallout.astro';
 
 interface Props {
   title: string;
@@ -26,7 +25,6 @@ const canonicalUrl = `${siteOrigin}${canonicalPath}`;
 const ogImageUrl = `${siteOrigin}${OG_IMAGE_PATH}`;
 const fullTitle = canonicalPath === '/' ? title : `${title} · ${SITE_TITLE}`;
 const currentPath = Astro.url.pathname;
-const footerWaitlistId = `footer-wl-${canonicalPath.replace(/[^a-z0-9]/gi, '') || 'home'}`;
 ---
 
 <!doctype html>
@@ -150,10 +148,6 @@ const footerWaitlistId = `footer-wl-${canonicalPath.replace(/[^a-z0-9]/gi, '') |
                 <li><a href={c.slug}>{c.number} · {c.shortNavTitle}</a></li>
               ))}
             </ul>
-          </div>
-
-          <div class="footer-waitlist-col">
-            <WaitlistCallout variant="footer" idPrefix={footerWaitlistId} />
           </div>
         </div>
 

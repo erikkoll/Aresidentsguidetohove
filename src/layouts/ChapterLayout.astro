@@ -1,6 +1,5 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import WaitlistCallout from '../components/WaitlistCallout.astro';
 import { getChapterNeighbours, SITE_TITLE } from '../data/navigation';
 
 export interface SectionLink {
@@ -29,7 +28,6 @@ const {
 const { current, prev, next } = getChapterNeighbours(slug);
 const chapterNum = current?.number || '01';
 const readingTime = current?.readingTime || '';
-const sidebarWaitlistId = `sidebar-wl-${slug.replace(/[^a-z0-9]/gi, '')}`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -88,8 +86,6 @@ const jsonLd = {
             </ol>
           </nav>
         )}
-
-        <WaitlistCallout variant="sidebar" idPrefix={sidebarWaitlistId} />
       </aside>
 
       <article class="chapter-article">

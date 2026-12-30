@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import WaitlistCallout from '../components/WaitlistCallout.astro';
 import { CHAPTERS, SITE_DESCRIPTION, SITE_TITLE } from '../data/navigation';
 
 const jsonLd = {
@@ -151,13 +150,6 @@ const jsonLd = {
           </p>
         </article>
       </div>
-    </div>
-  </section>
-
-  <!-- Inline Address Dossiers Waitlist -->
-  <section class="section">
-    <div class="container">
-      <WaitlistCallout variant="inline" idPrefix="home-wl" />
     </div>
   </section>
 </BaseLayout>
